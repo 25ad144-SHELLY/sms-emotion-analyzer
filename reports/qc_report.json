@@ -1,0 +1,190 @@
+{
+  "project": "EMOTIS \u2014 SMS Emotion Analyzer",
+  "phase": "Phase 3 \u2014 Quality Control Verification",
+  "generated_at_utc": "2026-12-24T15:12:34.668945+00:00",
+  "overall_status": "PASS",
+  "checks_passed": 36,
+  "checks_total": 36,
+  "checks": [
+    {
+      "check": "raw_hash_immutable:training.csv",
+      "passed": true,
+      "detail": "sha256=9AF92BFF5ECF13E7... matches baseline=9AF92BFF5ECF13E7... and audit_report"
+    },
+    {
+      "check": "raw_hash_immutable:validation.csv",
+      "passed": true,
+      "detail": "sha256=2374B76079E0FCBA... matches baseline=2374B76079E0FCBA... and audit_report"
+    },
+    {
+      "check": "raw_hash_immutable:test.csv",
+      "passed": true,
+      "detail": "sha256=265F29B7BE3D682A... matches baseline=265F29B7BE3D682A... and audit_report"
+    },
+    {
+      "check": "row_count:train",
+      "passed": true,
+      "detail": "actual=16000, reported=16000"
+    },
+    {
+      "check": "columns:train",
+      "passed": true,
+      "detail": "actual=['text', 'label'], reported=['text', 'label']"
+    },
+    {
+      "check": "class_counts:train",
+      "passed": true,
+      "detail": "all 6 class counts exact match"
+    },
+    {
+      "check": "within_split_exact_dups:train",
+      "passed": true,
+      "detail": "actual=1, reported=1"
+    },
+    {
+      "check": "within_split_exact_conflicts:train",
+      "passed": true,
+      "detail": "actual=30, reported=30"
+    },
+    {
+      "check": "row_count:validation",
+      "passed": true,
+      "detail": "actual=2000, reported=2000"
+    },
+    {
+      "check": "columns:validation",
+      "passed": true,
+      "detail": "actual=['text', 'label'], reported=['text', 'label']"
+    },
+    {
+      "check": "class_counts:validation",
+      "passed": true,
+      "detail": "all 6 class counts exact match"
+    },
+    {
+      "check": "within_split_exact_dups:validation",
+      "passed": true,
+      "detail": "actual=0, reported=0"
+    },
+    {
+      "check": "within_split_exact_conflicts:validation",
+      "passed": true,
+      "detail": "actual=2, reported=2"
+    },
+    {
+      "check": "row_count:test",
+      "passed": true,
+      "detail": "actual=2000, reported=2000"
+    },
+    {
+      "check": "columns:test",
+      "passed": true,
+      "detail": "actual=['text', 'label'], reported=['text', 'label']"
+    },
+    {
+      "check": "class_counts:test",
+      "passed": true,
+      "detail": "all 6 class counts exact match"
+    },
+    {
+      "check": "within_split_exact_dups:test",
+      "passed": true,
+      "detail": "actual=0, reported=0"
+    },
+    {
+      "check": "within_split_exact_conflicts:test",
+      "passed": true,
+      "detail": "actual=0, reported=0"
+    },
+    {
+      "check": "combined_total_rows",
+      "passed": true,
+      "detail": "actual=20000, audit=20000, eda=20000"
+    },
+    {
+      "check": "csv_export:duplicate_records.csv",
+      "passed": true,
+      "detail": "csv_rows=104, actual=104, reported=104"
+    },
+    {
+      "check": "csv_export:conflicting_labels.csv",
+      "passed": true,
+      "detail": "csv_rows=102, actual=102, reported=102"
+    },
+    {
+      "check": "csv_export:cross_split_overlap.csv",
+      "passed": true,
+      "detail": "csv_rows=38, actual=38, reported=38"
+    },
+    {
+      "check": "pairwise_exact_overlap:train_vs_validation",
+      "passed": true,
+      "detail": "actual=5, reported=5"
+    },
+    {
+      "check": "pairwise_exact_overlap:train_vs_test",
+      "passed": true,
+      "detail": "actual=11, reported=11"
+    },
+    {
+      "check": "pairwise_exact_overlap:validation_vs_test",
+      "passed": true,
+      "detail": "actual=3, reported=3"
+    },
+    {
+      "check": "eda_train_word_count_stats",
+      "passed": true,
+      "detail": "actual=(min=2, med=17, mean=19.17, max=66) vs eda={'min': 2, 'p05': 5.0, 'p25': 11.0, 'median': 17.0, 'mean': 19.17, 'std': 10.99, 'p75': 25.0, 'p90': 35.0, 'p95': 41.0, 'p99': 52.0, 'max': 66}"
+    },
+    {
+      "check": "figure:01_split_proportions_and_counts.png",
+      "passed": true,
+      "detail": "size=166,080B, dims=2353x1181, pixel_std=62.6"
+    },
+    {
+      "check": "figure:02_class_distribution_and_imbalance.png",
+      "passed": true,
+      "detail": "size=175,565B, dims=2620x1238, pixel_std=60.5"
+    },
+    {
+      "check": "figure:03_data_quality_and_leakage.png",
+      "passed": true,
+      "detail": "size=190,919B, dims=2435x1186, pixel_std=63.5"
+    },
+    {
+      "check": "figure:04_text_length_distributions.png",
+      "passed": true,
+      "detail": "size=330,163B, dims=2904x1950, pixel_std=50.8"
+    },
+    {
+      "check": "figure:05_top_distinctive_terms_per_emotion.png",
+      "passed": true,
+      "detail": "size=302,666B, dims=3189x1879, pixel_std=67.6"
+    },
+    {
+      "check": "figure:06_top_unigrams_bigrams_training.png",
+      "passed": true,
+      "detail": "size=237,328B, dims=3479x1352, pixel_std=43.4"
+    },
+    {
+      "check": "figure:07_text_artifacts_and_noise_training.png",
+      "passed": true,
+      "detail": "size=172,566B, dims=2394x1187, pixel_std=41.4"
+    },
+    {
+      "check": "figure:08_cross_split_label_conflict_examples.png",
+      "passed": true,
+      "detail": "size=109,478B, dims=1615x1364, pixel_std=50.7"
+    },
+    {
+      "check": "markdown:audit_report.md",
+      "passed": true,
+      "detail": "bytes=5,760, bad_tokens=False"
+    },
+    {
+      "check": "markdown:eda_report.md",
+      "passed": true,
+      "detail": "bytes=6,216, bad_tokens=False"
+    }
+  ]
+}

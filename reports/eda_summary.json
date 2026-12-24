@@ -1,0 +1,651 @@
+{
+  "project": "EMOTIS — SMS Emotion Analyzer",
+  "phase": "Phase 2 — Exploratory Data Analysis",
+  "generated_at_utc": "2026-12-24T14:58:51.208843+00:00",
+  "raw_files_modified": false,
+  "records_deleted": 0,
+  "leakage_policy": "Linguistic/lexical/length-planning EDA computed on training.csv only; integrity audits inspect all splits.",
+  "audit_highlights": {
+    "total_raw_rows": 20000,
+    "ratio_string": "80.00:10.00:10.00",
+    "total_missing_or_empty": 0,
+    "combined_exact_row_extra_dups": 1,
+    "combined_exact_text_extra_dups": 52,
+    "combined_exact_conflict_texts": 51,
+    "train_val_exact_overlap": 5,
+    "train_test_exact_overlap": 11,
+    "val_test_exact_overlap": 3,
+    "imbalance_ratio_train": 9.3741,
+    "severity": "Moderate-to-high imbalance"
+  },
+  "length_stats": {
+    "train": {
+      "char_count": {
+        "min": 7,
+        "p05": 28.0,
+        "p25": 53.0,
+        "median": 86.0,
+        "mean": 96.85,
+        "std": 55.9,
+        "p75": 129.0,
+        "p90": 176.0,
+        "p95": 207.05,
+        "p99": 263.01,
+        "max": 300
+      },
+      "word_count": {
+        "min": 2,
+        "p05": 5.0,
+        "p25": 11.0,
+        "median": 17.0,
+        "mean": 19.17,
+        "std": 10.99,
+        "p75": 25.0,
+        "p90": 35.0,
+        "p95": 41.0,
+        "p99": 52.0,
+        "max": 66
+      },
+      "very_short_le_3_words": 53,
+      "very_long_ge_50_words": 243,
+      "by_emotion": {
+        "sadness": {
+          "count": 4666,
+          "word_count_median": 16.0,
+          "word_count_mean": 18.36,
+          "word_count_p95": 41.0,
+          "word_count_max": 66,
+          "char_count_mean": 92.55
+        },
+        "joy": {
+          "count": 5362,
+          "word_count_median": 18.0,
+          "word_count_mean": 19.5,
+          "word_count_p95": 40.0,
+          "word_count_max": 64,
+          "char_count_mean": 98.55
+        },
+        "love": {
+          "count": 1304,
+          "word_count_median": 19.0,
+          "word_count_mean": 20.7,
+          "word_count_p95": 41.0,
+          "word_count_max": 63,
+          "char_count_mean": 104.03
+        },
+        "anger": {
+          "count": 2159,
+          "word_count_median": 17.0,
+          "word_count_mean": 19.23,
+          "word_count_p95": 41.0,
+          "word_count_max": 62,
+          "char_count_mean": 96.91
+        },
+        "fear": {
+          "count": 1937,
+          "word_count_median": 17.0,
+          "word_count_mean": 18.84,
+          "word_count_p95": 41.0,
+          "word_count_max": 60,
+          "char_count_mean": 96.12
+        },
+        "surprise": {
+          "count": 572,
+          "word_count_median": 18.0,
+          "word_count_mean": 19.97,
+          "word_count_p95": 42.0,
+          "word_count_max": 60,
+          "char_count_mean": 101.68
+        }
+      }
+    },
+    "validation": {
+      "char_count": {
+        "min": 11,
+        "p05": 28.0,
+        "p25": 53.0,
+        "median": 85.0,
+        "mean": 95.35,
+        "std": 54.82,
+        "p75": 128.0,
+        "p90": 170.0,
+        "p95": 201.05,
+        "p99": 259.01,
+        "max": 295
+      },
+      "word_count": {
+        "min": 2,
+        "p05": 5.0,
+        "p25": 10.0,
+        "median": 17.0,
+        "mean": 18.87,
+        "std": 10.81,
+        "p75": 25.0,
+        "p90": 34.0,
+        "p95": 40.0,
+        "p99": 52.0,
+        "max": 61
+      },
+      "very_short_le_3_words": 7,
+      "very_long_ge_50_words": 28,
+      "by_emotion": {
+        "sadness": {
+          "count": 550,
+          "word_count_median": 16.0,
+          "word_count_mean": 18.18,
+          "word_count_p95": 37.0,
+          "word_count_max": 61,
+          "char_count_mean": 92.2
+        },
+        "joy": {
+          "count": 704,
+          "word_count_median": 17.0,
+          "word_count_mean": 19.06,
+          "word_count_p95": 41.0,
+          "word_count_max": 59,
+          "char_count_mean": 95.78
+        },
+        "love": {
+          "count": 178,
+          "word_count_median": 19.0,
+          "word_count_mean": 20.55,
+          "word_count_p95": 40.0,
+          "word_count_max": 58,
+          "char_count_mean": 103.97
+        },
+        "anger": {
+          "count": 275,
+          "word_count_median": 17.0,
+          "word_count_mean": 19.2,
+          "word_count_p95": 39.0,
+          "word_count_max": 58,
+          "char_count_mean": 96.77
+        },
+        "fear": {
+          "count": 212,
+          "word_count_median": 17.0,
+          "word_count_mean": 18.53,
+          "word_count_p95": 40.35,
+          "word_count_max": 59,
+          "char_count_mean": 95.01
+        },
+        "surprise": {
+          "count": 81,
+          "word_count_median": 16.0,
+          "word_count_mean": 17.88,
+          "word_count_p95": 36.0,
+          "word_count_max": 61,
+          "char_count_mean": 90.02
+        }
+      }
+    },
+    "test": {
+      "char_count": {
+        "min": 14,
+        "p05": 28.0,
+        "p25": 52.0,
+        "median": 86.0,
+        "mean": 96.59,
+        "std": 55.72,
+        "p75": 130.0,
+        "p90": 175.1,
+        "p95": 207.0,
+        "p99": 256.01,
+        "max": 296
+      },
+      "word_count": {
+        "min": 3,
+        "p05": 6.0,
+        "p25": 10.0,
+        "median": 17.0,
+        "mean": 19.15,
+        "std": 11.01,
+        "p75": 26.0,
+        "p90": 35.0,
+        "p95": 41.0,
+        "p99": 51.01,
+        "max": 61
+      },
+      "very_short_le_3_words": 3,
+      "very_long_ge_50_words": 27,
+      "by_emotion": {
+        "sadness": {
+          "count": 581,
+          "word_count_median": 17.0,
+          "word_count_mean": 19.04,
+          "word_count_p95": 42.0,
+          "word_count_max": 57,
+          "char_count_mean": 95.13
+        },
+        "joy": {
+          "count": 695,
+          "word_count_median": 17.0,
+          "word_count_mean": 19.25,
+          "word_count_p95": 41.0,
+          "word_count_max": 61,
+          "char_count_mean": 97.03
+        },
+        "love": {
+          "count": 159,
+          "word_count_median": 18.0,
+          "word_count_mean": 19.96,
+          "word_count_p95": 39.1,
+          "word_count_max": 49,
+          "char_count_mean": 101.47
+        },
+        "anger": {
+          "count": 275,
+          "word_count_median": 17.0,
+          "word_count_mean": 19.44,
+          "word_count_p95": 41.0,
+          "word_count_max": 55,
+          "char_count_mean": 98.4
+        },
+        "fear": {
+          "count": 224,
+          "word_count_median": 15.0,
+          "word_count_mean": 18.07,
+          "word_count_p95": 38.85,
+          "word_count_max": 52,
+          "char_count_mean": 92.33
+        },
+        "surprise": {
+          "count": 66,
+          "word_count_median": 16.0,
+          "word_count_mean": 19.76,
+          "word_count_p95": 47.5,
+          "word_count_max": 52,
+          "char_count_mean": 99.85
+        }
+      }
+    }
+  },
+  "lexical_analysis_train_only": {
+    "scope": "training.csv ONLY",
+    "total_tokens": 306661,
+    "unique_vocab_size": 15212,
+    "type_token_ratio": 0.04961,
+    "hapax_legomena_count": 7813,
+    "hapax_legomena_pct_of_vocab": 51.36,
+    "tokens_freq_ge_2": 7399,
+    "tokens_freq_ge_5": 3494,
+    "top_raw_tokens_with_stopwords": [
+      {
+        "term": "i",
+        "count": 25859
+      },
+      {
+        "term": "feel",
+        "count": 11183
+      },
+      {
+        "term": "and",
+        "count": 9589
+      },
+      {
+        "term": "to",
+        "count": 8972
+      },
+      {
+        "term": "the",
+        "count": 8370
+      },
+      {
+        "term": "a",
+        "count": 6200
+      },
+      {
+        "term": "feeling",
+        "count": 5112
+      },
+      {
+        "term": "that",
+        "count": 5112
+      },
+      {
+        "term": "of",
+        "count": 4990
+      },
+      {
+        "term": "my",
+        "count": 4283
+      },
+      {
+        "term": "in",
+        "count": 3433
+      },
+      {
+        "term": "it",
+        "count": 3127
+      },
+      {
+        "term": "like",
+        "count": 2908
+      },
+      {
+        "term": "so",
+        "count": 2527
+      },
+      {
+        "term": "for",
+        "count": 2431
+      }
+    ],
+    "top_unigrams_no_stopwords": [
+      {
+        "term": "feel",
+        "count": 11183
+      },
+      {
+        "term": "feeling",
+        "count": 5112
+      },
+      {
+        "term": "like",
+        "count": 2908
+      },
+      {
+        "term": "im",
+        "count": 2430
+      },
+      {
+        "term": "just",
+        "count": 1391
+      },
+      {
+        "term": "really",
+        "count": 942
+      },
+      {
+        "term": "know",
+        "count": 853
+      },
+      {
+        "term": "time",
+        "count": 794
+      },
+      {
+        "term": "little",
+        "count": 736
+      },
+      {
+        "term": "people",
+        "count": 654
+      },
+      {
+        "term": "want",
+        "count": 644
+      },
+      {
+        "term": "think",
+        "count": 596
+      },
+      {
+        "term": "ive",
+        "count": 587
+      },
+      {
+        "term": "life",
+        "count": 551
+      },
+      {
+        "term": "make",
+        "count": 523
+      },
+      {
+        "term": "bit",
+        "count": 516
+      },
+      {
+        "term": "love",
+        "count": 500
+      },
+      {
+        "term": "going",
+        "count": 487
+      },
+      {
+        "term": "dont",
+        "count": 482
+      },
+      {
+        "term": "things",
+        "count": 480
+      },
+      {
+        "term": "way",
+        "count": 470
+      },
+      {
+        "term": "day",
+        "count": 428
+      },
+      {
+        "term": "good",
+        "count": 393
+      },
+      {
+        "term": "don",
+        "count": 392
+      },
+      {
+        "term": "pretty",
+        "count": 392
+      }
+    ],
+    "top_bigrams_no_stopwords": [
+      {
+        "term": "feel like",
+        "count": 1765
+      },
+      {
+        "term": "im feeling",
+        "count": 920
+      },
+      {
+        "term": "feeling little",
+        "count": 206
+      },
+      {
+        "term": "like im",
+        "count": 193
+      },
+      {
+        "term": "just feel",
+        "count": 188
+      },
+      {
+        "term": "feel little",
+        "count": 174
+      },
+      {
+        "term": "make feel",
+        "count": 167
+      },
+      {
+        "term": "feeling like",
+        "count": 164
+      },
+      {
+        "term": "feeling bit",
+        "count": 162
+      },
+      {
+        "term": "href http",
+        "count": 151
+      },
+      {
+        "term": "feel really",
+        "count": 147
+      },
+      {
+        "term": "makes feel",
+        "count": 143
+      },
+      {
+        "term": "feeling pretty",
+        "count": 140
+      },
+      {
+        "term": "feel bit",
+        "count": 130
+      },
+      {
+        "term": "don feel",
+        "count": 126
+      },
+      {
+        "term": "didnt feel",
+        "count": 116
+      },
+      {
+        "term": "ive feeling",
+        "count": 109
+      },
+      {
+        "term": "help feel",
+        "count": 106
+      },
+      {
+        "term": "dont know",
+        "count": 101
+      },
+      {
+        "term": "feeling really",
+        "count": 97
+      },
+      {
+        "term": "want feel",
+        "count": 97
+      },
+      {
+        "term": "feel pretty",
+        "count": 96
+      },
+      {
+        "term": "really feel",
+        "count": 91
+      },
+      {
+        "term": "left feeling",
+        "count": 85
+      },
+      {
+        "term": "know feel",
+        "count": 83
+      }
+    ],
+    "text_artifacts_and_patterns": {
+      "contains_uppercase": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "contains_digits": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "contains_punctuation": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "contains_urls": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "contains_html_or_entities": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "contains_stripped_url_html_tokens": {
+        "count": 203,
+        "pct": 1.269
+      },
+      "contains_stripped_html_entities": {
+        "count": 73,
+        "pct": 0.456
+      },
+      "contains_non_ascii": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "contains_repeated_chars_3plus": {
+        "count": 127,
+        "pct": 0.794
+      },
+      "contains_split_contractions_e_g_i_m": {
+        "count": 1378,
+        "pct": 8.613
+      },
+      "contains_merged_contractions_e_g_im": {
+        "count": 4052,
+        "pct": 25.325
+      },
+      "contains_apostrophe": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "contains_feel_or_feeling": {
+        "count": 15783,
+        "pct": 98.644
+      }
+    }
+  },
+  "figures": [
+    {
+      "file_name": "01_split_proportions_and_counts.png",
+      "relative_path": "reports/figures/01_split_proportions_and_counts.png",
+      "scope": "All splits (audit)",
+      "description": "Row counts, uniqueness, and actual vs. 80:10:10 split ratio",
+      "size_bytes": 166080
+    },
+    {
+      "file_name": "02_class_distribution_and_imbalance.png",
+      "relative_path": "reports/figures/02_class_distribution_and_imbalance.png",
+      "scope": "All splits (audit)",
+      "description": "Class distribution, imbalance metrics, and chi-square stratification check",
+      "size_bytes": 175565
+    },
+    {
+      "file_name": "03_data_quality_and_leakage.png",
+      "relative_path": "reports/figures/03_data_quality_and_leakage.png",
+      "scope": "All splits (audit)",
+      "description": "Missing/duplicate/conflict counts and cross-split overlap matrix",
+      "size_bytes": 190919
+    },
+    {
+      "file_name": "04_text_length_distributions.png",
+      "relative_path": "reports/figures/04_text_length_distributions.png",
+      "scope": "Training only",
+      "description": "Word/character histograms, per-class boxplots, and sequence coverage CDF",
+      "size_bytes": 330163
+    },
+    {
+      "file_name": "05_top_distinctive_terms_per_emotion.png",
+      "relative_path": "reports/figures/05_top_distinctive_terms_per_emotion.png",
+      "scope": "Training only",
+      "description": "Top 10 TF-IDF lift terms per emotion confirming label mapping",
+      "size_bytes": 302666
+    },
+    {
+      "file_name": "06_top_unigrams_bigrams_training.png",
+      "relative_path": "reports/figures/06_top_unigrams_bigrams_training.png",
+      "scope": "Training only",
+      "description": "Top unigrams, bigrams, and Zipf vocabulary rank-frequency curve",
+      "size_bytes": 237328
+    },
+    {
+      "file_name": "07_text_artifacts_and_noise_training.png",
+      "relative_path": "reports/figures/07_text_artifacts_and_noise_training.png",
+      "scope": "Training only",
+      "description": "Prevalence of contractions, digits, URLs, emojis, and 'feel' anchor tokens",
+      "size_bytes": 172566
+    },
+    {
+      "file_name": "08_cross_split_label_conflict_examples.png",
+      "relative_path": "reports/figures/08_cross_split_label_conflict_examples.png",
+      "scope": "Combined (audit)",
+      "description": "Co-occurrence heatmap of conflicting emotion label pairs",
+      "size_bytes": 109478
+    }
+  ]
+}

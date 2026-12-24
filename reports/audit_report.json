@@ -1,0 +1,1054 @@
+{
+  "project": "EMOTIS — SMS Emotion Analyzer",
+  "phase": "Phase 1 — Dataset Audit",
+  "generated_at_utc": "2026-12-24T14:58:44.352612+00:00",
+  "raw_files_modified": false,
+  "records_deleted": 0,
+  "file_integrity": {
+    "train": {
+      "file_name": "training.csv",
+      "relative_path": "ml/data/raw/training.csv",
+      "size_bytes": 1613543,
+      "sha256": "9AF92BFF5ECF13E767CF61BCCE0C9E05B88CF175F57141B821686EBE8EBCCAB6",
+      "encoding_valid_utf8": true,
+      "has_utf8_bom": false,
+      "line_endings": "CRLF",
+      "raw_line_count": 16001,
+      "header_columns": [
+        "text",
+        "label"
+      ],
+      "csv_data_rows": 16000,
+      "malformed_width_count": 0,
+      "malformed_width_samples": []
+    },
+    "validation": {
+      "file_name": "validation.csv",
+      "relative_path": "ml/data/raw/validation.csv",
+      "size_bytes": 198705,
+      "sha256": "2374B76079E0FCBAF98CF139CE8223E2E2BB289BBB163B19EE48C8624F0F05C6",
+      "encoding_valid_utf8": true,
+      "has_utf8_bom": false,
+      "line_endings": "CRLF",
+      "raw_line_count": 2001,
+      "header_columns": [
+        "text",
+        "label"
+      ],
+      "csv_data_rows": 2000,
+      "malformed_width_count": 0,
+      "malformed_width_samples": []
+    },
+    "test": {
+      "file_name": "test.csv",
+      "relative_path": "ml/data/raw/test.csv",
+      "size_bytes": 201183,
+      "sha256": "265F29B7BE3D682A8BD137416064256AA7585CDD452C2C4E033477B881FB0E4F",
+      "encoding_valid_utf8": true,
+      "has_utf8_bom": false,
+      "line_endings": "CRLF",
+      "raw_line_count": 2001,
+      "header_columns": [
+        "text",
+        "label"
+      ],
+      "csv_data_rows": 2000,
+      "malformed_width_count": 0,
+      "malformed_width_samples": []
+    }
+  },
+  "split_proportions": {
+    "total_raw_rows": 20000,
+    "ratio_string": "80.00:10.00:10.00",
+    "exact_match_80_10_10": true,
+    "by_split": {
+      "train": {
+        "row_count": 16000,
+        "actual_pct": 80.0,
+        "target_pct": 80.0,
+        "delta_pct_points": 0.0
+      },
+      "validation": {
+        "row_count": 2000,
+        "actual_pct": 10.0,
+        "target_pct": 10.0,
+        "delta_pct_points": 0.0
+      },
+      "test": {
+        "row_count": 2000,
+        "actual_pct": 10.0,
+        "target_pct": 10.0,
+        "delta_pct_points": 0.0
+      }
+    },
+    "total_unique_normalized_texts_globally": 19948,
+    "sum_of_within_split_unique_normalized_texts": 19967,
+    "within_split_unique_normalized_counts": {
+      "train": 15969,
+      "validation": 1998,
+      "test": 2000
+    }
+  },
+  "missing_and_empty": {
+    "train": {
+      "pandas_default_nulls": {
+        "text": 0,
+        "label": 0
+      },
+      "empty_strings": {
+        "text": 0,
+        "label": 0
+      },
+      "whitespace_only_strings": {
+        "text": 0,
+        "label": 0
+      },
+      "na_like_whole_cell": {
+        "text": 0,
+        "label": 0
+      },
+      "leading_trailing_whitespace": {
+        "text": 0,
+        "label": 0
+      },
+      "non_integer_label_values": 0
+    },
+    "validation": {
+      "pandas_default_nulls": {
+        "text": 0,
+        "label": 0
+      },
+      "empty_strings": {
+        "text": 0,
+        "label": 0
+      },
+      "whitespace_only_strings": {
+        "text": 0,
+        "label": 0
+      },
+      "na_like_whole_cell": {
+        "text": 0,
+        "label": 0
+      },
+      "leading_trailing_whitespace": {
+        "text": 0,
+        "label": 0
+      },
+      "non_integer_label_values": 0
+    },
+    "test": {
+      "pandas_default_nulls": {
+        "text": 0,
+        "label": 0
+      },
+      "empty_strings": {
+        "text": 0,
+        "label": 0
+      },
+      "whitespace_only_strings": {
+        "text": 0,
+        "label": 0
+      },
+      "na_like_whole_cell": {
+        "text": 0,
+        "label": 0
+      },
+      "leading_trailing_whitespace": {
+        "text": 0,
+        "label": 0
+      },
+      "non_integer_label_values": 0
+    }
+  },
+  "duplicates_within_split": {
+    "train": {
+      "row_count": 16000,
+      "unique_exact_texts": 15969,
+      "unique_normalized_texts": 15969,
+      "unique_exact_pairs": 15999,
+      "exact_row_duplicate_rows_involved": 2,
+      "exact_row_duplicate_extra_rows": 1,
+      "exact_text_duplicate_rows_involved": 62,
+      "exact_text_duplicate_extra_rows": 31,
+      "normalized_text_duplicate_rows_involved": 62,
+      "normalized_text_duplicate_extra_rows": 31,
+      "exact_conflicting_unique_texts": 30,
+      "exact_conflicting_rows_involved": 60,
+      "normalized_conflicting_unique_texts": 30,
+      "normalized_conflicting_rows_involved": 60
+    },
+    "validation": {
+      "row_count": 2000,
+      "unique_exact_texts": 1998,
+      "unique_normalized_texts": 1998,
+      "unique_exact_pairs": 2000,
+      "exact_row_duplicate_rows_involved": 0,
+      "exact_row_duplicate_extra_rows": 0,
+      "exact_text_duplicate_rows_involved": 4,
+      "exact_text_duplicate_extra_rows": 2,
+      "normalized_text_duplicate_rows_involved": 4,
+      "normalized_text_duplicate_extra_rows": 2,
+      "exact_conflicting_unique_texts": 2,
+      "exact_conflicting_rows_involved": 4,
+      "normalized_conflicting_unique_texts": 2,
+      "normalized_conflicting_rows_involved": 4
+    },
+    "test": {
+      "row_count": 2000,
+      "unique_exact_texts": 2000,
+      "unique_normalized_texts": 2000,
+      "unique_exact_pairs": 2000,
+      "exact_row_duplicate_rows_involved": 0,
+      "exact_row_duplicate_extra_rows": 0,
+      "exact_text_duplicate_rows_involved": 0,
+      "exact_text_duplicate_extra_rows": 0,
+      "normalized_text_duplicate_rows_involved": 0,
+      "normalized_text_duplicate_extra_rows": 0,
+      "exact_conflicting_unique_texts": 0,
+      "exact_conflicting_rows_involved": 0,
+      "normalized_conflicting_unique_texts": 0,
+      "normalized_conflicting_rows_involved": 0
+    }
+  },
+  "duplicates_and_conflicts_combined": {
+    "total_rows": 20000,
+    "unique_exact_texts": 19948,
+    "unique_normalized_texts": 19948,
+    "unique_exact_pairs": 19999,
+    "exact_row_duplicate_rows_involved": 2,
+    "exact_row_duplicate_extra_rows": 1,
+    "exact_text_duplicate_rows_involved": 104,
+    "exact_text_duplicate_extra_rows": 52,
+    "normalized_text_duplicate_rows_involved": 104,
+    "normalized_text_duplicate_extra_rows": 52,
+    "exact_conflicting_unique_texts": 51,
+    "exact_conflicting_rows_involved": 102,
+    "normalized_conflicting_unique_texts": 51,
+    "normalized_conflicting_rows_involved": 102,
+    "norm_only_additional_conflicts": 0,
+    "conflict_label_pairs": {
+      "joy vs love": 29,
+      "fear vs surprise": 7,
+      "anger vs fear": 5,
+      "anger vs sadness": 4,
+      "joy vs surprise": 3,
+      "fear vs sadness": 3
+    },
+    "sample_conflicts": [
+      {
+        "text": "i am feeling stressed and more than a bit anxious",
+        "labels": [
+          0,
+          3
+        ],
+        "label_names": [
+          "sadness",
+          "anger"
+        ],
+        "splits": [
+          "test",
+          "train"
+        ]
+      },
+      {
+        "text": "i am not amazing or great at photography but i feel passionate about it",
+        "labels": [
+          1,
+          2
+        ],
+        "label_names": [
+          "joy",
+          "love"
+        ],
+        "splits": [
+          "train",
+          "train"
+        ]
+      },
+      {
+        "text": "i began to feel accepted by gaia on her own terms",
+        "labels": [
+          1,
+          2
+        ],
+        "label_names": [
+          "joy",
+          "love"
+        ],
+        "splits": [
+          "train",
+          "train"
+        ]
+      },
+      {
+        "text": "i bet taylor swift basks in the knowledge that the boys she writes songs about probably feel tortured",
+        "labels": [
+          3,
+          4
+        ],
+        "label_names": [
+          "anger",
+          "fear"
+        ],
+        "splits": [
+          "train",
+          "train"
+        ]
+      },
+      {
+        "text": "i cant escape the tears of sadness and just true grief i feel at the loss of my sweet friend and sister",
+        "labels": [
+          1,
+          2
+        ],
+        "label_names": [
+          "joy",
+          "love"
+        ],
+        "splits": [
+          "train",
+          "train"
+        ]
+      },
+      {
+        "text": "i could feel his breath on me and smell the sweet scent of him",
+        "labels": [
+          1,
+          2
+        ],
+        "label_names": [
+          "joy",
+          "love"
+        ],
+        "splits": [
+          "test",
+          "train"
+        ]
+      },
+      {
+        "text": "i could feel myself hit this strange foggy wall",
+        "labels": [
+          4,
+          5
+        ],
+        "label_names": [
+          "fear",
+          "surprise"
+        ],
+        "splits": [
+          "train",
+          "train"
+        ]
+      },
+      {
+        "text": "i don t always feel like i have amazing style and most days i choose comfort over anything else but there is one thing that i feel makes all the difference in how i feel about myself and that is makeup",
+        "labels": [
+          1,
+          5
+        ],
+        "label_names": [
+          "joy",
+          "surprise"
+        ],
+        "splits": [
+          "test",
+          "validation"
+        ]
+      },
+      {
+        "text": "i feel a remembrance of the strange by justin aryiku falls into the latter category",
+        "labels": [
+          4,
+          5
+        ],
+        "label_names": [
+          "fear",
+          "surprise"
+        ],
+        "splits": [
+          "train",
+          "train"
+        ]
+      },
+      {
+        "text": "i feel cared for and accepted",
+        "labels": [
+          1,
+          2
+        ],
+        "label_names": [
+          "joy",
+          "love"
+        ],
+        "splits": [
+          "test",
+          "train"
+        ]
+      }
+    ]
+  },
+  "cross_split_overlap": {
+    "pairwise": {
+      "train_vs_validation": {
+        "exact_text_unique_overlap": 5,
+        "normalized_text_unique_overlap": 5,
+        "exact_text_label_pair_overlap": 0,
+        "train_rows_matching_norm_overlap": 5,
+        "validation_rows_matching_exact_overlap": 5,
+        "validation_rows_matching_norm_overlap": 5,
+        "validation_pct_rows_leaked_exact": 0.25,
+        "validation_pct_rows_leaked_norm": 0.25,
+        "conflicting_label_unique_texts_across_pair": 5
+      },
+      "train_vs_test": {
+        "exact_text_unique_overlap": 11,
+        "normalized_text_unique_overlap": 11,
+        "exact_text_label_pair_overlap": 0,
+        "train_rows_matching_norm_overlap": 11,
+        "test_rows_matching_exact_overlap": 11,
+        "test_rows_matching_norm_overlap": 11,
+        "test_pct_rows_leaked_exact": 0.55,
+        "test_pct_rows_leaked_norm": 0.55,
+        "conflicting_label_unique_texts_across_pair": 11
+      },
+      "validation_vs_test": {
+        "exact_text_unique_overlap": 3,
+        "normalized_text_unique_overlap": 3,
+        "exact_text_label_pair_overlap": 0,
+        "validation_rows_matching_norm_overlap": 3,
+        "test_rows_matching_exact_overlap": 3,
+        "test_rows_matching_norm_overlap": 3,
+        "test_pct_rows_leaked_exact": 0.15,
+        "test_pct_rows_leaked_norm": 0.15,
+        "conflicting_label_unique_texts_across_pair": 3
+      }
+    },
+    "triple_overlap": {
+      "exact_text_unique_overlap": 0,
+      "normalized_text_unique_overlap": 0,
+      "exact_text_label_pair_overlap": 0,
+      "triple_overlap_texts": []
+    },
+    "total_unique_texts_in_multiple_splits_norm": 19,
+    "total_rows_in_cross_split_overlap_norm": 38
+  },
+  "label_mapping_verification": {
+    "scope": "training.csv ONLY (no test data used for semantic verification)",
+    "unique_label_ids_found": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "matches_expected_0_to_5": true,
+    "label_map": {
+      "0": "sadness",
+      "1": "joy",
+      "2": "love",
+      "3": "anger",
+      "4": "fear",
+      "5": "surprise"
+    },
+    "empirical_evidence_by_class": {
+      "0": {
+        "label_id": 0,
+        "mapped_emotion": "sadness",
+        "train_count": 4666,
+        "top_distinctive_terms_train_only": [
+          {
+            "term": "sorry",
+            "tfidf_lift": 0.00743
+          },
+          {
+            "term": "miserable",
+            "tfidf_lift": 0.00691
+          },
+          {
+            "term": "punished",
+            "tfidf_lift": 0.00673
+          },
+          {
+            "term": "discouraged",
+            "tfidf_lift": 0.00663
+          },
+          {
+            "term": "exhausted",
+            "tfidf_lift": 0.0066
+          },
+          {
+            "term": "low",
+            "tfidf_lift": 0.00644
+          },
+          {
+            "term": "awkward",
+            "tfidf_lift": 0.00642
+          },
+          {
+            "term": "lethargic",
+            "tfidf_lift": 0.00626
+          },
+          {
+            "term": "stupid",
+            "tfidf_lift": 0.00624
+          },
+          {
+            "term": "gloomy",
+            "tfidf_lift": 0.00621
+          },
+          {
+            "term": "homesick",
+            "tfidf_lift": 0.00618
+          },
+          {
+            "term": "disheartened",
+            "tfidf_lift": 0.00617
+          }
+        ],
+        "sample_texts_train_only": [
+          "i didnt feel humiliated",
+          "i can go from feeling so hopeless to so damned hopeful just from being around someone who cares and is awake",
+          "ive been feeling a little burdened lately wasnt sure why that was"
+        ]
+      },
+      "1": {
+        "label_id": 1,
+        "mapped_emotion": "joy",
+        "train_count": 5362,
+        "top_distinctive_terms_train_only": [
+          {
+            "term": "happy",
+            "tfidf_lift": 0.00699
+          },
+          {
+            "term": "good",
+            "tfidf_lift": 0.00636
+          },
+          {
+            "term": "pretty",
+            "tfidf_lift": 0.00586
+          },
+          {
+            "term": "glad",
+            "tfidf_lift": 0.00579
+          },
+          {
+            "term": "thankful",
+            "tfidf_lift": 0.00553
+          },
+          {
+            "term": "successful",
+            "tfidf_lift": 0.00533
+          },
+          {
+            "term": "confident",
+            "tfidf_lift": 0.00529
+          },
+          {
+            "term": "brave",
+            "tfidf_lift": 0.00525
+          },
+          {
+            "term": "content",
+            "tfidf_lift": 0.00522
+          },
+          {
+            "term": "safe",
+            "tfidf_lift": 0.00519
+          },
+          {
+            "term": "rich",
+            "tfidf_lift": 0.00503
+          },
+          {
+            "term": "proud",
+            "tfidf_lift": 0.00502
+          }
+        ],
+        "sample_texts_train_only": [
+          "i have been with petronas for years i feel that petronas has performed well and made a huge profit",
+          "i do feel that running is a divine experience and that i can expect to have some type of spiritual encounter",
+          "i have immense sympathy with the general point but as a possible proto writer trying to find time to write in the corners of life and with no sign of an agent let alone a publishing contract this feels a little precious"
+        ]
+      },
+      "2": {
+        "label_id": 2,
+        "mapped_emotion": "love",
+        "train_count": 1304,
+        "top_distinctive_terms_train_only": [
+          {
+            "term": "loving",
+            "tfidf_lift": 0.02179
+          },
+          {
+            "term": "sympathetic",
+            "tfidf_lift": 0.01968
+          },
+          {
+            "term": "caring",
+            "tfidf_lift": 0.01896
+          },
+          {
+            "term": "nostalgic",
+            "tfidf_lift": 0.01808
+          },
+          {
+            "term": "longing",
+            "tfidf_lift": 0.01764
+          },
+          {
+            "term": "passionate",
+            "tfidf_lift": 0.01729
+          },
+          {
+            "term": "hot",
+            "tfidf_lift": 0.01666
+          },
+          {
+            "term": "horny",
+            "tfidf_lift": 0.01659
+          },
+          {
+            "term": "naughty",
+            "tfidf_lift": 0.01646
+          },
+          {
+            "term": "sweet",
+            "tfidf_lift": 0.01613
+          },
+          {
+            "term": "loved",
+            "tfidf_lift": 0.01578
+          },
+          {
+            "term": "liked",
+            "tfidf_lift": 0.0155
+          }
+        ],
+        "sample_texts_train_only": [
+          "i am ever feeling nostalgic about the fireplace i will know that it is still on the property",
+          "i feel romantic too",
+          "i can t let go of that sad feeling that i want to be accepted here in this first home of mine"
+        ]
+      },
+      "3": {
+        "label_id": 3,
+        "mapped_emotion": "anger",
+        "train_count": 2159,
+        "top_distinctive_terms_train_only": [
+          {
+            "term": "irritable",
+            "tfidf_lift": 0.01468
+          },
+          {
+            "term": "angry",
+            "tfidf_lift": 0.01428
+          },
+          {
+            "term": "fucked",
+            "tfidf_lift": 0.01414
+          },
+          {
+            "term": "greedy",
+            "tfidf_lift": 0.01366
+          },
+          {
+            "term": "irritated",
+            "tfidf_lift": 0.01279
+          },
+          {
+            "term": "cranky",
+            "tfidf_lift": 0.01264
+          },
+          {
+            "term": "pissed",
+            "tfidf_lift": 0.01255
+          },
+          {
+            "term": "cold",
+            "tfidf_lift": 0.01254
+          },
+          {
+            "term": "resentful",
+            "tfidf_lift": 0.01249
+          },
+          {
+            "term": "bothered",
+            "tfidf_lift": 0.01227
+          },
+          {
+            "term": "wronged",
+            "tfidf_lift": 0.01192
+          },
+          {
+            "term": "annoyed",
+            "tfidf_lift": 0.01179
+          }
+        ],
+        "sample_texts_train_only": [
+          "im grabbing a minute to post i feel greedy wrong",
+          "i am feeling grouchy",
+          "i think it s the easiest time of year to feel dissatisfied"
+        ]
+      },
+      "4": {
+        "label_id": 4,
+        "mapped_emotion": "fear",
+        "train_count": 1937,
+        "top_distinctive_terms_train_only": [
+          {
+            "term": "nervous",
+            "tfidf_lift": 0.0159
+          },
+          {
+            "term": "anxious",
+            "tfidf_lift": 0.01571
+          },
+          {
+            "term": "terrified",
+            "tfidf_lift": 0.01552
+          },
+          {
+            "term": "vulnerable",
+            "tfidf_lift": 0.01533
+          },
+          {
+            "term": "shaken",
+            "tfidf_lift": 0.01464
+          },
+          {
+            "term": "uncertain",
+            "tfidf_lift": 0.01459
+          },
+          {
+            "term": "scared",
+            "tfidf_lift": 0.01431
+          },
+          {
+            "term": "insecure",
+            "tfidf_lift": 0.01409
+          },
+          {
+            "term": "unsure",
+            "tfidf_lift": 0.01386
+          },
+          {
+            "term": "strange",
+            "tfidf_lift": 0.01338
+          },
+          {
+            "term": "apprehensive",
+            "tfidf_lift": 0.01301
+          },
+          {
+            "term": "reluctant",
+            "tfidf_lift": 0.01297
+          }
+        ],
+        "sample_texts_train_only": [
+          "i feel as confused about life as a teenager or as jaded as a year old man",
+          "i now feel compromised and skeptical of the value of every unit of work i put in",
+          "i am feeling completely overwhelmed i have two strategies that help me to feel grounded pour my heart out in my journal in the form of a letter to god and then end with a list of five things i am most grateful for"
+        ]
+      },
+      "5": {
+        "label_id": 5,
+        "mapped_emotion": "surprise",
+        "train_count": 572,
+        "top_distinctive_terms_train_only": [
+          {
+            "term": "amazed",
+            "tfidf_lift": 0.04806
+          },
+          {
+            "term": "impressed",
+            "tfidf_lift": 0.04496
+          },
+          {
+            "term": "overwhelmed",
+            "tfidf_lift": 0.04148
+          },
+          {
+            "term": "curious",
+            "tfidf_lift": 0.04132
+          },
+          {
+            "term": "weird",
+            "tfidf_lift": 0.03846
+          },
+          {
+            "term": "surprised",
+            "tfidf_lift": 0.03766
+          },
+          {
+            "term": "shocked",
+            "tfidf_lift": 0.03638
+          },
+          {
+            "term": "funny",
+            "tfidf_lift": 0.036
+          },
+          {
+            "term": "strange",
+            "tfidf_lift": 0.0309
+          },
+          {
+            "term": "dazed",
+            "tfidf_lift": 0.02633
+          },
+          {
+            "term": "amazing",
+            "tfidf_lift": 0.02364
+          },
+          {
+            "term": "stunned",
+            "tfidf_lift": 0.01523
+          }
+        ],
+        "sample_texts_train_only": [
+          "ive been taking or milligrams or times recommended amount and ive fallen asleep a lot faster but i also feel like so funny",
+          "i have seen heard and read over the past couple of days i am left feeling impressed by more than a few companies",
+          "i keep feeling pleasantly surprised at his supportiveness and also his ease in new situations"
+        ]
+      }
+    }
+  },
+  "class_imbalance": {
+    "per_split": {
+      "train": {
+        "total": 16000,
+        "counts": {
+          "0": {
+            "emotion": "sadness",
+            "count": 4666,
+            "pct": 29.1625
+          },
+          "1": {
+            "emotion": "joy",
+            "count": 5362,
+            "pct": 33.5125
+          },
+          "2": {
+            "emotion": "love",
+            "count": 1304,
+            "pct": 8.15
+          },
+          "3": {
+            "emotion": "anger",
+            "count": 2159,
+            "pct": 13.4938
+          },
+          "4": {
+            "emotion": "fear",
+            "count": 1937,
+            "pct": 12.1062
+          },
+          "5": {
+            "emotion": "surprise",
+            "count": 572,
+            "pct": 3.575
+          }
+        },
+        "majority_class": {
+          "label_id": 1,
+          "emotion": "joy",
+          "count": 5362
+        },
+        "minority_class": {
+          "label_id": 5,
+          "emotion": "surprise",
+          "count": 572
+        },
+        "imbalance_ratio_max_to_min": 9.3741,
+        "normalized_shannon_entropy": 0.8791,
+        "gini_coefficient": 0.3569,
+        "balanced_class_weights_formula": {
+          "sadness": 0.5715,
+          "joy": 0.4973,
+          "love": 2.045,
+          "anger": 1.2351,
+          "fear": 1.3767,
+          "surprise": 4.662
+        }
+      },
+      "validation": {
+        "total": 2000,
+        "counts": {
+          "0": {
+            "emotion": "sadness",
+            "count": 550,
+            "pct": 27.5
+          },
+          "1": {
+            "emotion": "joy",
+            "count": 704,
+            "pct": 35.2
+          },
+          "2": {
+            "emotion": "love",
+            "count": 178,
+            "pct": 8.9
+          },
+          "3": {
+            "emotion": "anger",
+            "count": 275,
+            "pct": 13.75
+          },
+          "4": {
+            "emotion": "fear",
+            "count": 212,
+            "pct": 10.6
+          },
+          "5": {
+            "emotion": "surprise",
+            "count": 81,
+            "pct": 4.05
+          }
+        },
+        "majority_class": {
+          "label_id": 1,
+          "emotion": "joy",
+          "count": 704
+        },
+        "minority_class": {
+          "label_id": 5,
+          "emotion": "surprise",
+          "count": 81
+        },
+        "imbalance_ratio_max_to_min": 8.6914,
+        "normalized_shannon_entropy": 0.8809,
+        "gini_coefficient": 0.3578,
+        "balanced_class_weights_formula": {
+          "sadness": 0.6061,
+          "joy": 0.4735,
+          "love": 1.8727,
+          "anger": 1.2121,
+          "fear": 1.5723,
+          "surprise": 4.1152
+        }
+      },
+      "test": {
+        "total": 2000,
+        "counts": {
+          "0": {
+            "emotion": "sadness",
+            "count": 581,
+            "pct": 29.05
+          },
+          "1": {
+            "emotion": "joy",
+            "count": 695,
+            "pct": 34.75
+          },
+          "2": {
+            "emotion": "love",
+            "count": 159,
+            "pct": 7.95
+          },
+          "3": {
+            "emotion": "anger",
+            "count": 275,
+            "pct": 13.75
+          },
+          "4": {
+            "emotion": "fear",
+            "count": 224,
+            "pct": 11.2
+          },
+          "5": {
+            "emotion": "surprise",
+            "count": 66,
+            "pct": 3.3
+          }
+        },
+        "majority_class": {
+          "label_id": 1,
+          "emotion": "joy",
+          "count": 695
+        },
+        "minority_class": {
+          "label_id": 5,
+          "emotion": "surprise",
+          "count": 66
+        },
+        "imbalance_ratio_max_to_min": 10.5303,
+        "normalized_shannon_entropy": 0.8697,
+        "gini_coefficient": 0.3718,
+        "balanced_class_weights_formula": {
+          "sadness": 0.5737,
+          "joy": 0.4796,
+          "love": 2.0964,
+          "anger": 1.2121,
+          "fear": 1.4881,
+          "surprise": 5.0505
+        }
+      },
+      "combined": {
+        "total": 20000,
+        "counts": {
+          "0": {
+            "emotion": "sadness",
+            "count": 5797,
+            "pct": 28.985
+          },
+          "1": {
+            "emotion": "joy",
+            "count": 6761,
+            "pct": 33.805
+          },
+          "2": {
+            "emotion": "love",
+            "count": 1641,
+            "pct": 8.205
+          },
+          "3": {
+            "emotion": "anger",
+            "count": 2709,
+            "pct": 13.545
+          },
+          "4": {
+            "emotion": "fear",
+            "count": 2373,
+            "pct": 11.865
+          },
+          "5": {
+            "emotion": "surprise",
+            "count": 719,
+            "pct": 3.595
+          }
+        },
+        "majority_class": {
+          "label_id": 1,
+          "emotion": "joy",
+          "count": 6761
+        },
+        "minority_class": {
+          "label_id": 5,
+          "emotion": "surprise",
+          "count": 719
+        },
+        "imbalance_ratio_max_to_min": 9.4033,
+        "normalized_shannon_entropy": 0.8785,
+        "gini_coefficient": 0.3584,
+        "balanced_class_weights_formula": {
+          "sadness": 0.575,
+          "joy": 0.493,
+          "love": 2.0313,
+          "anger": 1.2305,
+          "fear": 1.4047,
+          "surprise": 4.6361
+        }
+      }
+    },
+    "stratification_chi2_test": {
+      "chi2_statistic": 11.2144,
+      "p_value": 0.341058,
+      "degrees_of_freedom": 10,
+      "distributions_statistically_consistent_at_alpha_0_05": true,
+      "max_pct_point_diff_train_vs_validation": 1.6875,
+      "max_pct_point_diff_train_vs_test": 1.2375
+    },
+    "severity_assessment": "Moderate-to-high imbalance"
+  }
+}

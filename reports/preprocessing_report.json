@@ -1,0 +1,506 @@
+{
+  "project": "EMOTIS — SMS Emotion Analyzer",
+  "phase": "Leakage-Safe Data Preprocessing",
+  "generated_at_utc": "2026-12-24T15:05:56.024529+00:00",
+  "raw_files_modified": false,
+  "raw_sha256_baselines": {
+    "train": "9AF92BFF5ECF13E767CF61BCCE0C9E05B88CF175F57141B821686EBE8EBCCAB6",
+    "validation": "2374B76079E0FCBAF98CF139CE8223E2E2BB289BBB163B19EE48C8624F0F05C6",
+    "test": "265F29B7BE3D682A8BD137416064256AA7585CDD452C2C4E033477B881FB0E4F"
+  },
+  "original_ratio_string": "80.00:10.00:10.00",
+  "actual_clean_ratio_string": "79.97:9.98:10.05",
+  "exact_80_10_10_retained": false,
+  "split_summary": {
+    "total_raw_rows": 20000,
+    "total_clean_rows": 19907,
+    "train": {
+      "raw_rows": 16000,
+      "removed_rows": 80,
+      "clean_rows": 15920,
+      "raw_pct": 80.0,
+      "clean_pct": 79.9719,
+      "delta_pct_points": -0.0281
+    },
+    "validation": {
+      "raw_rows": 2000,
+      "removed_rows": 13,
+      "clean_rows": 1987,
+      "raw_pct": 10.0,
+      "clean_pct": 9.9814,
+      "delta_pct_points": -0.0186
+    },
+    "test": {
+      "raw_rows": 2000,
+      "removed_rows": 0,
+      "clean_rows": 2000,
+      "raw_pct": 10.0,
+      "clean_pct": 10.0467,
+      "delta_pct_points": 0.0467
+    }
+  },
+  "removal_summary": {
+    "total_removed": 93,
+    "pre_cleaning_counts": {
+      "exact_dup_train": 1,
+      "exact_dup_validation": 0,
+      "within_conflict_train": 60,
+      "within_conflict_validation": 4,
+      "test_overlap_train": 11,
+      "test_overlap_validation": 3,
+      "train_val_overlap_train": 5,
+      "train_val_overlap_validation": 5
+    },
+    "post_cleaning_counts": {
+      "exact_dup_train": 2,
+      "exact_dup_validation": 0,
+      "within_conflict_train": 0,
+      "within_conflict_validation": 0,
+      "test_overlap_train": 1,
+      "test_overlap_validation": 0,
+      "train_val_overlap_train": 0,
+      "train_val_overlap_validation": 1
+    },
+    "by_stage_and_reason": [
+      {
+        "stage": "post_cleaning",
+        "removal_reason": "cross_split_duplicate_overlap_train_val",
+        "train": 0,
+        "validation": 1,
+        "test": 0,
+        "total": 1
+      },
+      {
+        "stage": "post_cleaning",
+        "removal_reason": "cross_split_overlap_with_test",
+        "train": 1,
+        "validation": 0,
+        "test": 0,
+        "total": 1
+      },
+      {
+        "stage": "post_cleaning",
+        "removal_reason": "exact_duplicate_within_split",
+        "train": 2,
+        "validation": 0,
+        "test": 0,
+        "total": 2
+      },
+      {
+        "stage": "pre_cleaning",
+        "removal_reason": "conflicting_labels_within_split",
+        "train": 60,
+        "validation": 4,
+        "test": 0,
+        "total": 64
+      },
+      {
+        "stage": "pre_cleaning",
+        "removal_reason": "cross_split_conflicting_overlap_train_val",
+        "train": 5,
+        "validation": 5,
+        "test": 0,
+        "total": 10
+      },
+      {
+        "stage": "pre_cleaning",
+        "removal_reason": "cross_split_overlap_with_test",
+        "train": 11,
+        "validation": 3,
+        "test": 0,
+        "total": 14
+      },
+      {
+        "stage": "pre_cleaning",
+        "removal_reason": "exact_duplicate_within_split",
+        "train": 1,
+        "validation": 0,
+        "test": 0,
+        "total": 1
+      }
+    ]
+  },
+  "text_cleaning_stats": {
+    "train": {
+      "rows_changed": 5212,
+      "literal_html_unescaped": 0,
+      "literal_html_tag_stripped": 0,
+      "literal_url_normalized": 0,
+      "stripped_html_url_normalized": 206,
+      "stripped_entity_normalized": 79,
+      "contraction_expanded": 5001
+    },
+    "validation": {
+      "rows_changed": 676,
+      "literal_html_unescaped": 0,
+      "literal_html_tag_stripped": 0,
+      "literal_url_normalized": 0,
+      "stripped_html_url_normalized": 23,
+      "stripped_entity_normalized": 14,
+      "contraction_expanded": 650
+    },
+    "test": {
+      "rows_changed": 660,
+      "literal_html_unescaped": 0,
+      "literal_html_tag_stripped": 0,
+      "literal_url_normalized": 0,
+      "stripped_html_url_normalized": 28,
+      "stripped_entity_normalized": 15,
+      "contraction_expanded": 632
+    }
+  },
+  "contraction_investigation": {
+    "scope": "training.csv ONLY (never tuned on test.csv)",
+    "strategy": "Expand strictly unambiguous contractions (preserving negations & meaning); leave ambiguous tokens intact.",
+    "stopwords_removed": false,
+    "emojis_and_punctuation_preserved": true,
+    "negation_words_preserved": true,
+    "safe_expansions_observed": {
+      "aren t -> are not": 9,
+      "arent -> are not": 22,
+      "can t -> cannot": 126,
+      "cant -> cannot": 289,
+      "couldn t -> could not": 26,
+      "couldnt -> could not": 68,
+      "didn t -> did not": 126,
+      "didnt -> did not": 259,
+      "doesn t -> does not": 39,
+      "doesnt -> does not": 70,
+      "don t -> do not": 357,
+      "dont -> do not": 451,
+      "hadn t -> had not": 9,
+      "hadnt -> had not": 16,
+      "hasn t -> has not": 3,
+      "hasnt -> has not": 10,
+      "haven t -> have not": 21,
+      "havent -> have not": 73,
+      "he ll -> he will": 2,
+      "i ll -> i will": 32,
+      "i m -> i am": 395,
+      "i ve -> i have": 91,
+      "im -> i am": 2156,
+      "isn t -> is not": 15,
+      "isnt -> is not": 46,
+      "ive -> i have": 554,
+      "let s -> let us": 4,
+      "she ll -> she will": 3,
+      "shouldn t -> should not": 14,
+      "shouldnt -> should not": 27,
+      "they ll -> they will": 3,
+      "they re -> they are": 18,
+      "they ve -> they have": 1,
+      "theyre -> they are": 32,
+      "wasn t -> was not": 42,
+      "wasnt -> was not": 91,
+      "we ll -> we will": 4,
+      "we re -> we are": 13,
+      "we ve -> we have": 6,
+      "weren t -> were not": 1,
+      "werent -> were not": 7,
+      "won t -> will not": 30,
+      "wont -> will not": 68,
+      "wouldn t -> would not": 15,
+      "wouldnt -> would not": 36,
+      "you ll -> you will": 9,
+      "you re -> you are": 27,
+      "you ve -> you have": 6,
+      "youre -> you are": 53
+    },
+    "ambiguous_tokens_excluded": [
+      {
+        "token": "ill",
+        "train_rows": 152,
+        "reason_kept_unchanged": "Ambiguous: 'i will' vs adjective 'ill' (sick) — e.g. 'finding out that i am not ill'."
+      },
+      {
+        "token": "were",
+        "train_rows": 289,
+        "reason_kept_unchanged": "Ambiguous: 'we are' vs past tense verb 'were'."
+      },
+      {
+        "token": "well",
+        "train_rows": 270,
+        "reason_kept_unchanged": "Ambiguous: 'we will' vs adverb/noun 'well'."
+      },
+      {
+        "token": "hell",
+        "train_rows": 29,
+        "reason_kept_unchanged": "Ambiguous: 'he will' vs noun 'hell'."
+      },
+      {
+        "token": "shell",
+        "train_rows": 7,
+        "reason_kept_unchanged": "Ambiguous: 'she will' vs noun 'shell'."
+      },
+      {
+        "token": "wed",
+        "train_rows": 4,
+        "reason_kept_unchanged": "Ambiguous: 'we would' vs verb 'wed'."
+      },
+      {
+        "token": "id",
+        "train_rows": 122,
+        "reason_kept_unchanged": "Ambiguous: 'i would' vs 'i had' vs noun 'ID'."
+      },
+      {
+        "token": "its",
+        "train_rows": 498,
+        "reason_kept_unchanged": "Ambiguous: 'it is' vs 'it has' vs possessive pronoun 'its'."
+      },
+      {
+        "token": "i d",
+        "train_rows": 32,
+        "reason_kept_unchanged": "Ambiguous: 'i would' vs 'i had' (e.g. 'i d just had a nightmare')."
+      },
+      {
+        "token": "it s",
+        "train_rows": 143,
+        "reason_kept_unchanged": "Ambiguous: 'it is' vs 'it has'."
+      },
+      {
+        "token": "he s",
+        "train_rows": 25,
+        "reason_kept_unchanged": "Ambiguous: 'he is' vs 'he has'."
+      },
+      {
+        "token": "she s",
+        "train_rows": 13,
+        "reason_kept_unchanged": "Ambiguous: 'she is' vs 'she has'."
+      },
+      {
+        "token": "that s",
+        "train_rows": 43,
+        "reason_kept_unchanged": "Ambiguous: 'that is' vs 'that has'."
+      },
+      {
+        "token": "there s",
+        "train_rows": 21,
+        "reason_kept_unchanged": "Ambiguous: 'there is' vs 'there has'."
+      },
+      {
+        "token": "what s",
+        "train_rows": 8,
+        "reason_kept_unchanged": "Ambiguous: 'what is' vs 'what has'."
+      },
+      {
+        "token": "who s",
+        "train_rows": 6,
+        "reason_kept_unchanged": "Ambiguous: 'who is' vs 'who has'."
+      },
+      {
+        "token": "thats",
+        "train_rows": 99,
+        "reason_kept_unchanged": "Ambiguous: 'that is' vs 'that has'."
+      },
+      {
+        "token": "whats",
+        "train_rows": 26,
+        "reason_kept_unchanged": "Ambiguous: 'what is' vs 'what has'."
+      },
+      {
+        "token": "hes",
+        "train_rows": 56,
+        "reason_kept_unchanged": "Ambiguous: 'he is' vs 'he has'."
+      },
+      {
+        "token": "shes",
+        "train_rows": 49,
+        "reason_kept_unchanged": "Ambiguous: 'she is' vs 'she has'."
+      },
+      {
+        "token": "aint",
+        "train_rows": 5,
+        "reason_kept_unchanged": "Ambiguous dialectal negation: 'am not' / 'is not' / 'are not' / 'have not'."
+      }
+    ]
+  },
+  "final_class_distribution": {
+    "train": {
+      "0": {
+        "emotion": "sadness",
+        "count": 4659,
+        "pct": 29.2651
+      },
+      "1": {
+        "emotion": "joy",
+        "count": 5340,
+        "pct": 33.5427
+      },
+      "2": {
+        "emotion": "love",
+        "count": 1283,
+        "pct": 8.059
+      },
+      "3": {
+        "emotion": "anger",
+        "count": 2151,
+        "pct": 13.5113
+      },
+      "4": {
+        "emotion": "fear",
+        "count": 1923,
+        "pct": 12.0791
+      },
+      "5": {
+        "emotion": "surprise",
+        "count": 564,
+        "pct": 3.5427
+      }
+    },
+    "validation": {
+      "0": {
+        "emotion": "sadness",
+        "count": 550,
+        "pct": 27.6799
+      },
+      "1": {
+        "emotion": "joy",
+        "count": 700,
+        "pct": 35.229
+      },
+      "2": {
+        "emotion": "love",
+        "count": 173,
+        "pct": 8.7066
+      },
+      "3": {
+        "emotion": "anger",
+        "count": 273,
+        "pct": 13.7393
+      },
+      "4": {
+        "emotion": "fear",
+        "count": 211,
+        "pct": 10.619
+      },
+      "5": {
+        "emotion": "surprise",
+        "count": 80,
+        "pct": 4.0262
+      }
+    },
+    "test": {
+      "0": {
+        "emotion": "sadness",
+        "count": 581,
+        "pct": 29.05
+      },
+      "1": {
+        "emotion": "joy",
+        "count": 695,
+        "pct": 34.75
+      },
+      "2": {
+        "emotion": "love",
+        "count": 159,
+        "pct": 7.95
+      },
+      "3": {
+        "emotion": "anger",
+        "count": 275,
+        "pct": 13.75
+      },
+      "4": {
+        "emotion": "fear",
+        "count": 224,
+        "pct": 11.2
+      },
+      "5": {
+        "emotion": "surprise",
+        "count": 66,
+        "pct": 3.3
+      }
+    },
+    "combined": {
+      "0": {
+        "emotion": "sadness",
+        "count": 5790,
+        "pct": 29.0852
+      },
+      "1": {
+        "emotion": "joy",
+        "count": 6735,
+        "pct": 33.8323
+      },
+      "2": {
+        "emotion": "love",
+        "count": 1615,
+        "pct": 8.1127
+      },
+      "3": {
+        "emotion": "anger",
+        "count": 2699,
+        "pct": 13.558
+      },
+      "4": {
+        "emotion": "fear",
+        "count": 2358,
+        "pct": 11.8451
+      },
+      "5": {
+        "emotion": "surprise",
+        "count": 710,
+        "pct": 3.5666
+      }
+    }
+  },
+  "final_imbalance_ratio_train": 9.4681,
+  "sample_cleaning_diffs_train_only": [
+    {
+      "raw_text": "i feel they are pretty safe on my blog img src http s",
+      "cleaned_text": "i feel they are pretty safe on my blog <URL> s"
+    },
+    {
+      "raw_text": "i am bloging again i am sitting here feeling content with my dogs amp cat etc and i know that how lucky we are the truth is we",
+      "cleaned_text": "i am bloging again i am sitting here feeling content with my dogs & cat etc and i know that how lucky we are the truth is we"
+    },
+    {
+      "raw_text": "i just wish okay so i was thinking about it earlier today and heres the thing being all cooped up amp restless has made me feel so needy",
+      "cleaned_text": "i just wish okay so i was thinking about it earlier today and heres the thing being all cooped up & restless has made me feel so needy"
+    },
+    {
+      "raw_text": "i stopped feeling so exhausted a href http provokingbeauty",
+      "cleaned_text": "i stopped feeling so exhausted <URL> provokingbeauty"
+    },
+    {
+      "raw_text": "i didnt feel humiliated",
+      "cleaned_text": "i did not feel humiliated"
+    },
+    {
+      "raw_text": "im grabbing a minute to post i feel greedy wrong",
+      "cleaned_text": "i am grabbing a minute to post i feel greedy wrong"
+    },
+    {
+      "raw_text": "ive been feeling a little burdened lately wasnt sure why that was",
+      "cleaned_text": "i have been feeling a little burdened lately was not sure why that was"
+    },
+    {
+      "raw_text": "ive been taking or milligrams or times recommended amount and ive fallen asleep a lot faster but i also feel like so funny",
+      "cleaned_text": "i have been taking or milligrams or times recommended amount and i have fallen asleep a lot faster but i also feel like so funny"
+    }
+  ],
+  "post_checks": {
+    "raw_files_sha256_unchanged": true,
+    "test_row_count_preserved": true,
+    "test_labels_identical_order": true,
+    "all_6_labels_present_train": true,
+    "all_6_labels_present_validation": true,
+    "all_6_labels_present_test": true,
+    "zero_empty_cleaned_texts": true,
+    "zero_exact_dups_train": true,
+    "zero_exact_dups_validation": true,
+    "zero_label_conflicts_train": true,
+    "zero_label_conflicts_validation": true,
+    "zero_overlap_train_validation": true,
+    "zero_overlap_train_test": true,
+    "zero_overlap_validation_test": true
+  },
+  "outputs": {
+    "train_clean": "ml/data/processed/train_clean.csv",
+    "validation_clean": "ml/data/processed/validation_clean.csv",
+    "test_clean": "ml/data/processed/test_clean.csv",
+    "records_removed": "reports/records_removed.csv",
+    "final_class_distribution_plot": "reports/final_class_distribution.png",
+    "final_split_distribution_plot": "reports/final_split_distribution.png"
+  }
+}
