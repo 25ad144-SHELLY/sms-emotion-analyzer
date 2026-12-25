@@ -33,7 +33,7 @@ function RunContent({ batch }: { batch: BatchState }) {
             : <Button kind="primary" onClick={() => void batch.start()}>Continue</Button>}
         </div>
         <div role="progressbar" aria-label="Messages analyzed" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} className="mt-5 h-2 overflow-hidden rounded-full bg-raised">
-          <div className={`h-full rounded-full transition-[width] duration-300 ${running ? 'bg-linear-to-r from-violet to-blue' : 'bg-muted'}`} style={{ width: `${(done / total) * 100}%` }} />
+          <div className={`h-full rounded-full transition-[width] duration-300 ${running ? 'bg-accent' : 'bg-muted'}`} style={{ width: `${(done / total) * 100}%` }} />
         </div>
       </section>
     </div>

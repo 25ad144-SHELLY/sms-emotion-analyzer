@@ -4,12 +4,12 @@ import type { Emotion, Prediction } from '../api/types'
 // Neighbouring colours were checked for colour-blind separation on the panel background, but six colours
 // can never all be told apart, so always show the emotion's name beside its colour.
 export const EMOTION_VIEW: Record<Emotion, { label: string; color: string; icon: LucideIcon }> = {
-  sadness: { label: 'Sadness', color: '#3987e5', icon: CloudRain },
+  sadness: { label: 'Sadness', color: '#2a78d6', icon: CloudRain },
   joy: { label: 'Joy', color: '#c98500', icon: Sun },
-  love: { label: 'Love', color: '#e070b0', icon: Heart },
-  anger: { label: 'Anger', color: '#cf3f2f', icon: Angry },
-  fear: { label: 'Fear', color: '#9085e9', icon: ShieldAlert },
-  surprise: { label: 'Surprise', color: '#1a9e8f', icon: Sparkles },
+  love: { label: 'Love', color: '#e0559f', icon: Heart },
+  anger: { label: 'Anger', color: '#c8321f', icon: Angry },
+  fear: { label: 'Fear', color: '#7a63d8', icon: ShieldAlert },
+  surprise: { label: 'Surprise', color: '#0f9384', icon: Sparkles },
 }
 
 export const TRUSTS = ['confident', 'uncertain', 'negated'] as const

@@ -6,7 +6,7 @@ const shorten = (term: string) => (term.length > 15 ? `${term.slice(0, 14)}…` 
 
 export function ContributionTooltip({ item, emotion }: { item: Contribution; emotion: string }) {
   return (
-    <div className="max-w-64 rounded-lg border border-line bg-raised px-3.5 py-2.5 text-sm shadow-lg shadow-black/30">
+    <div className="max-w-64 rounded-lg border border-line bg-panel px-3.5 py-2.5 text-sm shadow-lg shadow-ink/10">
       <p className="font-semibold break-words">{item.term}</p>
       <p className="mt-1 text-soft">
         {item.value > 0 ? 'Raises' : 'Lowers'} the {emotion} score: <span className="text-ink tabular-nums">{formatContribution(item.value)}</span>

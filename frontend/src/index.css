@@ -4,28 +4,30 @@
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --color-canvas: #0a0f1f;
-  --color-panel: #111831;
-  --color-raised: #18213f;
-  --color-line: #263152;
-  --color-ink: #e9ecf8;
-  --color-soft: #b4bddb;
-  --color-muted: #8f9bc0;
+  --color-canvas: #f1f5f1;
+  --color-panel: #ffffff;
+  --color-raised: #e4ede6;
+  --color-line: #cddad1;
+  --color-ink: #14261f;
+  --color-soft: #3d5147;
+  --color-muted: #566a5f;
 
-  --color-violet: #8b7cf6;
-  --color-blue: #4f86f0;
-  --color-caution: #f5b83d;
-  --color-danger: #ff8f8f;
-  --color-good: #4fd1a1;
+  /* Pine marks what can be used or is chosen. Apricot is only decoration, because it is too light for text. */
+  --color-accent: #0f6b54;
+  --color-warm: #ff9b6a;
+  --color-caution: #8a4f00;
+  --color-notice: #fff1d1;
+  --color-danger: #b3261e;
+  --color-good: #0b6e4f;
 
   /* Contributions: raises or lowers a score. Checked for colour-blind separation. */
-  --color-raises: #4f86f0;
-  --color-lowers: #d9693f;
+  --color-raises: #2f74c8;
+  --color-lowers: #cf5a24;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     background: var(--color-canvas);
   }
   body {
@@ -38,7 +40,7 @@
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid var(--color-violet);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 }

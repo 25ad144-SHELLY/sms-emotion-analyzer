@@ -16,7 +16,7 @@ const ROW = 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium'
 export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
-      <span className="grid size-8 place-items-center rounded-[10px] bg-linear-to-br from-violet to-blue">
+      <span className="grid size-8 place-items-center rounded-[10px] bg-accent">
         <AudioWaveform className="size-4.5 text-white" strokeWidth={2.4} aria-hidden />
       </span>
       <span className="text-[15px] font-semibold tracking-[0.14em]">EMOTIS</span>
@@ -36,7 +36,7 @@ export function Sidebar({ health, onNavigate }: { health: HealthState & { rechec
                 to={to} end
                 onClick={onNavigate}
                 className={({ isActive }) =>
-                  `${ROW} transition-colors ${isActive ? 'bg-raised text-ink [&_svg]:text-violet' : 'text-soft hover:bg-panel hover:text-ink'}`}
+                  `${ROW} transition-colors ${isActive ? 'bg-raised text-ink [&_svg]:text-accent' : 'text-soft hover:bg-panel hover:text-ink'}`}
               >
                 <Icon className="size-4.5" aria-hidden /> {label}
               </NavLink>

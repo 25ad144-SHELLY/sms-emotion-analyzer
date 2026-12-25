@@ -15,7 +15,7 @@ const TICK = { fill: 'var(--color-muted)', fontSize: 12 }
 
 export function ActivityTooltip({ bucket, unit }: { bucket: Bucket; unit: Unit }) {
   return (
-    <div className="rounded-lg border border-line bg-raised px-3.5 py-2.5 text-sm shadow-lg shadow-black/30">
+    <div className="rounded-lg border border-line bg-panel px-3.5 py-2.5 text-sm shadow-lg shadow-ink/10">
       <p className="font-semibold">{unit === 'week' && 'Week from '}{LABELS[unit].long.format(bucket.date)}</p>
       <p className="mt-1 text-soft">Confident: <span className="text-ink tabular-nums">{bucket.sure.toLocaleString('en')}</span></p>
       <p className="text-soft">Need a second look: <span className="text-ink tabular-nums">{bucket.unsure.toLocaleString('en')}</span></p>
@@ -28,8 +28,8 @@ export function ActivityChart({ buckets, unit }: { buckets: Bucket[]; unit: Unit
   return (
     <div>
       <p aria-hidden className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-soft">
-        <span className="flex items-center gap-2"><span className="size-2.5 rounded-sm bg-violet" aria-hidden />Confident</span>
-        <span className="flex items-center gap-2"><span className="size-2.5 rounded-sm bg-violet/40" aria-hidden />Need a second look</span>
+        <span className="flex items-center gap-2"><span className="size-2.5 rounded-sm bg-accent" aria-hidden />Confident</span>
+        <span className="flex items-center gap-2"><span className="size-2.5 rounded-sm bg-accent/40" aria-hidden />Need a second look</span>
       </p>
       <div className="mt-4" aria-hidden>
         <ResponsiveContainer width="100%" height={208}>
@@ -44,8 +44,8 @@ export function ActivityChart({ buckets, unit }: { buckets: Bucket[]; unit: Unit
                 return active && bucket ? <ActivityTooltip bucket={bucket} unit={unit} /> : null
               }}
             />
-            <Bar dataKey="sure" stackId="day" fill="var(--color-violet)" maxBarSize={22} radius={2} isAnimationActive={false} />
-            <Bar dataKey="unsure" stackId="day" fill="var(--color-violet)" fillOpacity={0.4} maxBarSize={22} radius={2} isAnimationActive={false} />
+            <Bar dataKey="sure" stackId="day" fill="var(--color-accent)" maxBarSize={22} radius={2} isAnimationActive={false} />
+            <Bar dataKey="unsure" stackId="day" fill="var(--color-accent)" fillOpacity={0.4} maxBarSize={22} radius={2} isAnimationActive={false} />
           </BarChart>
         </ResponsiveContainer>
       </div>

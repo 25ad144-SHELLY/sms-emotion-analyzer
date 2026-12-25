@@ -74,7 +74,7 @@ export function Home({ onConnectionProblem }: { onConnectionProblem: () => void 
           <PageHeader title="What does your message feel like?" large>
             Type a text message and watch the face react. EMOTIS finds its main emotion and shows you which words gave it away.
           </PageHeader>
-          <form onSubmit={submit} className="mt-7 flex flex-col gap-2 rounded-2xl border border-line bg-panel p-2 transition-colors focus-within:border-violet sm:flex-row lg:flex-col">
+          <form onSubmit={submit} className="mt-7 flex flex-col gap-2 rounded-2xl border border-line bg-panel p-2 transition-colors focus-within:border-accent sm:flex-row lg:flex-col">
             <input
               value={text} onChange={(e) => setText(e.target.value)} maxLength={MAX_TEXT_CHARS} autoComplete="off" enterKeyHint="go"
               aria-label="Your message" placeholder="Type a message…"
@@ -82,7 +82,7 @@ export function Home({ onConnectionProblem }: { onConnectionProblem: () => void 
             />
             <button
               type="submit" disabled={!canSubmit}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-[#6f5ee6] to-[#3f72dc] px-5 py-3 font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:bg-raised disabled:bg-none disabled:text-muted"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:bg-raised disabled:text-muted"
             >
               {busy ? 'Reading' : 'Find the emotion'}
               {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : <ArrowRight className="size-4" aria-hidden />}
@@ -110,8 +110,8 @@ export function Home({ onConnectionProblem }: { onConnectionProblem: () => void 
         <ul className="mt-4 grid gap-3 md:grid-cols-3">
           {NEXT.map(({ to, icon: Icon, title, text: detail }) => (
             <li key={to}>
-              <Link to={to} className="group flex h-full items-start gap-4 rounded-2xl border border-line bg-panel p-5 transition duration-200 hover:-translate-y-0.5 hover:border-violet/60 hover:bg-raised">
-                <Icon className="mt-0.5 size-5 shrink-0 text-violet" aria-hidden />
+              <Link to={to} className="group flex h-full items-start gap-4 rounded-2xl border border-line bg-panel p-5 transition duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:bg-raised">
+                <Icon className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
                 <span className="min-w-0 flex-1">
                   <span className="block font-medium">{title}</span>
                   <span className="mt-1 block text-sm text-muted">{detail}</span>

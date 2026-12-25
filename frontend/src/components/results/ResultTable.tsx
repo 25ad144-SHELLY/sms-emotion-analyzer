@@ -74,14 +74,14 @@ export function ResultTable({ items, labelTitle, labelWidth, search = false, con
           <input
             type="search" value={query} aria-label="Search messages" placeholder="Search messages" autoComplete="off" spellCheck={false}
             onChange={(e) => { setQuery(e.target.value); setPage(0) }}
-            className="w-full rounded-lg border border-line bg-raised px-3 py-2 text-ink placeholder:text-muted sm:w-64"
+            className="w-full rounded-lg border border-line bg-panel px-3 py-2 text-ink placeholder:text-muted sm:w-64"
           />
         )}
         <label className="flex items-center gap-2.5 text-soft">
           Emotion
           <select
             ref={emotionBox} value={emotion} onChange={(e) => { setEmotion(e.target.value as Emotion | 'all'); setPage(0) }}
-            className="rounded-lg border border-line bg-raised px-3 py-2 text-ink"
+            className="rounded-lg border border-line bg-panel px-3 py-2 text-ink"
           >
             <option value="all">All</option>
             {EMOTIONS.map((e) => <option key={e} value={e}>{EMOTION_VIEW[e].label}</option>)}

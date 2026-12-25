@@ -1,8 +1,8 @@
 import type { ButtonHTMLAttributes } from 'react'
 
 const STYLE = {
-  primary: 'bg-linear-to-r from-[#6f5ee6] to-[#3f72dc] text-white hover:brightness-110',
-  secondary: 'border border-line text-soft hover:border-violet/60 hover:text-ink',
+  primary: 'bg-accent text-white hover:brightness-115',
+  secondary: 'border border-line text-soft hover:border-accent/60 hover:text-ink',
   danger: 'border border-danger/50 text-danger hover:bg-danger/10',
 }
 

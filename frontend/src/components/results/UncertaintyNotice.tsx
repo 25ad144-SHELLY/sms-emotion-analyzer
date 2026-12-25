@@ -27,7 +27,7 @@ export function UncertaintyNotice({ prediction }: { prediction: Prediction }) {
   const list = reasons(prediction)
   if (list.length === 0) return null
   return (
-    <ul className="space-y-4 rounded-2xl border border-caution/30 bg-caution/8 p-5">
+    <ul className="space-y-4 rounded-2xl border border-caution/30 bg-notice p-5">
       {list.map(({ title, detail }) => (
         <li key={title} className="flex gap-3">
           <TriangleAlert className="mt-0.5 size-5 shrink-0 text-caution" aria-hidden />

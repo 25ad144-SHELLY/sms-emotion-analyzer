@@ -20,10 +20,10 @@ export function FileDrop({ error, reading, onFile }: { error: string | null; rea
     <div className="space-y-6">
       <div
         onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)} onDrop={drop}
-        className={`grid min-h-72 place-items-center rounded-2xl border border-dashed p-8 text-center transition-colors ${over ? 'border-violet bg-raised' : 'border-line bg-panel/50'}`}
+        className={`grid min-h-72 place-items-center rounded-2xl border border-dashed p-8 text-center transition-colors ${over ? 'border-accent bg-raised' : 'border-line bg-panel/50'}`}
       >
         <div>
-          <Upload className="mx-auto size-7 text-violet" aria-hidden />
+          <Upload className="mx-auto size-7 text-accent" aria-hidden />
           <p role="status" className="mt-4 font-medium">{reading ? 'Reading the file…' : 'Drop a CSV file here'}</p>
           <p className="mx-auto mt-2 max-w-sm text-sm text-muted">
             One message per row, up to {MAX_ROWS.toLocaleString('en')} rows. The first row can hold column names.

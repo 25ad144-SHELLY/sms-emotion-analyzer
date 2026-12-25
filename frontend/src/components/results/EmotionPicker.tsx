@@ -8,7 +8,7 @@ export function EmotionPicker({ value, predicted, onChange }: { value: Emotion; 
         <button
           key={emotion} type="button" aria-pressed={emotion === value} onClick={() => onChange(emotion)}
           className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-            emotion === value ? 'border-violet bg-raised font-medium text-ink' : 'border-line text-soft hover:border-violet/60 hover:text-ink'}`}
+            emotion === value ? 'border-accent bg-raised font-medium text-ink' : 'border-line text-soft hover:border-accent/60 hover:text-ink'}`}
         >
           {EMOTION_VIEW[emotion].label}
           {emotion === predicted && <>{' '}<span className="font-normal text-muted">(predicted)</span></>}

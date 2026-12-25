@@ -41,7 +41,7 @@ export function AppShell({ health, children }: { health: HealthState & { recheck
 
       {open && (
         <div role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-20 lg:hidden">
-          <div className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
+          <div className="absolute inset-0 bg-ink/50" onClick={() => setOpen(false)} />
           <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-line bg-canvas">
             <button ref={closeButton} type="button" onClick={() => setOpen(false)} aria-label="Close menu"
               className="absolute top-5 right-3 z-10 grid size-10 place-items-center rounded-lg text-soft hover:bg-raised">

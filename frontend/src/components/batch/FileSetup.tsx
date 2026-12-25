@@ -16,7 +16,7 @@ export function FileSetup({ batch }: { batch: BatchState }) {
   return (
     <section className="rounded-2xl border border-line bg-panel p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <FileSpreadsheet className="size-6 shrink-0 text-violet" aria-hidden />
+        <FileSpreadsheet className="size-6 shrink-0 text-accent" aria-hidden />
         <div className="min-w-0 flex-1">
           <h2 id="file-name" tabIndex={-1} className="truncate font-semibold outline-none">{source.name}</h2>
           <p className="text-sm text-muted">
@@ -32,14 +32,14 @@ export function FileSetup({ batch }: { batch: BatchState }) {
             <label htmlFor="column" className="text-sm font-medium text-soft">Message column</label>
             <select
               id="column" value={source.column} disabled={running} onChange={(e) => batch.configure({ column: Number(e.target.value) })}
-              className="mt-2 block w-full rounded-lg border border-line bg-raised px-3 py-2.5 text-sm disabled:opacity-45"
+              className="mt-2 block w-full rounded-lg border border-line bg-panel px-3 py-2.5 text-sm disabled:opacity-45"
             >
               {names.map((name, i) => <option key={i} value={i}>{name}</option>)}
             </select>
           </div>
           <label className="flex min-h-6 items-center gap-2.5 text-sm text-soft">
             <input
-              type="checkbox" checked={source.hasHeader} disabled={running} className="size-4 accent-violet"
+              type="checkbox" checked={source.hasHeader} disabled={running} className="size-4 accent-accent"
               onChange={(e) => batch.configure({ hasHeader: e.target.checked })}
             />
             The first row holds column names

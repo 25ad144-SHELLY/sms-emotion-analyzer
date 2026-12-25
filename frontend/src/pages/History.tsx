@@ -50,7 +50,7 @@ export function History() {
         <section aria-label="Privacy" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-panel p-5 sm:px-6">
           <div>
             <label className="flex min-h-6 items-center gap-2.5 font-medium">
-              <input type="checkbox" checked={saving} onChange={(e) => setSaving(e.target.checked)} className="size-4 accent-violet" />
+              <input type="checkbox" checked={saving} onChange={(e) => setSaving(e.target.checked)} className="size-4 accent-accent" />
               Save new results
             </label>
             <p className="mt-1.5 max-w-xl text-sm text-muted">

@@ -6,7 +6,7 @@ export function EmotionResult({ prediction, text, children }: { prediction: Pred
   const { label, color, icon: Icon } = EMOTION_VIEW[prediction.emotion]
   const { lead, badge, style } = TRUST_VIEW[trustOf(prediction)]
   return (
-    <section className="rounded-2xl border border-line bg-linear-to-br from-violet/16 via-panel via-55% to-panel p-5 sm:p-7">
+    <section className="rounded-2xl border border-line bg-linear-to-br from-warm/25 via-panel via-55% to-panel p-5 sm:p-7">
       <div className="flex items-start justify-between gap-4">
         <p className="text-sm text-soft">{lead}</p>
         <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${style}`}>{badge}</span>

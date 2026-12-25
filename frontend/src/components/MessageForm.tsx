@@ -52,7 +52,7 @@ export function MessageForm({ initialText = '', action, busyAction, busy, onSubm
 
   return (
     <form onSubmit={submit} className="lg:sticky lg:top-12">
-      <div className={`rounded-2xl border bg-panel transition-colors ${tooLong ? 'border-danger' : 'border-line focus-within:border-violet'}`}>
+      <div className={`rounded-2xl border bg-panel transition-colors ${tooLong ? 'border-danger' : 'border-line focus-within:border-accent'}`}>
         <label htmlFor="message" className="block px-5 pt-4 text-sm font-medium text-soft">Message</label>
         <textarea
           ref={box} id="message" rows={5} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={submitWithKeyboard}
@@ -67,7 +67,7 @@ export function MessageForm({ initialText = '', action, busyAction, busy, onSubm
             {(text !== '' || hasResult || busy) && <Button onClick={clear}>Clear</Button>}
             <button
               type="submit" disabled={!canSubmit}
-              className="flex items-center gap-2 rounded-lg bg-linear-to-r from-[#6f5ee6] to-[#3f72dc] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:bg-raised disabled:bg-none disabled:text-muted"
+              className="flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:bg-raised disabled:text-muted"
             >
               {busy ? busyAction : action}
               {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : <ArrowRight className="size-4" aria-hidden />}
@@ -82,7 +82,7 @@ export function MessageForm({ initialText = '', action, busyAction, busy, onSubm
           <li key={example}>
             <button
               type="button" onClick={() => { setText(example); onSubmit(example) }}
-              className="rounded-lg border border-line px-3 py-2 text-left text-sm text-soft transition-colors hover:border-violet/60 hover:text-ink"
+              className="rounded-lg border border-line px-3 py-2 text-left text-sm text-soft transition-colors hover:border-accent/60 hover:text-ink"
             >
               {example}
             </button>

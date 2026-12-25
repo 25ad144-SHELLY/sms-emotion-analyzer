@@ -8,7 +8,7 @@ export function SortSelect({ label, value, onChange }: { label: string; value: O
   return (
     <select
       aria-label={label} value={value} onChange={(e) => onChange(e.target.value as Order)}
-      className="rounded-lg border border-line bg-raised px-3 py-2 text-sm text-ink"
+      className="rounded-lg border border-line bg-panel px-3 py-2 text-sm text-ink"
     >
       <option value="newest">Newest first</option>
       <option value="oldest">Oldest first</option>

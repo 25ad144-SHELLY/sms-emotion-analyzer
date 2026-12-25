@@ -15,7 +15,7 @@ export function StatusFilter({ chosen, counts, onChange }: Props) {
     onChange(next.size === TRUSTS.length ? new Set() : next)
   }
   const style = (on: boolean) =>
-    `rounded-lg border px-3 py-2 font-medium transition-colors ${on ? 'border-violet/70 bg-raised text-ink' : 'border-line text-soft hover:border-violet/60 hover:text-ink'}`
+    `rounded-lg border px-3 py-2 font-medium transition-colors ${on ? 'border-accent/70 bg-raised text-ink' : 'border-line text-soft hover:border-accent/60 hover:text-ink'}`
   return (
     <div role="group" aria-label="Status" className="flex flex-wrap gap-2">
       <button type="button" aria-pressed={chosen.size === 0} onClick={() => onChange(new Set())} className={style(chosen.size === 0)}>All</button>

@@ -41,7 +41,7 @@ export function EmotionStage({ prediction, busy, onPick }: Props) {
   }, [])
 
   const distance = distances(prediction?.scores)
-  const color = prediction && !busy ? EMOTION_VIEW[prediction.emotion].color : 'var(--color-violet)'
+  const color = prediction && !busy ? EMOTION_VIEW[prediction.emotion].color : 'var(--color-warm)'
   return (
     <div className="mx-auto w-full max-w-[30rem]">
       <div ref={stage} role="group" aria-label="Pick an emotion to see an example" className="relative aspect-square">

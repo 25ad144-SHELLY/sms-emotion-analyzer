@@ -26,13 +26,16 @@ const LOOKS: Record<Mood, Look> = {
   surprise: { mouth: mouth(52, 68, 81, 65, 97), eye: [7, 9], brow: [0, 8] },
 }
 
+/** Brighter than the joy colour in charts, which has to be dark enough for thin bars on white. */
+const JOY = '#f5b52e'
+
 /** Used in the emotion's colour when the answer is only a guess: a crooked mouth and one raised brow. */
 const UNSURE: Look = { mouth: 'M 49 81 Q 60 76 72 77 Q 60 78 49 81 Z', eye: [5, 6], brow: [0, 0] }
 
 /** A character that takes on the emotion found. Decorative: the result is always written out as well. */
 export function Face({ mood, unsure = false }: { mood: Mood; unsure?: boolean }) {
   const look = unsure ? UNSURE : LOOKS[mood]
-  const color = mood === 'idle' || mood === 'thinking' ? 'var(--color-violet)' : EMOTION_VIEW[mood].color
+  const color = mood === 'idle' || mood === 'thinking' ? 'var(--color-warm)' : mood === 'joy' ? JOY : EMOTION_VIEW[mood].color
   const [turn, lift] = look.brow
   return (
     <svg viewBox="0 0 120 120" className={`face size-full ${mood === 'thinking' ? 'face-thinking' : ''}`} data-mood={mood} data-unsure={unsure} aria-hidden>
@@ -40,7 +43,7 @@ export function Face({ mood, unsure = false }: { mood: Mood; unsure?: boolean })
         <radialGradient id="face-shine" cx="34%" cy="26%" r="80%">
           <stop offset="0" stopColor="#fff" stopOpacity="0.5" />
           <stop offset="0.45" stopColor="#fff" stopOpacity="0.08" />
-          <stop offset="1" stopColor="#000" stopOpacity="0.28" />
+          <stop offset="1" stopColor="#000" stopOpacity="0.16" />
         </radialGradient>
       </defs>
       <circle cx="60" cy="60" r="56" style={{ fill: color }} />
@@ -49,14 +52,14 @@ export function Face({ mood, unsure = false }: { mood: Mood; unsure?: boolean })
         <g fill="#fff" style={{ opacity: look.blush ? 0.3 : 0 }}>
           <ellipse cx="30" cy="70" rx="7" ry="4.5" /><ellipse cx="90" cy="70" rx="7" ry="4.5" />
         </g>
-        <g stroke="#0a0f1f" strokeWidth="3.5" strokeLinecap="round">
+        <g stroke="#0b1713" strokeWidth="3.5" strokeLinecap="round">
           <line x1="36" y1="40" x2="50" y2="40" style={{ transform: `translateY(${-lift}px) rotate(${turn}deg)`, transformOrigin: '43px 40px' }} />
           <line x1="70" y1="40" x2="84" y2="40" style={{ transform: `translateY(${unsure ? -8 : -lift}px) rotate(${unsure ? 10 : -turn}deg)`, transformOrigin: '77px 40px' }} />
         </g>
-        <g fill="#0a0f1f" className="face-blink">
+        <g fill="#0b1713" className="face-blink">
           {[43, 77].map((x) => <ellipse key={x} cx={x} cy="55" style={{ rx: look.eye[0], ry: look.eye[1] }} />)}
         </g>
-        <path d={look.mouth} style={{ d: `path("${look.mouth}")` }} fill="#0a0f1f" stroke="#0a0f1f" strokeWidth="3" strokeLinejoin="round" />
+        <path d={look.mouth} style={{ d: `path("${look.mouth}")` }} fill="#0b1713" stroke="#0b1713" strokeWidth="3" strokeLinejoin="round" />
       </g>
     </svg>
   )

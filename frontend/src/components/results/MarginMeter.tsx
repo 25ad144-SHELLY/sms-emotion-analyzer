@@ -12,7 +12,7 @@ export function MarginMeter({ margin, threshold }: { margin: number; threshold: 
         <span className="text-sm text-soft">{clear ? 'above' : 'below'} the {formatScore(threshold)} threshold</span>
       </p>
       <div className="relative mt-4 h-2 rounded-full bg-raised" aria-hidden>
-        <div className={`h-full rounded-full ${clear ? 'bg-linear-to-r from-violet to-blue' : 'bg-caution'}`} style={{ width: at(margin) }} />
+        <div className={`h-full rounded-full ${clear ? 'bg-accent' : 'bg-caution'}`} style={{ width: at(margin) }} />
         <div className="absolute -inset-y-1.5 w-0.5 -translate-x-1/2 rounded-full bg-ink ring-2 ring-panel" style={{ left: at(threshold) }} />
       </div>
       <div className="relative mt-3 h-4 text-xs text-muted" aria-hidden>

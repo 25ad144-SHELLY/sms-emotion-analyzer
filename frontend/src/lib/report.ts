@@ -38,10 +38,10 @@ export function buildReport({ name, column, sample, rowCount, predictions, skipp
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>EMOTIS summary: ${escape(name)}</title>
 <style>
-body{font:15px/1.5 system-ui,sans-serif;color:#1b2340;background:#fff;max-width:46rem;margin:2.5rem auto;padding:0 1.25rem}
+body{font:15px/1.5 system-ui,sans-serif;color:#14261f;background:#fff;max-width:46rem;margin:2.5rem auto;padding:0 1.25rem}
 h1{font-size:1.6rem;margin:0;overflow-wrap:anywhere}h2{font-size:1.05rem;margin:2rem 0 .5rem}p{margin:.4rem 0}
-.note{color:#525c7d}table{border-collapse:collapse;width:100%}thead{border-bottom:2px solid #c9cfe2}
-th,td{padding:.4rem .5rem;text-align:right;border-bottom:1px solid #e3e6f0;font-variant-numeric:tabular-nums}
+.note{color:#566a5f}table{border-collapse:collapse;width:100%}thead{border-bottom:2px solid #cddad1}
+th,td{padding:.4rem .5rem;text-align:right;border-bottom:1px solid #e4ede6;font-variant-numeric:tabular-nums}
 th:first-child{text-align:left}.reason{text-align:left}tbody th{font-weight:500}tr{break-inside:avoid}
 </style></head><body>
 <h1>${escape(name)}</h1>

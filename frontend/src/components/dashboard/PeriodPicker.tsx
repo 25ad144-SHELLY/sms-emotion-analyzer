@@ -5,7 +5,7 @@ const PERIODS: { value: Period; label: string }[] = [
   { value: 'all', label: 'All time' }, { value: '7', label: 'Last 7 days' }, { value: '30', label: 'Last 30 days' },
   { value: '90', label: 'Last 90 days' }, { value: 'custom', label: 'Custom dates' },
 ]
-const FIELD = 'rounded-lg border border-line bg-raised px-3 py-2 text-sm text-ink'
+const FIELD = 'rounded-lg border border-line bg-panel px-3 py-2 text-sm text-ink'
 
 export interface Dates { from: string; to: string }
 

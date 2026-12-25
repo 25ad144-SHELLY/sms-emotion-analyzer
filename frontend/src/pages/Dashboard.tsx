@@ -66,8 +66,8 @@ export function Dashboard() {
 
       <div className="mt-6 space-y-6">
         {isSample && (
-          <section aria-label="Sample data" className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-violet/40 bg-violet/10 p-5">
-            <FlaskConical className="size-5 shrink-0 text-violet" aria-hidden />
+          <section aria-label="Sample data" className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-warm bg-warm/15 p-5">
+            <FlaskConical className="size-5 shrink-0 text-accent" aria-hidden />
             <div className="min-w-0 flex-1 basis-60">
               <p className="font-semibold">Sample data</p>
               <p className="mt-0.5 text-sm text-soft">
@@ -96,7 +96,7 @@ export function Dashboard() {
           </div>
         ) : (
           <>
-            <section aria-label="Totals" className="rounded-2xl border border-line bg-linear-to-br from-violet/16 via-panel via-55% to-panel p-5 sm:p-7">
+            <section aria-label="Totals" className="rounded-2xl border border-line bg-linear-to-br from-warm/25 via-panel via-55% to-panel p-5 sm:p-7">
               <dl className="grid grid-cols-2 gap-x-10 gap-y-5 sm:grid-cols-[2fr_1fr_1fr] sm:items-end">
                 {facts.map(({ label, value, share }, i) => (
                   <div key={label} className={`flex flex-col ${i === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
@@ -108,10 +108,10 @@ export function Dashboard() {
               </dl>
               <ul aria-label="Where they came from" className="mt-6 flex flex-wrap gap-x-8 gap-y-2 border-t border-line pt-4 text-sm text-soft">
                 {scope !== 'files' && (
-                  <li className="flex items-center gap-2"><MessageSquareText className="size-4 shrink-0 text-violet" aria-hidden />{n(messages.length)} typed in the Analyzer</li>
+                  <li className="flex items-center gap-2"><MessageSquareText className="size-4 shrink-0 text-accent" aria-hidden />{n(messages.length)} typed in the Analyzer</li>
                 )}
                 {scope !== 'messages' && (
-                  <li className="flex items-center gap-2"><FileSpreadsheet className="size-4 shrink-0 text-violet" aria-hidden />{n(inFiles)} from {n(files.length)} batch {files.length === 1 ? 'file' : 'files'}</li>
+                  <li className="flex items-center gap-2"><FileSpreadsheet className="size-4 shrink-0 text-accent" aria-hidden />{n(inFiles)} from {n(files.length)} batch {files.length === 1 ? 'file' : 'files'}</li>
                 )}
               </ul>
             </section>
