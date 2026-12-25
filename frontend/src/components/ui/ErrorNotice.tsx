@@ -7,6 +7,7 @@ const TITLES: Record<ApiError['kind'], string> = {
   no_backend: 'This online copy can’t analyze messages yet',
   model_unavailable: "The model isn’t loaded",
   invalid_input: "This message can’t be analyzed",
+  rate_limited: 'Too many requests',
   incompatible: 'The backend’s answer wasn’t understood',
   unexpected: 'Something went wrong',
 }
@@ -17,6 +18,7 @@ const HELP: Record<ApiError['kind'], string | null> = {
   no_backend: 'It has no backend, the part that runs the model. Your message was not sent anywhere.',
   model_unavailable: 'The backend is running without its model. Check its log, then restart it.',
   invalid_input: null,
+  rate_limited: null,
   incompatible: 'The website and the backend may be different versions. Update both, then restart them.',
   unexpected: 'Try again. If it keeps happening, check the backend log.',
 }

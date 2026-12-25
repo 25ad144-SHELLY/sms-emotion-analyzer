@@ -15,6 +15,7 @@ from starlette.exceptions import HTTPException
 
 from backend.app.config import Settings
 from backend.app.guard import RequestGuard
+from backend.app.ratelimit import RateLimit, RateLimiter
 from backend.app.routes import router
 from backend.app.service import EmotionService
 
@@ -77,10 +78,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             return error(500, "internal_error", "Something went wrong.")
 
     app.add_middleware(RequestGuard, allowed_hosts=settings.allowed_hosts, error=error)
+    limiters = {}
+    if settings.rate_limit:
+        limiters["/api/predict"] = limiters["/api/explain"] = RateLimiter(settings.rate_limit)
+    if settings.batch_rate_limit:
+        limiters["/api/batch-predict"] = RateLimiter(settings.batch_rate_limit)
+    app.add_middleware(RateLimit, limiters=limiters, trusted_proxies=settings.trusted_proxies, error=error)
+    # Added last, so it runs first: it answers OPTIONS itself and adds its headers to every refusal below it.
     if settings.allowed_origins:
         app.add_middleware(
             CORSMiddleware, allow_origins=list(settings.allowed_origins),
             allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
+            expose_headers=["Retry-After"],
         )
     return app
 

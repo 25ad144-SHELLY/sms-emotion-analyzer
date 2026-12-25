@@ -2,6 +2,7 @@ import type { HealthState } from '../../hooks/useHealth'
 
 const VIEW = {
   checking: { dot: 'bg-muted', label: 'Checking backend…' },
+  waking: { dot: 'bg-caution', label: 'Backend waking up…' },
   ok: { dot: 'bg-good', label: 'Model ready' },
   unavailable: { dot: 'bg-caution', label: 'Model not loaded' },
   offline: { dot: 'bg-danger', label: 'Backend offline' },

@@ -47,6 +47,7 @@ To host the build elsewhere, the server must forward `/api` to the backend and r
 - The summary is a page you can open or print. It holds totals and the reasons for skipped rows, but no messages.
 
 ## Privacy
+- When the backend is hosted online, every page where messages are entered says that they are sent to a server and asks people to leave out private details.
 - Messages go only to the backend, never into the page address or the browser's navigation history. After a reload, the Explain page therefore starts empty.
 - History is readable text in this browser's `localStorage`: the latest 200 Analyzer messages, and names and totals for the latest 50 files. Messages from files are never saved.
 - A message is kept once. Analyzing it again replaces its older entry. A file is replaced only if its name and totals are the same.

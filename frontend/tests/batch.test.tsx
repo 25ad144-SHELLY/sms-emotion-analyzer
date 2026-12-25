@@ -221,3 +221,105 @@ test('results stay while other pages are open', async () => {
   await user.click(screen.getByRole('link', { name: 'Batch' }))
   expect(screen.getByRole('heading', { name: 'Results' })).toBeVisible()
 })
+
+describe('when the backend says there are too many requests', () => {
+  const busy = (retryAfter: string) => new Response(
+    JSON.stringify({ error: { code: 'rate_limited', message: 'x' } }), { status: 429, headers: { 'Retry-After': retryAfter } })
+  const finished = () => waitFor(() => expect(screen.queryByRole('progressbar')).toBeNull())
+  const firsts = (sent: string[][]) => sent.map((s) => s[0])
+
+  test('waits as long as asked, then carries on without repeating finished groups', async () => {
+    const times: number[] = []
+    const { user, sent } = open((texts) => {
+      times.push(performance.now())
+      return times.length === 2 ? busy('1') : answer(texts)
+    })
+    await upload(user, many(250))
+    await user.click(screen.getByRole('button', { name: /^Analyze 250/ }))
+    expect(await screen.findByText(/continues by itself in about 1 second\./)).toBeVisible()
+    expect(screen.getByText('Waiting for the backend')).toBeVisible()
+    expect(progress()).toBe('100')
+    await finished()
+    expect(firsts(sent)).toEqual(['message 1', 'message 101', 'message 101', 'message 201'])
+    expect(times[2]! - times[1]!).toBeGreaterThanOrEqual(990)
+    expect(screen.getByText('Analyzed', { selector: 'dt' }).nextElementSibling).toHaveTextContent('250')
+  })
+
+  test('gives up after three retries, says so, and continues from the next row', async () => {
+    let limited = true
+    const { user, sent } = open((texts) => (limited && texts[0] === 'message 101' ? busy('0') : answer(texts)))
+    await upload(user, many(150))
+    await user.click(screen.getByRole('button', { name: /^Analyze 150/ }))
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('Too many requests')
+    expect(alert).toHaveTextContent('still too busy')
+    expect(alert).toHaveTextContent('Finished results are kept')
+    expect(sent).toHaveLength(5) // the first group once, the second group once plus three retries
+    expect(progress()).toBe('100')
+    limited = false
+    await user.click(screen.getByRole('button', { name: 'Continue' }))
+    await finished()
+    expect(firsts(sent.slice(5))).toEqual(['message 101'])
+  })
+
+  test('the retries start again after a success, so a long file can finish', async () => {
+    let calls = 0
+    const { user } = open((texts) => (++calls % 3 === 0 ? answer(texts) : busy('0')))
+    await upload(user, many(500))
+    await user.click(screen.getByRole('button', { name: /^Analyze 500/ }))
+    await finished()
+    expect(calls).toBe(15)
+  })
+
+  test('does not wait for a very long time', async () => {
+    const { user, sent } = open(() => busy('3600'))
+    await upload(user, many(5))
+    await user.click(screen.getByRole('button', { name: /^Analyze 5/ }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Wait 60 minutes')
+    expect(sent).toHaveLength(1)
+  })
+
+  test('cancel ends the waiting', async () => {
+    let limited = true
+    const { user, sent } = open((texts) => (limited ? busy('1') : answer(texts)))
+    await upload(user, many(5))
+    await user.click(screen.getByRole('button', { name: /^Analyze 5/ }))
+    await screen.findByText('Waiting for the backend')
+    await user.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(screen.getByRole('heading', { name: 'Canceled' })).toBeVisible()
+    await new Promise((r) => setTimeout(r, 1200))
+    expect(sent).toHaveLength(1)
+    limited = false
+    await user.click(screen.getByRole('button', { name: 'Continue' }))
+    await finished()
+  })
+
+  test.each(['limit', 'cancel'])('a group that was split up keeps its finished half (%s)', async (reason) => {
+    let blocked = true
+    const { user, sent } = open((texts, signal) => {
+      if (texts.includes('message 20') && texts.length > 1 && texts.includes('message 1')) return json({ error: { code: 'invalid_input', message: 'x' } }, 422)
+      if (blocked && texts[0] === 'message 11') return reason === 'limit' ? busy('0') : hang(signal)
+      return answer(texts)
+    })
+    await upload(user, many(20))
+    await user.click(screen.getByRole('button', { name: /^Analyze 20/ }))
+    await waitFor(() => expect(progress()).toBe('10'))
+    if (reason === 'cancel') await user.click(screen.getByRole('button', { name: 'Cancel' }))
+    const again = await screen.findByRole('button', { name: 'Continue' })
+    blocked = false
+    const before = sent.length
+    await user.click(again)
+    await finished()
+    expect(sent.slice(before).flat()).toEqual(Array.from({ length: 10 }, (_, i) => `message ${i + 11}`))
+  })
+})
+
+test('the Analyzer explains the limit', async () => {
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => (url === '/api/health' ? json(healthy)
+    : new Response('{}', { status: 429, headers: { 'Retry-After': '24' } }))))
+  render(<MemoryRouter initialEntries={['/analyze']}><App /></MemoryRouter>)
+  const user = userEvent.setup()
+  await user.type(screen.getByRole('textbox'), 'hello')
+  await user.click(screen.getByRole('button', { name: /^Analyze/ }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('Try again in 24 seconds')
+})

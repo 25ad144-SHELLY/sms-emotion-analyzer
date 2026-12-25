@@ -7,6 +7,7 @@ import { PageHeader } from '../components/layout/PageHeader'
 import { ResultTable } from '../components/results/ResultTable'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
+import { PrivacyNote } from '../components/ui/PrivacyNote'
 import { useFocusFallback } from '../hooks/useFocusFallback'
 import type { BatchState } from '../hooks/useBatch'
 import { buildCsv, download } from '../lib/csv'
@@ -43,6 +44,7 @@ export function Batch({ batch }: { batch: BatchState }) {
       <PageHeader title="Analyze a file">
         Find the main emotion in every message of a CSV file. Messages go only to the EMOTIS backend. History keeps the file’s name and totals, never its messages.
       </PageHeader>
+      <PrivacyNote file className="mt-4" />
       <div className="mt-8 space-y-6">
         {!source ? <FileDrop error={batch.fileError} reading={batch.reading} onFile={batch.open} /> : (
           <>

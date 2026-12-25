@@ -25,6 +25,7 @@ Service = Annotated[EmotionService, Depends(get_service)]
 ERRORS: dict[int | str, dict[str, Any]] = {
     413: {"model": ErrorResponse, "description": "The body is too large"},
     422: {"model": ErrorResponse, "description": "Invalid input"},
+    429: {"model": ErrorResponse, "description": "Too many requests; Retry-After says how many seconds to wait"},
     500: {"model": ErrorResponse, "description": "Unexpected error"},
     503: {"model": ErrorResponse, "description": "The model is not loaded"},
 }
