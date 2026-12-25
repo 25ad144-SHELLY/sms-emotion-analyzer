@@ -1,0 +1,27 @@
+import { Angry, CloudRain, Heart, type LucideIcon, ShieldAlert, Sparkles, Sun } from 'lucide-react'
+import type { Emotion, Prediction } from '../api/types'
+
+// Neighbouring colours were checked for colour-blind separation on the panel background, but six colours
+// can never all be told apart, so always show the emotion's name beside its colour.
+export const EMOTION_VIEW: Record<Emotion, { label: string; color: string; icon: LucideIcon }> = {
+  sadness: { label: 'Sadness', color: '#3987e5', icon: CloudRain },
+  joy: { label: 'Joy', color: '#c98500', icon: Sun },
+  love: { label: 'Love', color: '#e070b0', icon: Heart },
+  anger: { label: 'Anger', color: '#cf3f2f', icon: Angry },
+  fear: { label: 'Fear', color: '#9085e9', icon: ShieldAlert },
+  surprise: { label: 'Surprise', color: '#1a9e8f', icon: Sparkles },
+}
+
+export type Trust = 'confident' | 'uncertain' | 'negated'
+
+/** The backend can call a negated message "confident", so a negation warning always overrides that. */
+export function trustOf(p: Prediction): Trust {
+  if (p.status === 'uncertain') return 'uncertain'
+  return p.warnings.includes('possible_negation') ? 'negated' : 'confident'
+}
+
+export const TRUST_VIEW: Record<Trust, { lead: string; badge: string; style: string }> = {
+  confident: { lead: 'Main emotion', badge: 'Confident', style: 'border-good/35 bg-good/10 text-good' },
+  uncertain: { lead: 'Best guess', badge: 'Uncertain', style: 'border-caution/35 bg-caution/10 text-caution' },
+  negated: { lead: 'Best guess', badge: 'May be reversed', style: 'border-caution/35 bg-caution/10 text-caution' },
+}

@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #0a0f1f;
+  --color-panel: #111831;
+  --color-raised: #18213f;
+  --color-line: #263152;
+  --color-ink: #e9ecf8;
+  --color-soft: #b4bddb;
+  --color-muted: #8f9bc0;
+
+  --color-violet: #8b7cf6;
+  --color-blue: #4f86f0;
+  --color-caution: #f5b83d;
+  --color-danger: #ff8f8f;
+  --color-good: #4fd1a1;
+
+  /* Contributions: raises or lowers a score. Checked for colour-blind separation. */
+  --color-raises: #4f86f0;
+  --color-lowers: #d9693f;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-canvas);
+  }
+  body {
+    min-height: 100dvh;
+    color: var(--color-ink);
+    font-feature-settings: 'cv11', 'ss03';
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Windows high contrast removes backgrounds, so show the current choice with an outline and keep the data colours. */
+@media (forced-colors: active) {
+  [aria-current='page'],
+  [aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+  [aria-hidden='true'],
+  [role='progressbar'] {
+    forced-color-adjust: none;
+  }
+}
