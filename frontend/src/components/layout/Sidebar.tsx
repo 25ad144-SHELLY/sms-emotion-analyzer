@@ -1,13 +1,14 @@
-import { AudioWaveform, FileSpreadsheet, History, LayoutDashboard, type LucideIcon, MessageSquareText, Network } from 'lucide-react'
+import { AudioWaveform, FileSpreadsheet, History, House, LayoutDashboard, type LucideIcon, MessageSquareText, Network } from 'lucide-react'
 import { NavLink } from 'react-router'
 import type { HealthState } from '../../hooks/useHealth'
 import { StatusBadge } from './StatusBadge'
 
 const ITEMS: { label: string; icon: LucideIcon; to: string }[] = [
-  { label: 'Dashboard', icon: LayoutDashboard, to: '/' },
+  { label: 'Home', icon: House, to: '/' },
   { label: 'Analyzer', icon: MessageSquareText, to: '/analyze' },
   { label: 'Explain', icon: Network, to: '/explain' },
   { label: 'Batch', icon: FileSpreadsheet, to: '/batch' },
+  { label: 'Dashboard', icon: LayoutDashboard, to: '/dashboard' },
   { label: 'History', icon: History, to: '/history' },
 ]
 const ROW = 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium'

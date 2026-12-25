@@ -4,6 +4,7 @@ A web app for exploring the emotion in short English messages. It shows the answ
 
 | Page | What it does |
 |---|---|
+| Home | A quick, playful start: type a message or tap an emotion, and a face reacts. Nothing tried here is saved. |
 | Dashboard | Totals, each emotion's share and activity from your history, for any period, from single messages, batch files or both. Shows labelled sample data until you have some. |
 | Analyzer | The main emotion in one message, how clear the result is, and all six scores |
 | Explain | How much each word raised or lowered a score |

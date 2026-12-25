@@ -99,3 +99,14 @@ def test_every_endpoint_gives_the_same_answer_and_reasons(client, text, reasons)
     assert batch == {"index": 0, **single}
     assert {k: explained[k] for k in single} == single
     assert "".join(part["text"] for part in explained["message_parts"]) == text
+
+
+def test_home_page_examples_show_the_emotion_they_promise(service):
+    source = (FRONTEND / "src" / "lib" / "homeExamples.ts").read_text(encoding="utf-8")
+    examples = {name: a or b for name, a, b in re.findall(r"""^  (\w+): (?:'(.*)'|"(.*)"),$""", source, re.MULTILINE)}
+    assert set(examples) == set(EMOTION_ORDER)
+    for emotion, text in examples.items():
+        result = service.predict(text)
+        assert (result["emotion"], result["status"]) == (emotion, "confident"), text
+    tricky = re.search(r'TRICKY_EXAMPLE = "(.*)"', source).group(1)
+    assert service.predict(tricky)["uncertainty_reasons"] == ["possible_negation"]

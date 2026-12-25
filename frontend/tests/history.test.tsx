@@ -157,7 +157,7 @@ describe('managing', () => {
 
 describe('dashboard', () => {
   test('shows labelled sample data until something real is saved', async () => {
-    const { user } = open('/')
+    const { user } = open('/dashboard')
     expect(screen.getByText('Sample data')).toBeVisible()
     expect(stored()).toBeNull()
     await go(user, 'Analyzer')
@@ -171,7 +171,7 @@ describe('dashboard', () => {
 
   test('adds up messages and files, and can show either alone', async () => {
     put({ messages: [message(1), message(2, { emotion: 'fear', trust: 'uncertain' })], files: [savedFile()] })
-    const { user } = open('/')
+    const { user } = open('/dashboard')
     const all = () => ['Messages analyzed', 'Confident', 'Need a second look'].map(fact)
     expect(all()).toEqual(['1,002', '901', '101'])
     expect(screen.getByRole('row', { name: /^Fear/ })).toHaveTextContent('1,001 99.9%101 unsure')
@@ -184,7 +184,7 @@ describe('dashboard', () => {
 
   test('says so when there is nothing of the chosen kind', async () => {
     put({ messages: [message(1)] })
-    const { user } = open('/')
+    const { user } = open('/dashboard')
     await user.click(screen.getByRole('button', { name: 'Batch files' }))
     expect(screen.getByText('No files in your history yet.')).toBeVisible()
   })

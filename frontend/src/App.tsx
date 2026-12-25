@@ -10,6 +10,7 @@ import { Batch } from './pages/Batch'
 import { Dashboard } from './pages/Dashboard'
 import { Explain } from './pages/Explain'
 import { History } from './pages/History'
+import { Home } from './pages/Home'
 
 export function App() {
   const health = useHealth()
@@ -28,7 +29,8 @@ export function App() {
     <AppShell health={health}>
       <ErrorBoundary key={pathname}>
         <Routes>
-          <Route path="/" element={<Dashboard />} />
+          <Route path="/" element={<Home onConnectionProblem={health.recheck} />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/analyze" element={<Analyzer onConnectionProblem={health.recheck} />} />
           <Route path="/explain" element={<Explain onConnectionProblem={health.recheck} />} />
           <Route path="/batch" element={<Batch batch={batch} />} />

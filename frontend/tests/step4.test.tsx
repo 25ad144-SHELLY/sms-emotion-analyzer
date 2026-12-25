@@ -246,7 +246,7 @@ describe('dashboard', () => {
 
   test('the period changes totals, shares, chart and lists together', async () => {
     put({ messages: [message(1), message(2, { emotion: 'fear', trust: 'negated', at: old, text: 'older one' })], files: [file({ at: old })] })
-    const user = open('/')
+    const user = open('/dashboard')
     await screen.findByRole('table', { name: /^Messages analyzed each/ }, { timeout: 4000 }) // the chart loads separately
     expect([...all(), chartTotal()]).toEqual(['12', '10', '2', 12])
     expect(screen.getByRole('list', { name: 'Where they came from' })).toHaveTextContent('2 typed in the Analyzer10 from 1 batch file')
@@ -266,7 +266,7 @@ describe('dashboard', () => {
 
   test('an empty period says so and offers the way back', async () => {
     put({ messages: [message(1, { at: old })] })
-    const user = open('/')
+    const user = open('/dashboard')
     await user.selectOptions(screen.getByLabelText('Period'), 'Last 7 days')
     expect(screen.getByText('Nothing was analyzed in this period.')).toBeVisible()
     expect(screen.queryByText('Sample data')).toBeNull()
@@ -277,7 +277,7 @@ describe('dashboard', () => {
 
   test('custom dates filter, and dates in the wrong order are explained', async () => {
     put({ messages: [message(1), message(2, { at: old })] })
-    const user = open('/')
+    const user = open('/dashboard')
     await user.selectOptions(screen.getByLabelText('Period'), 'Custom dates')
     expect(fact('Messages analyzed')).toBe('2')
     fireEvent.change(screen.getByLabelText('To'), { target: { value: toField(new Date(old)) } })
@@ -288,7 +288,7 @@ describe('dashboard', () => {
   })
 
   test('sample data stays labelled while it is filtered', async () => {
-    const user = open('/')
+    const user = open('/dashboard')
     for (const period of ['Last 7 days', 'Last 90 days']) {
       await user.selectOptions(screen.getByLabelText('Period'), period)
       expect(screen.getByText('Sample data')).toBeVisible()

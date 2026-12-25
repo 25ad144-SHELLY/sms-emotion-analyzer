@@ -4,11 +4,11 @@ EMOTIS finds the main emotion in a short English message: sadness, joy, love, an
 
 **Accuracy on real SMS has not been measured yet.** The model learned from Twitter messages. See [Results](#results) and [Limits](#limits).
 
-![The Explain page, showing how each word changed the score](docs/images/explain.png)
+![The Home page, where a face reacts to your message](docs/images/home.png)
 
-| Dashboard (sample data) | Analyzer | Batch |
-|---|---|---|
-| ![Dashboard](docs/images/dashboard.png) | ![Analyzer](docs/images/analyzer.png) | ![Batch](docs/images/batch.png) |
+| Explain | Dashboard (sample data) | Analyzer | Batch |
+|---|---|---|---|
+| ![Explain](docs/images/explain.png) | ![Dashboard](docs/images/dashboard.png) | ![Analyzer](docs/images/analyzer.png) | ![Batch](docs/images/batch.png) |
 
 ## Run it
 You need Python 3.12 and Node.js 24. The commands are for PowerShell on Windows.

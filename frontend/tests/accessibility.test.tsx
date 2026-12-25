@@ -25,8 +25,8 @@ const saved = (n: number) => localStorage.setItem('emotis.history', JSON.stringi
 afterEach(() => vi.restoreAllMocks())
 
 test.each([
-  ['/', 'Dashboard'], ['/analyze', 'Analyze a message'], ['/explain', 'Explain a prediction'], ['/batch', 'Analyze a file'],
-  ['/history', 'History'], ['/nowhere', 'Dashboard'],
+  ['/', 'What does your message feel like?'], ['/dashboard', 'Dashboard'], ['/analyze', 'Analyze a message'], ['/explain', 'Explain a prediction'], ['/batch', 'Analyze a file'],
+  ['/history', 'History'], ['/nowhere', 'What does your message feel like?'],
 ])('%s has one main heading and its own browser title', (path, title) => {
   open(path)
   expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual([title])
