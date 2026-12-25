@@ -18,7 +18,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -47,7 +49,48 @@ def norm_key(text: str) -> str:
     return re.sub(r"\s+", " ", text.strip().lower())
 
 
-def run_verification() -> tuple[int, int, list[str]]:
+def write_qc_reports(checks: list[tuple[str, bool, str]]) -> dict[str, Any]:
+    """Persist the 37 preprocessing QC checks as JSON + Markdown."""
+    passed = sum(1 for _, ok, _ in checks if ok)
+    total = len(checks)
+    all_passed = passed == total
+    payload: dict[str, Any] = {
+        "project": "EMOTIS — SMS Emotion Analyzer",
+        "phase": "Preprocessing Quality Control Verification",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "overall_status": "PASS" if all_passed else "FAIL",
+        "checks_passed": passed,
+        "checks_total": total,
+        "checks": [
+            {"check": name, "passed": bool(ok), "detail": detail}
+            for name, ok, detail in checks
+        ],
+    }
+    (REPORTS_DIR / "preprocessing_qc_report.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    md_lines = [
+        "# EMOTIS — Preprocessing Quality Control Report",
+        "",
+        f"> Generated: `{payload['generated_at_utc']}`  ",
+        f"> Overall Status: **`{payload['overall_status']}`** (`{passed}/{total}` checks passed)",
+        "",
+        "| Check | Status | Detail |",
+        "| --- | --- | --- |",
+    ]
+    for name, ok, detail in checks:
+        status = "PASS" if ok else "FAIL"
+        md_lines.append(f"| `{name}` | **{status}** | {detail} |")
+    md_lines.append("")
+    (REPORTS_DIR / "preprocessing_qc_report.md").write_text(
+        "\n".join(md_lines),
+        encoding="utf-8",
+    )
+    return payload
+
+
+def run_verification() -> tuple[int, int, list[str], list[tuple[str, bool, str]]]:
     checks: list[tuple[str, bool, str]] = []
 
     def rec(name: str, ok: bool, detail: str) -> None:
@@ -156,13 +199,16 @@ def run_verification() -> tuple[int, int, list[str]]:
 
     passed = sum(1 for _, ok, _ in checks if ok)
     failures = [f"{n}: {d}" for n, ok, d in checks if not ok]
-    return passed, len(checks), failures
+    return passed, len(checks), failures, checks
 
 
 if __name__ == "__main__":
-    p_cnt, tot, fails = run_verification()
+    p_cnt, tot, fails, checks = run_verification()
     status = "PASS" if p_cnt == tot else "FAIL"
     print(f"[PREPROCESSING QC {status}] {p_cnt}/{tot} checks passed.")
     for f in fails:
         print(f"  FAIL: {f}")
+    if p_cnt == tot:
+        write_qc_reports(checks)
+        print("  Wrote reports/preprocessing_qc_report.md and reports/preprocessing_qc_report.json")
     raise SystemExit(0 if p_cnt == tot else 1)

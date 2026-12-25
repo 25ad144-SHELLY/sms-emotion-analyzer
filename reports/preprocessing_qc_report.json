@@ -1,0 +1,195 @@
+{
+  "project": "EMOTIS — SMS Emotion Analyzer",
+  "phase": "Preprocessing Quality Control Verification",
+  "generated_at_utc": "2026-12-25T04:51:45.969146+00:00",
+  "overall_status": "PASS",
+  "checks_passed": 37,
+  "checks_total": 37,
+  "checks": [
+    {
+      "check": "raw_immutable:training.csv",
+      "passed": true,
+      "detail": "sha256=9AF92BFF5ECF13E7..."
+    },
+    {
+      "check": "raw_immutable:validation.csv",
+      "passed": true,
+      "detail": "sha256=2374B76079E0FCBA..."
+    },
+    {
+      "check": "raw_immutable:test.csv",
+      "passed": true,
+      "detail": "sha256=265F29B7BE3D682A..."
+    },
+    {
+      "check": "schema:train_clean",
+      "passed": true,
+      "detail": "cols=['text', 'label']"
+    },
+    {
+      "check": "non_empty:train_clean",
+      "passed": true,
+      "detail": "empty=0"
+    },
+    {
+      "check": "all_6_labels:train_clean",
+      "passed": true,
+      "detail": "labels=[0, 1, 2, 3, 4, 5]"
+    },
+    {
+      "check": "schema:validation_clean",
+      "passed": true,
+      "detail": "cols=['text', 'label']"
+    },
+    {
+      "check": "non_empty:validation_clean",
+      "passed": true,
+      "detail": "empty=0"
+    },
+    {
+      "check": "all_6_labels:validation_clean",
+      "passed": true,
+      "detail": "labels=[0, 1, 2, 3, 4, 5]"
+    },
+    {
+      "check": "schema:test_clean",
+      "passed": true,
+      "detail": "cols=['text', 'label']"
+    },
+    {
+      "check": "non_empty:test_clean",
+      "passed": true,
+      "detail": "empty=0"
+    },
+    {
+      "check": "all_6_labels:test_clean",
+      "passed": true,
+      "detail": "labels=[0, 1, 2, 3, 4, 5]"
+    },
+    {
+      "check": "test_rows_preserved",
+      "passed": true,
+      "detail": "clean=2000, raw=2000"
+    },
+    {
+      "check": "test_labels_preserved_order",
+      "passed": true,
+      "detail": "1:1 exact label sequence match"
+    },
+    {
+      "check": "zero_dups:train_clean",
+      "passed": true,
+      "detail": "exact_dups=0"
+    },
+    {
+      "check": "zero_conflicts:train_clean",
+      "passed": true,
+      "detail": "conflicts=0"
+    },
+    {
+      "check": "zero_dups:validation_clean",
+      "passed": true,
+      "detail": "exact_dups=0"
+    },
+    {
+      "check": "zero_conflicts:validation_clean",
+      "passed": true,
+      "detail": "conflicts=0"
+    },
+    {
+      "check": "zero_overlap:train_vs_val",
+      "passed": true,
+      "detail": "overlap=0"
+    },
+    {
+      "check": "zero_overlap:train_vs_test",
+      "passed": true,
+      "detail": "overlap=0"
+    },
+    {
+      "check": "zero_overlap:val_vs_test",
+      "passed": true,
+      "detail": "overlap=0"
+    },
+    {
+      "check": "removed_csv_reconciles",
+      "passed": true,
+      "detail": "csv=(80,13,0) vs delta=(80,13,0)"
+    },
+    {
+      "check": "honest_split_ratio_flag",
+      "passed": true,
+      "detail": "ratio=79.97:9.98:10.05, exact_80_10_10_retained=False"
+    },
+    {
+      "check": "plot:final_class_distribution.png",
+      "passed": true,
+      "detail": "bytes=168,521, dims=2664x1238, std=60.2"
+    },
+    {
+      "check": "plot:final_split_distribution.png",
+      "passed": true,
+      "detail": "bytes=145,627, dims=2421x1201, std=55.5"
+    },
+    {
+      "check": "unit:literal_html_entity",
+      "passed": true,
+      "detail": "got='cats & dogs \"happy\"' expected='cats & dogs \"happy\"'"
+    },
+    {
+      "check": "unit:literal_html_tag",
+      "passed": true,
+      "detail": "got='i feel really good' expected='i feel really good'"
+    },
+    {
+      "check": "unit:literal_url",
+      "passed": true,
+      "detail": "got='check <URL> now!' expected='check <URL> now!'"
+    },
+    {
+      "check": "unit:stripped_href_http",
+      "passed": true,
+      "detail": "got='i stopped feeling exhausted <URL> provokingbeauty' expected='i stopped feeling exhausted <URL> provokingbeauty'"
+    },
+    {
+      "check": "unit:stripped_amp",
+      "passed": true,
+      "detail": "got='cooped up & restless' expected='cooped up & restless'"
+    },
+    {
+      "check": "unit:emoji_punct_negation",
+      "passed": true,
+      "detail": "got='I am NOT sad 😢!!!' expected='I am NOT sad 😢!!!'"
+    },
+    {
+      "check": "unit:split_contraction_neg",
+      "passed": true,
+      "detail": "got='i do not feel okay' expected='i do not feel okay'"
+    },
+    {
+      "check": "unit:merged_contraction_neg",
+      "passed": true,
+      "detail": "got='i am sure i did not fail' expected='i am sure i did not fail'"
+    },
+    {
+      "check": "unit:ambiguous_ill_preserved",
+      "passed": true,
+      "detail": "got='finding out that i am not ill' expected='finding out that i am not ill'"
+    },
+    {
+      "check": "unit:ambiguous_were_preserved",
+      "passed": true,
+      "detail": "got='we were very glad' expected='we were very glad'"
+    },
+    {
+      "check": "unit:ambiguous_id_preserved",
+      "passed": true,
+      "detail": "got='id feel better' expected='id feel better'"
+    },
+    {
+      "check": "unit:stopwords_preserved",
+      "passed": true,
+      "detail": "got='i am not going to be afraid of it' expected='i am not going to be afraid of it'"
+    }
+  ]
+}

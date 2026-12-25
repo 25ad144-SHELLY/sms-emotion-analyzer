@@ -1,0 +1,3517 @@
+{
+  "project": "EMOTIS — SMS Emotion Analyzer",
+  "phase": "Phase 2 — TF-IDF Baseline Training",
+  "generated_at_utc": "2026-12-25T04:55:14.607959+00:00",
+  "random_seed": 42,
+  "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)",
+  "n_train": 15920,
+  "n_validation": 1987,
+  "n_test": 2000,
+  "n_candidates": 96,
+  "selection_rule": "max validation macro_f1, then max validation balanced_accuracy",
+  "test_used_for_tuning": false,
+  "test_loaded_before_selection": false,
+  "test_evaluation_count": 1,
+  "selected": {
+    "run_id": 34,
+    "model_family": "linearsvm",
+    "display_name": "Linear SVM",
+    "weighting": "class_weight=balanced",
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 3,
+      "max_features": null,
+      "stop_words": "english",
+      "sublinear_tf": true,
+      "lowercase": true,
+      "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+    },
+    "vocab_size": 8218,
+    "url_token_in_vocab": true,
+    "artifact_path": "models/baseline_best.joblib",
+    "validation_metrics": {
+      "n_rows": 1987,
+      "accuracy": 0.909914,
+      "balanced_accuracy": 0.89518,
+      "macro_f1": 0.884728,
+      "weighted_f1": 0.91036,
+      "per_class": {
+        "sadness": {
+          "label_id": 0,
+          "precision": 0.9375,
+          "recall": 0.927273,
+          "f1": 0.932358,
+          "support": 550
+        },
+        "joy": {
+          "label_id": 1,
+          "precision": 0.941435,
+          "recall": 0.918571,
+          "f1": 0.929863,
+          "support": 700
+        },
+        "love": {
+          "label_id": 2,
+          "precision": 0.814433,
+          "recall": 0.913295,
+          "f1": 0.861035,
+          "support": 173
+        },
+        "anger": {
+          "label_id": 3,
+          "precision": 0.909747,
+          "recall": 0.923077,
+          "f1": 0.916364,
+          "support": 273
+        },
+        "fear": {
+          "label_id": 4,
+          "precision": 0.880597,
+          "recall": 0.838863,
+          "f1": 0.859223,
+          "support": 211
+        },
+        "surprise": {
+          "label_id": 5,
+          "precision": 0.772727,
+          "recall": 0.85,
+          "f1": 0.809524,
+          "support": 80
+        }
+      },
+      "love": {
+        "label_id": 2,
+        "precision": 0.814433,
+        "recall": 0.913295,
+        "f1": 0.861035,
+        "support": 173
+      },
+      "surprise": {
+        "label_id": 5,
+        "precision": 0.772727,
+        "recall": 0.85,
+        "f1": 0.809524,
+        "support": 80
+      },
+      "confusion_matrix": [
+        [
+          510,
+          10,
+          5,
+          13,
+          10,
+          2
+        ],
+        [
+          11,
+          643,
+          29,
+          7,
+          4,
+          6
+        ],
+        [
+          3,
+          12,
+          158,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          4,
+          2,
+          252,
+          5,
+          0
+        ],
+        [
+          7,
+          10,
+          0,
+          5,
+          177,
+          12
+        ],
+        [
+          3,
+          4,
+          0,
+          0,
+          5,
+          68
+        ]
+      ],
+      "classification_report": {
+        "sadness": {
+          "precision": 0.9375,
+          "recall": 0.9272727272727272,
+          "f1-score": 0.9323583180987203,
+          "support": 550.0
+        },
+        "joy": {
+          "precision": 0.9414348462664714,
+          "recall": 0.9185714285714286,
+          "f1-score": 0.9298626174981923,
+          "support": 700.0
+        },
+        "love": {
+          "precision": 0.8144329896907216,
+          "recall": 0.9132947976878613,
+          "f1-score": 0.8610354223433242,
+          "support": 173.0
+        },
+        "anger": {
+          "precision": 0.9097472924187726,
+          "recall": 0.9230769230769231,
+          "f1-score": 0.9163636363636364,
+          "support": 273.0
+        },
+        "fear": {
+          "precision": 0.8805970149253731,
+          "recall": 0.8388625592417062,
+          "f1-score": 0.8592233009708737,
+          "support": 211.0
+        },
+        "surprise": {
+          "precision": 0.7727272727272727,
+          "recall": 0.85,
+          "f1-score": 0.8095238095238095,
+          "support": 80.0
+        },
+        "accuracy": 0.9099144438852541,
+        "macro avg": {
+          "precision": 0.8760732360047685,
+          "recall": 0.895179739308441,
+          "f1-score": 0.8847278507997594,
+          "support": 1987.0
+        },
+        "weighted avg": {
+          "precision": 0.9116816620034147,
+          "recall": 0.9099144438852541,
+          "f1-score": 0.9103600046615289,
+          "support": 1987.0
+        }
+      }
+    },
+    "test_metrics": {
+      "n_rows": 2000,
+      "accuracy": 0.9055,
+      "balanced_accuracy": 0.889337,
+      "macro_f1": 0.869679,
+      "weighted_f1": 0.906949,
+      "per_class": {
+        "sadness": {
+          "label_id": 0,
+          "precision": 0.949212,
+          "recall": 0.932874,
+          "f1": 0.940972,
+          "support": 581
+        },
+        "joy": {
+          "label_id": 1,
+          "precision": 0.954476,
+          "recall": 0.905036,
+          "f1": 0.929099,
+          "support": 695
+        },
+        "love": {
+          "label_id": 2,
+          "precision": 0.737113,
+          "recall": 0.899371,
+          "f1": 0.810198,
+          "support": 159
+        },
+        "anger": {
+          "label_id": 3,
+          "precision": 0.880702,
+          "recall": 0.912727,
+          "f1": 0.896429,
+          "support": 275
+        },
+        "fear": {
+          "label_id": 4,
+          "precision": 0.892523,
+          "recall": 0.852679,
+          "f1": 0.872146,
+          "support": 224
+        },
+        "surprise": {
+          "label_id": 5,
+          "precision": 0.714286,
+          "recall": 0.833333,
+          "f1": 0.769231,
+          "support": 66
+        }
+      },
+      "love": {
+        "label_id": 2,
+        "precision": 0.737113,
+        "recall": 0.899371,
+        "f1": 0.810198,
+        "support": 159
+      },
+      "surprise": {
+        "label_id": 5,
+        "precision": 0.714286,
+        "recall": 0.833333,
+        "f1": 0.769231,
+        "support": 66
+      },
+      "confusion_matrix": [
+        [
+          542,
+          8,
+          3,
+          21,
+          6,
+          1
+        ],
+        [
+          6,
+          629,
+          46,
+          3,
+          3,
+          8
+        ],
+        [
+          1,
+          12,
+          143,
+          2,
+          0,
+          1
+        ],
+        [
+          8,
+          7,
+          1,
+          251,
+          8,
+          0
+        ],
+        [
+          12,
+          0,
+          1,
+          8,
+          191,
+          12
+        ],
+        [
+          2,
+          3,
+          0,
+          0,
+          6,
+          55
+        ]
+      ],
+      "classification_report": {
+        "sadness": {
+          "precision": 0.9492119089316988,
+          "recall": 0.9328743545611016,
+          "f1-score": 0.9409722222222222,
+          "support": 581.0
+        },
+        "joy": {
+          "precision": 0.9544764795144158,
+          "recall": 0.9050359712230216,
+          "f1-score": 0.9290989660265879,
+          "support": 695.0
+        },
+        "love": {
+          "precision": 0.7371134020618557,
+          "recall": 0.89937106918239,
+          "f1-score": 0.8101983002832861,
+          "support": 159.0
+        },
+        "anger": {
+          "precision": 0.8807017543859649,
+          "recall": 0.9127272727272727,
+          "f1-score": 0.8964285714285715,
+          "support": 275.0
+        },
+        "fear": {
+          "precision": 0.8925233644859814,
+          "recall": 0.8526785714285714,
+          "f1-score": 0.8721461187214612,
+          "support": 224.0
+        },
+        "surprise": {
+          "precision": 0.7142857142857143,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.7692307692307693,
+          "support": 66.0
+        },
+        "accuracy": 0.9055,
+        "macro avg": {
+          "precision": 0.8547187706109386,
+          "recall": 0.8893367620759484,
+          "f1-score": 0.869679157985483,
+          "support": 2000.0
+        },
+        "weighted avg": {
+          "precision": 0.9106576882617642,
+          "recall": 0.9055,
+          "f1-score": 0.9069489953751637,
+          "support": 2000.0
+        }
+      }
+    }
+  },
+  "best_per_family": [
+    {
+      "run_id": 32,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.882528,
+      "val_balanced_accuracy": 0.909264,
+      "val_love_f1": 0.863874,
+      "val_surprise_f1": 0.813187
+    },
+    {
+      "run_id": 34,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.884728,
+      "val_balanced_accuracy": 0.89518,
+      "val_love_f1": 0.861035,
+      "val_surprise_f1": 0.809524
+    },
+    {
+      "run_id": 36,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.829081,
+      "val_balanced_accuracy": 0.879356,
+      "val_love_f1": 0.785894,
+      "val_surprise_f1": 0.698113
+    }
+  ],
+  "default_vectorizer_results": [
+    {
+      "run_id": 1,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "val_macro_f1": 0.747409,
+      "val_balanced_accuracy": 0.692419,
+      "val_love_f1": 0.649254,
+      "val_surprise_f1": 0.535714
+    },
+    {
+      "run_id": 2,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "val_macro_f1": 0.849052,
+      "val_balanced_accuracy": 0.867815,
+      "val_love_f1": 0.840206,
+      "val_surprise_f1": 0.77193
+    },
+    {
+      "run_id": 3,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "val_macro_f1": 0.86263,
+      "val_balanced_accuracy": 0.846459,
+      "val_love_f1": 0.807229,
+      "val_surprise_f1": 0.784314
+    },
+    {
+      "run_id": 4,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "val_macro_f1": 0.876524,
+      "val_balanced_accuracy": 0.878702,
+      "val_love_f1": 0.847645,
+      "val_surprise_f1": 0.785276
+    },
+    {
+      "run_id": 5,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "val_macro_f1": 0.330444,
+      "val_balanced_accuracy": 0.356061,
+      "val_love_f1": 0.045198,
+      "val_surprise_f1": 0.0
+    },
+    {
+      "run_id": 6,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "val_macro_f1": 0.75052,
+      "val_balanced_accuracy": 0.812949,
+      "val_love_f1": 0.715596,
+      "val_surprise_f1": 0.586667
+    }
+  ],
+  "top_candidates": [
+    {
+      "run_id": 34,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.884728,
+      "val_balanced_accuracy": 0.89518,
+      "is_selected": true
+    },
+    {
+      "run_id": 46,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.884728,
+      "val_balanced_accuracy": 0.89518,
+      "is_selected": false
+    },
+    {
+      "run_id": 51,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.884607,
+      "val_balanced_accuracy": 0.875481,
+      "is_selected": false
+    },
+    {
+      "run_id": 63,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.884607,
+      "val_balanced_accuracy": 0.875481,
+      "is_selected": false
+    },
+    {
+      "run_id": 75,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.884179,
+      "val_balanced_accuracy": 0.874977,
+      "is_selected": false
+    },
+    {
+      "run_id": 87,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.884179,
+      "val_balanced_accuracy": 0.874977,
+      "is_selected": false
+    },
+    {
+      "run_id": 10,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.883993,
+      "val_balanced_accuracy": 0.894082,
+      "is_selected": false
+    },
+    {
+      "run_id": 22,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.883993,
+      "val_balanced_accuracy": 0.894082,
+      "is_selected": false
+    },
+    {
+      "run_id": 57,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.883458,
+      "val_balanced_accuracy": 0.877504,
+      "is_selected": false
+    },
+    {
+      "run_id": 69,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.883458,
+      "val_balanced_accuracy": 0.877504,
+      "is_selected": false
+    },
+    {
+      "run_id": 32,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.882528,
+      "val_balanced_accuracy": 0.909264,
+      "is_selected": false
+    },
+    {
+      "run_id": 44,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.882528,
+      "val_balanced_accuracy": 0.909264,
+      "is_selected": false
+    },
+    {
+      "run_id": 8,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.882128,
+      "val_balanced_accuracy": 0.906455,
+      "is_selected": false
+    },
+    {
+      "run_id": 20,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.882128,
+      "val_balanced_accuracy": 0.906455,
+      "is_selected": false
+    },
+    {
+      "run_id": 58,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "val_macro_f1": 0.880501,
+      "val_balanced_accuracy": 0.891939,
+      "is_selected": false
+    }
+  ],
+  "all_validation_results": [
+    {
+      "run_id": 1,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": true,
+      "vocab_size": 32758,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.747409,
+      "val_balanced_accuracy": 0.692419,
+      "val_accuracy": 0.824358,
+      "val_weighted_f1": 0.813961,
+      "val_love_f1": 0.649254,
+      "val_surprise_f1": 0.535714,
+      "is_selected": false
+    },
+    {
+      "run_id": 2,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": true,
+      "vocab_size": 32758,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.849052,
+      "val_balanced_accuracy": 0.867815,
+      "val_accuracy": 0.874182,
+      "val_weighted_f1": 0.874982,
+      "val_love_f1": 0.840206,
+      "val_surprise_f1": 0.77193,
+      "is_selected": false
+    },
+    {
+      "run_id": 3,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": true,
+      "vocab_size": 32758,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.86263,
+      "val_balanced_accuracy": 0.846459,
+      "val_accuracy": 0.89532,
+      "val_weighted_f1": 0.894095,
+      "val_love_f1": 0.807229,
+      "val_surprise_f1": 0.784314,
+      "is_selected": false
+    },
+    {
+      "run_id": 4,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": true,
+      "vocab_size": 32758,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.876524,
+      "val_balanced_accuracy": 0.878702,
+      "val_accuracy": 0.905888,
+      "val_weighted_f1": 0.905986,
+      "val_love_f1": 0.847645,
+      "val_surprise_f1": 0.785276,
+      "is_selected": false
+    },
+    {
+      "run_id": 5,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": true,
+      "vocab_size": 32758,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.330444,
+      "val_balanced_accuracy": 0.356061,
+      "val_accuracy": 0.620533,
+      "val_weighted_f1": 0.523604,
+      "val_love_f1": 0.045198,
+      "val_surprise_f1": 0.0,
+      "is_selected": false
+    },
+    {
+      "run_id": 6,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": true,
+      "vocab_size": 32758,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.75052,
+      "val_balanced_accuracy": 0.812949,
+      "val_accuracy": 0.791142,
+      "val_weighted_f1": 0.799014,
+      "val_love_f1": 0.715596,
+      "val_surprise_f1": 0.586667,
+      "is_selected": false
+    },
+    {
+      "run_id": 7,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 14833,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.863097,
+      "val_balanced_accuracy": 0.832097,
+      "val_accuracy": 0.897333,
+      "val_weighted_f1": 0.895156,
+      "val_love_f1": 0.829582,
+      "val_surprise_f1": 0.774648,
+      "is_selected": false
+    },
+    {
+      "run_id": 8,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 14833,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.882128,
+      "val_balanced_accuracy": 0.906455,
+      "val_accuracy": 0.906392,
+      "val_weighted_f1": 0.907441,
+      "val_love_f1": 0.863158,
+      "val_surprise_f1": 0.811111,
+      "is_selected": false
+    },
+    {
+      "run_id": 9,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 14833,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.879536,
+      "val_balanced_accuracy": 0.875658,
+      "val_accuracy": 0.909411,
+      "val_weighted_f1": 0.909074,
+      "val_love_f1": 0.853026,
+      "val_surprise_f1": 0.792453,
+      "is_selected": false
+    },
+    {
+      "run_id": 10,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 14833,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.883993,
+      "val_balanced_accuracy": 0.894082,
+      "val_accuracy": 0.909914,
+      "val_weighted_f1": 0.910352,
+      "val_love_f1": 0.865014,
+      "val_surprise_f1": 0.809524,
+      "is_selected": false
+    },
+    {
+      "run_id": 11,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 14833,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.589601,
+      "val_balanced_accuracy": 0.550111,
+      "val_accuracy": 0.759436,
+      "val_weighted_f1": 0.722134,
+      "val_love_f1": 0.303922,
+      "val_surprise_f1": 0.222222,
+      "is_selected": false
+    },
+    {
+      "run_id": 12,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 14833,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.826143,
+      "val_balanced_accuracy": 0.878934,
+      "val_accuracy": 0.861097,
+      "val_weighted_f1": 0.865607,
+      "val_love_f1": 0.796992,
+      "val_surprise_f1": 0.704225,
+      "is_selected": false
+    },
+    {
+      "run_id": 13,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 20000,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.760247,
+      "val_balanced_accuracy": 0.705433,
+      "val_accuracy": 0.831404,
+      "val_weighted_f1": 0.822242,
+      "val_love_f1": 0.673993,
+      "val_surprise_f1": 0.561404,
+      "is_selected": false
+    },
+    {
+      "run_id": 14,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 20000,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.849845,
+      "val_balanced_accuracy": 0.867722,
+      "val_accuracy": 0.876699,
+      "val_weighted_f1": 0.877388,
+      "val_love_f1": 0.845361,
+      "val_surprise_f1": 0.764706,
+      "is_selected": false
+    },
+    {
+      "run_id": 15,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 20000,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.863129,
+      "val_balanced_accuracy": 0.848989,
+      "val_accuracy": 0.895823,
+      "val_weighted_f1": 0.894877,
+      "val_love_f1": 0.810651,
+      "val_surprise_f1": 0.771242,
+      "is_selected": false
+    },
+    {
+      "run_id": 16,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 20000,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.878876,
+      "val_balanced_accuracy": 0.885455,
+      "val_accuracy": 0.905385,
+      "val_weighted_f1": 0.905721,
+      "val_love_f1": 0.846154,
+      "val_surprise_f1": 0.802395,
+      "is_selected": false
+    },
+    {
+      "run_id": 17,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 20000,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.373041,
+      "val_balanced_accuracy": 0.383373,
+      "val_accuracy": 0.640664,
+      "val_weighted_f1": 0.557762,
+      "val_love_f1": 0.077778,
+      "val_surprise_f1": 0.0,
+      "is_selected": false
+    },
+    {
+      "run_id": 18,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 20000,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.751227,
+      "val_balanced_accuracy": 0.810122,
+      "val_accuracy": 0.794665,
+      "val_weighted_f1": 0.802708,
+      "val_love_f1": 0.711316,
+      "val_surprise_f1": 0.571429,
+      "is_selected": false
+    },
+    {
+      "run_id": 19,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 14833,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.863097,
+      "val_balanced_accuracy": 0.832097,
+      "val_accuracy": 0.897333,
+      "val_weighted_f1": 0.895156,
+      "val_love_f1": 0.829582,
+      "val_surprise_f1": 0.774648,
+      "is_selected": false
+    },
+    {
+      "run_id": 20,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 14833,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.882128,
+      "val_balanced_accuracy": 0.906455,
+      "val_accuracy": 0.906392,
+      "val_weighted_f1": 0.907441,
+      "val_love_f1": 0.863158,
+      "val_surprise_f1": 0.811111,
+      "is_selected": false
+    },
+    {
+      "run_id": 21,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 14833,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.879536,
+      "val_balanced_accuracy": 0.875658,
+      "val_accuracy": 0.909411,
+      "val_weighted_f1": 0.909074,
+      "val_love_f1": 0.853026,
+      "val_surprise_f1": 0.792453,
+      "is_selected": false
+    },
+    {
+      "run_id": 22,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 14833,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.883993,
+      "val_balanced_accuracy": 0.894082,
+      "val_accuracy": 0.909914,
+      "val_weighted_f1": 0.910352,
+      "val_love_f1": 0.865014,
+      "val_surprise_f1": 0.809524,
+      "is_selected": false
+    },
+    {
+      "run_id": 23,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 14833,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.589601,
+      "val_balanced_accuracy": 0.550111,
+      "val_accuracy": 0.759436,
+      "val_weighted_f1": 0.722134,
+      "val_love_f1": 0.303922,
+      "val_surprise_f1": 0.222222,
+      "is_selected": false
+    },
+    {
+      "run_id": 24,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 14833,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.826143,
+      "val_balanced_accuracy": 0.878934,
+      "val_accuracy": 0.861097,
+      "val_weighted_f1": 0.865607,
+      "val_love_f1": 0.796992,
+      "val_surprise_f1": 0.704225,
+      "is_selected": false
+    },
+    {
+      "run_id": 25,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 19468,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.761447,
+      "val_balanced_accuracy": 0.706589,
+      "val_accuracy": 0.832411,
+      "val_weighted_f1": 0.823308,
+      "val_love_f1": 0.673993,
+      "val_surprise_f1": 0.561404,
+      "is_selected": false
+    },
+    {
+      "run_id": 26,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 19468,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.851308,
+      "val_balanced_accuracy": 0.8687,
+      "val_accuracy": 0.877705,
+      "val_weighted_f1": 0.878311,
+      "val_love_f1": 0.849741,
+      "val_surprise_f1": 0.764706,
+      "is_selected": false
+    },
+    {
+      "run_id": 27,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 19468,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.864024,
+      "val_balanced_accuracy": 0.849302,
+      "val_accuracy": 0.895823,
+      "val_weighted_f1": 0.894895,
+      "val_love_f1": 0.807122,
+      "val_surprise_f1": 0.776316,
+      "is_selected": false
+    },
+    {
+      "run_id": 28,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 19468,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.878726,
+      "val_balanced_accuracy": 0.885877,
+      "val_accuracy": 0.904882,
+      "val_weighted_f1": 0.905253,
+      "val_love_f1": 0.846995,
+      "val_surprise_f1": 0.802395,
+      "is_selected": false
+    },
+    {
+      "run_id": 29,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 19468,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.374353,
+      "val_balanced_accuracy": 0.384466,
+      "val_accuracy": 0.641671,
+      "val_weighted_f1": 0.558961,
+      "val_love_f1": 0.077778,
+      "val_surprise_f1": 0.0,
+      "is_selected": false
+    },
+    {
+      "run_id": 30,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 19468,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.753436,
+      "val_balanced_accuracy": 0.812609,
+      "val_accuracy": 0.796678,
+      "val_weighted_f1": 0.804604,
+      "val_love_f1": 0.717593,
+      "val_surprise_f1": 0.571429,
+      "is_selected": false
+    },
+    {
+      "run_id": 31,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 8218,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.8621,
+      "val_balanced_accuracy": 0.834029,
+      "val_accuracy": 0.897333,
+      "val_weighted_f1": 0.895287,
+      "val_love_f1": 0.838095,
+      "val_surprise_f1": 0.763889,
+      "is_selected": false
+    },
+    {
+      "run_id": 32,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 8218,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.882528,
+      "val_balanced_accuracy": 0.909264,
+      "val_accuracy": 0.906895,
+      "val_weighted_f1": 0.908031,
+      "val_love_f1": 0.863874,
+      "val_surprise_f1": 0.813187,
+      "is_selected": false
+    },
+    {
+      "run_id": 33,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 8218,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.879172,
+      "val_balanced_accuracy": 0.872573,
+      "val_accuracy": 0.907901,
+      "val_weighted_f1": 0.907408,
+      "val_love_f1": 0.847953,
+      "val_surprise_f1": 0.802548,
+      "is_selected": false
+    },
+    {
+      "run_id": 34,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 8218,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.884728,
+      "val_balanced_accuracy": 0.89518,
+      "val_accuracy": 0.909914,
+      "val_weighted_f1": 0.91036,
+      "val_love_f1": 0.861035,
+      "val_surprise_f1": 0.809524,
+      "is_selected": true
+    },
+    {
+      "run_id": 35,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 8218,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.662149,
+      "val_balanced_accuracy": 0.613249,
+      "val_accuracy": 0.796175,
+      "val_weighted_f1": 0.770979,
+      "val_love_f1": 0.425339,
+      "val_surprise_f1": 0.333333,
+      "is_selected": false
+    },
+    {
+      "run_id": 36,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 8218,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.829081,
+      "val_balanced_accuracy": 0.879356,
+      "val_accuracy": 0.865627,
+      "val_weighted_f1": 0.870168,
+      "val_love_f1": 0.785894,
+      "val_surprise_f1": 0.698113,
+      "is_selected": false
+    },
+    {
+      "run_id": 37,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 19468,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.761447,
+      "val_balanced_accuracy": 0.706589,
+      "val_accuracy": 0.832411,
+      "val_weighted_f1": 0.823308,
+      "val_love_f1": 0.673993,
+      "val_surprise_f1": 0.561404,
+      "is_selected": false
+    },
+    {
+      "run_id": 38,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 19468,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.851308,
+      "val_balanced_accuracy": 0.8687,
+      "val_accuracy": 0.877705,
+      "val_weighted_f1": 0.878311,
+      "val_love_f1": 0.849741,
+      "val_surprise_f1": 0.764706,
+      "is_selected": false
+    },
+    {
+      "run_id": 39,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 19468,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.864024,
+      "val_balanced_accuracy": 0.849302,
+      "val_accuracy": 0.895823,
+      "val_weighted_f1": 0.894895,
+      "val_love_f1": 0.807122,
+      "val_surprise_f1": 0.776316,
+      "is_selected": false
+    },
+    {
+      "run_id": 40,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 19468,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.878726,
+      "val_balanced_accuracy": 0.885877,
+      "val_accuracy": 0.904882,
+      "val_weighted_f1": 0.905253,
+      "val_love_f1": 0.846995,
+      "val_surprise_f1": 0.802395,
+      "is_selected": false
+    },
+    {
+      "run_id": 41,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 19468,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.374353,
+      "val_balanced_accuracy": 0.384466,
+      "val_accuracy": 0.641671,
+      "val_weighted_f1": 0.558961,
+      "val_love_f1": 0.077778,
+      "val_surprise_f1": 0.0,
+      "is_selected": false
+    },
+    {
+      "run_id": 42,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 19468,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.753436,
+      "val_balanced_accuracy": 0.812609,
+      "val_accuracy": 0.796678,
+      "val_weighted_f1": 0.804604,
+      "val_love_f1": 0.717593,
+      "val_surprise_f1": 0.571429,
+      "is_selected": false
+    },
+    {
+      "run_id": 43,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 8218,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.8621,
+      "val_balanced_accuracy": 0.834029,
+      "val_accuracy": 0.897333,
+      "val_weighted_f1": 0.895287,
+      "val_love_f1": 0.838095,
+      "val_surprise_f1": 0.763889,
+      "is_selected": false
+    },
+    {
+      "run_id": 44,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 8218,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.882528,
+      "val_balanced_accuracy": 0.909264,
+      "val_accuracy": 0.906895,
+      "val_weighted_f1": 0.908031,
+      "val_love_f1": 0.863874,
+      "val_surprise_f1": 0.813187,
+      "is_selected": false
+    },
+    {
+      "run_id": 45,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 8218,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.879172,
+      "val_balanced_accuracy": 0.872573,
+      "val_accuracy": 0.907901,
+      "val_weighted_f1": 0.907408,
+      "val_love_f1": 0.847953,
+      "val_surprise_f1": 0.802548,
+      "is_selected": false
+    },
+    {
+      "run_id": 46,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 8218,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.884728,
+      "val_balanced_accuracy": 0.89518,
+      "val_accuracy": 0.909914,
+      "val_weighted_f1": 0.91036,
+      "val_love_f1": 0.861035,
+      "val_surprise_f1": 0.809524,
+      "is_selected": false
+    },
+    {
+      "run_id": 47,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 8218,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.662149,
+      "val_balanced_accuracy": 0.613249,
+      "val_accuracy": 0.796175,
+      "val_weighted_f1": 0.770979,
+      "val_love_f1": 0.425339,
+      "val_surprise_f1": 0.333333,
+      "is_selected": false
+    },
+    {
+      "run_id": 48,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 8218,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.829081,
+      "val_balanced_accuracy": 0.879356,
+      "val_accuracy": 0.865627,
+      "val_weighted_f1": 0.870168,
+      "val_love_f1": 0.785894,
+      "val_surprise_f1": 0.698113,
+      "is_selected": false
+    },
+    {
+      "run_id": 49,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 7221,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.827531,
+      "val_balanced_accuracy": 0.789205,
+      "val_accuracy": 0.871666,
+      "val_weighted_f1": 0.868046,
+      "val_love_f1": 0.771812,
+      "val_surprise_f1": 0.706767,
+      "is_selected": false
+    },
+    {
+      "run_id": 50,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 7221,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.869022,
+      "val_balanced_accuracy": 0.900415,
+      "val_accuracy": 0.89079,
+      "val_weighted_f1": 0.892142,
+      "val_love_f1": 0.850515,
+      "val_surprise_f1": 0.808743,
+      "is_selected": false
+    },
+    {
+      "run_id": 51,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 7221,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.884607,
+      "val_balanced_accuracy": 0.875481,
+      "val_accuracy": 0.907398,
+      "val_weighted_f1": 0.906898,
+      "val_love_f1": 0.868035,
+      "val_surprise_f1": 0.825806,
+      "is_selected": false
+    },
+    {
+      "run_id": 52,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 7221,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.879551,
+      "val_balanced_accuracy": 0.892438,
+      "val_accuracy": 0.902869,
+      "val_weighted_f1": 0.903506,
+      "val_love_f1": 0.853261,
+      "val_surprise_f1": 0.804734,
+      "is_selected": false
+    },
+    {
+      "run_id": 53,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 7221,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.419735,
+      "val_balanced_accuracy": 0.42078,
+      "val_accuracy": 0.6769,
+      "val_weighted_f1": 0.603859,
+      "val_love_f1": 0.10929,
+      "val_surprise_f1": 0.0,
+      "is_selected": false
+    },
+    {
+      "run_id": 54,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 7221,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.80318,
+      "val_balanced_accuracy": 0.849617,
+      "val_accuracy": 0.842476,
+      "val_weighted_f1": 0.847349,
+      "val_love_f1": 0.757426,
+      "val_surprise_f1": 0.660194,
+      "is_selected": false
+    },
+    {
+      "run_id": 55,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 6939,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.849595,
+      "val_balanced_accuracy": 0.821535,
+      "val_accuracy": 0.883744,
+      "val_weighted_f1": 0.881641,
+      "val_love_f1": 0.815287,
+      "val_surprise_f1": 0.769231,
+      "is_selected": false
+    },
+    {
+      "run_id": 56,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 6939,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.87456,
+      "val_balanced_accuracy": 0.906757,
+      "val_accuracy": 0.894816,
+      "val_weighted_f1": 0.896176,
+      "val_love_f1": 0.848329,
+      "val_surprise_f1": 0.826087,
+      "is_selected": false
+    },
+    {
+      "run_id": 57,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 6939,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.883458,
+      "val_balanced_accuracy": 0.877504,
+      "val_accuracy": 0.904882,
+      "val_weighted_f1": 0.90455,
+      "val_love_f1": 0.848837,
+      "val_surprise_f1": 0.840764,
+      "is_selected": false
+    },
+    {
+      "run_id": 58,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 6939,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.880501,
+      "val_balanced_accuracy": 0.891939,
+      "val_accuracy": 0.903875,
+      "val_weighted_f1": 0.904458,
+      "val_love_f1": 0.855586,
+      "val_surprise_f1": 0.819277,
+      "is_selected": false
+    },
+    {
+      "run_id": 59,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 6939,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.547423,
+      "val_balanced_accuracy": 0.514537,
+      "val_accuracy": 0.732763,
+      "val_weighted_f1": 0.691725,
+      "val_love_f1": 0.303922,
+      "val_surprise_f1": 0.117647,
+      "is_selected": false
+    },
+    {
+      "run_id": 60,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 6939,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.809719,
+      "val_balanced_accuracy": 0.856768,
+      "val_accuracy": 0.845999,
+      "val_weighted_f1": 0.850184,
+      "val_love_f1": 0.769231,
+      "val_surprise_f1": 0.679426,
+      "is_selected": false
+    },
+    {
+      "run_id": 61,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 7221,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.827531,
+      "val_balanced_accuracy": 0.789205,
+      "val_accuracy": 0.871666,
+      "val_weighted_f1": 0.868046,
+      "val_love_f1": 0.771812,
+      "val_surprise_f1": 0.706767,
+      "is_selected": false
+    },
+    {
+      "run_id": 62,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 7221,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.869022,
+      "val_balanced_accuracy": 0.900415,
+      "val_accuracy": 0.89079,
+      "val_weighted_f1": 0.892142,
+      "val_love_f1": 0.850515,
+      "val_surprise_f1": 0.808743,
+      "is_selected": false
+    },
+    {
+      "run_id": 63,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 7221,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.884607,
+      "val_balanced_accuracy": 0.875481,
+      "val_accuracy": 0.907398,
+      "val_weighted_f1": 0.906898,
+      "val_love_f1": 0.868035,
+      "val_surprise_f1": 0.825806,
+      "is_selected": false
+    },
+    {
+      "run_id": 64,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 7221,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.879551,
+      "val_balanced_accuracy": 0.892438,
+      "val_accuracy": 0.902869,
+      "val_weighted_f1": 0.903506,
+      "val_love_f1": 0.853261,
+      "val_surprise_f1": 0.804734,
+      "is_selected": false
+    },
+    {
+      "run_id": 65,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 7221,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.419735,
+      "val_balanced_accuracy": 0.42078,
+      "val_accuracy": 0.6769,
+      "val_weighted_f1": 0.603859,
+      "val_love_f1": 0.10929,
+      "val_surprise_f1": 0.0,
+      "is_selected": false
+    },
+    {
+      "run_id": 66,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 7221,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.80318,
+      "val_balanced_accuracy": 0.849617,
+      "val_accuracy": 0.842476,
+      "val_weighted_f1": 0.847349,
+      "val_love_f1": 0.757426,
+      "val_surprise_f1": 0.660194,
+      "is_selected": false
+    },
+    {
+      "run_id": 67,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 6939,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.849595,
+      "val_balanced_accuracy": 0.821535,
+      "val_accuracy": 0.883744,
+      "val_weighted_f1": 0.881641,
+      "val_love_f1": 0.815287,
+      "val_surprise_f1": 0.769231,
+      "is_selected": false
+    },
+    {
+      "run_id": 68,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 6939,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.87456,
+      "val_balanced_accuracy": 0.906757,
+      "val_accuracy": 0.894816,
+      "val_weighted_f1": 0.896176,
+      "val_love_f1": 0.848329,
+      "val_surprise_f1": 0.826087,
+      "is_selected": false
+    },
+    {
+      "run_id": 69,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 6939,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.883458,
+      "val_balanced_accuracy": 0.877504,
+      "val_accuracy": 0.904882,
+      "val_weighted_f1": 0.90455,
+      "val_love_f1": 0.848837,
+      "val_surprise_f1": 0.840764,
+      "is_selected": false
+    },
+    {
+      "run_id": 70,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 6939,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.880501,
+      "val_balanced_accuracy": 0.891939,
+      "val_accuracy": 0.903875,
+      "val_weighted_f1": 0.904458,
+      "val_love_f1": 0.855586,
+      "val_surprise_f1": 0.819277,
+      "is_selected": false
+    },
+    {
+      "run_id": 71,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 6939,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.547423,
+      "val_balanced_accuracy": 0.514537,
+      "val_accuracy": 0.732763,
+      "val_weighted_f1": 0.691725,
+      "val_love_f1": 0.303922,
+      "val_surprise_f1": 0.117647,
+      "is_selected": false
+    },
+    {
+      "run_id": 72,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 2,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 6939,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.809719,
+      "val_balanced_accuracy": 0.856768,
+      "val_accuracy": 0.845999,
+      "val_weighted_f1": 0.850184,
+      "val_love_f1": 0.769231,
+      "val_surprise_f1": 0.679426,
+      "is_selected": false
+    },
+    {
+      "run_id": 73,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 5126,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.825987,
+      "val_balanced_accuracy": 0.789443,
+      "val_accuracy": 0.871666,
+      "val_weighted_f1": 0.868061,
+      "val_love_f1": 0.773333,
+      "val_surprise_f1": 0.701493,
+      "is_selected": false
+    },
+    {
+      "run_id": 74,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 5126,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.866328,
+      "val_balanced_accuracy": 0.898532,
+      "val_accuracy": 0.88928,
+      "val_weighted_f1": 0.890694,
+      "val_love_f1": 0.848329,
+      "val_surprise_f1": 0.8,
+      "is_selected": false
+    },
+    {
+      "run_id": 75,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 5126,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.884179,
+      "val_balanced_accuracy": 0.874977,
+      "val_accuracy": 0.906895,
+      "val_weighted_f1": 0.906362,
+      "val_love_f1": 0.855457,
+      "val_surprise_f1": 0.833333,
+      "is_selected": false
+    },
+    {
+      "run_id": 76,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 5126,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.875631,
+      "val_balanced_accuracy": 0.892353,
+      "val_accuracy": 0.899849,
+      "val_weighted_f1": 0.900696,
+      "val_love_f1": 0.848649,
+      "val_surprise_f1": 0.793103,
+      "is_selected": false
+    },
+    {
+      "run_id": 77,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 5126,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.473755,
+      "val_balanced_accuracy": 0.458779,
+      "val_accuracy": 0.70156,
+      "val_weighted_f1": 0.643391,
+      "val_love_f1": 0.197917,
+      "val_surprise_f1": 0.024691,
+      "is_selected": false
+    },
+    {
+      "run_id": 78,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 5126,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.811108,
+      "val_balanced_accuracy": 0.856725,
+      "val_accuracy": 0.848515,
+      "val_weighted_f1": 0.852815,
+      "val_love_f1": 0.773067,
+      "val_surprise_f1": 0.673171,
+      "is_selected": false
+    },
+    {
+      "run_id": 79,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 4849,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.852642,
+      "val_balanced_accuracy": 0.826183,
+      "val_accuracy": 0.885757,
+      "val_weighted_f1": 0.883884,
+      "val_love_f1": 0.830189,
+      "val_surprise_f1": 0.769231,
+      "is_selected": false
+    },
+    {
+      "run_id": 80,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 4849,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.87344,
+      "val_balanced_accuracy": 0.906097,
+      "val_accuracy": 0.894313,
+      "val_weighted_f1": 0.895723,
+      "val_love_f1": 0.846154,
+      "val_surprise_f1": 0.821622,
+      "is_selected": false
+    },
+    {
+      "run_id": 81,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 4849,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.87899,
+      "val_balanced_accuracy": 0.874599,
+      "val_accuracy": 0.902365,
+      "val_weighted_f1": 0.902083,
+      "val_love_f1": 0.84058,
+      "val_surprise_f1": 0.835443,
+      "is_selected": false
+    },
+    {
+      "run_id": 82,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 4849,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.878949,
+      "val_balanced_accuracy": 0.891828,
+      "val_accuracy": 0.902869,
+      "val_weighted_f1": 0.903423,
+      "val_love_f1": 0.858696,
+      "val_surprise_f1": 0.816568,
+      "is_selected": false
+    },
+    {
+      "run_id": 83,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 4849,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.60738,
+      "val_balanced_accuracy": 0.563324,
+      "val_accuracy": 0.761449,
+      "val_weighted_f1": 0.730875,
+      "val_love_f1": 0.390698,
+      "val_surprise_f1": 0.21978,
+      "is_selected": false
+    },
+    {
+      "run_id": 84,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": null,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 4849,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.813403,
+      "val_balanced_accuracy": 0.859741,
+      "val_accuracy": 0.848012,
+      "val_weighted_f1": 0.851858,
+      "val_love_f1": 0.772379,
+      "val_surprise_f1": 0.699029,
+      "is_selected": false
+    },
+    {
+      "run_id": 85,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 5126,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.825987,
+      "val_balanced_accuracy": 0.789443,
+      "val_accuracy": 0.871666,
+      "val_weighted_f1": 0.868061,
+      "val_love_f1": 0.773333,
+      "val_surprise_f1": 0.701493,
+      "is_selected": false
+    },
+    {
+      "run_id": 86,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 5126,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.866328,
+      "val_balanced_accuracy": 0.898532,
+      "val_accuracy": 0.88928,
+      "val_weighted_f1": 0.890694,
+      "val_love_f1": 0.848329,
+      "val_surprise_f1": 0.8,
+      "is_selected": false
+    },
+    {
+      "run_id": 87,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 5126,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.884179,
+      "val_balanced_accuracy": 0.874977,
+      "val_accuracy": 0.906895,
+      "val_weighted_f1": 0.906362,
+      "val_love_f1": 0.855457,
+      "val_surprise_f1": 0.833333,
+      "is_selected": false
+    },
+    {
+      "run_id": 88,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 5126,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.875631,
+      "val_balanced_accuracy": 0.892353,
+      "val_accuracy": 0.899849,
+      "val_weighted_f1": 0.900696,
+      "val_love_f1": 0.848649,
+      "val_surprise_f1": 0.793103,
+      "is_selected": false
+    },
+    {
+      "run_id": 89,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 5126,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.473755,
+      "val_balanced_accuracy": 0.458779,
+      "val_accuracy": 0.70156,
+      "val_weighted_f1": 0.643391,
+      "val_love_f1": 0.197917,
+      "val_surprise_f1": 0.024691,
+      "is_selected": false
+    },
+    {
+      "run_id": 90,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": null,
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 5126,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.811108,
+      "val_balanced_accuracy": 0.856725,
+      "val_accuracy": 0.848515,
+      "val_weighted_f1": 0.852815,
+      "val_love_f1": 0.773067,
+      "val_surprise_f1": 0.673171,
+      "is_selected": false
+    },
+    {
+      "run_id": 91,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 4849,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.852642,
+      "val_balanced_accuracy": 0.826183,
+      "val_accuracy": 0.885757,
+      "val_weighted_f1": 0.883884,
+      "val_love_f1": 0.830189,
+      "val_surprise_f1": 0.769231,
+      "is_selected": false
+    },
+    {
+      "run_id": 92,
+      "model_family": "logreg",
+      "display_name": "Logistic Regression",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 4849,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.87344,
+      "val_balanced_accuracy": 0.906097,
+      "val_accuracy": 0.894313,
+      "val_weighted_f1": 0.895723,
+      "val_love_f1": 0.846154,
+      "val_surprise_f1": 0.821622,
+      "is_selected": false
+    },
+    {
+      "run_id": 93,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 4849,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.87899,
+      "val_balanced_accuracy": 0.874599,
+      "val_accuracy": 0.902365,
+      "val_weighted_f1": 0.902083,
+      "val_love_f1": 0.84058,
+      "val_surprise_f1": 0.835443,
+      "is_selected": false
+    },
+    {
+      "run_id": 94,
+      "model_family": "linearsvm",
+      "display_name": "Linear SVM",
+      "weighting": "class_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 4849,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.878949,
+      "val_balanced_accuracy": 0.891828,
+      "val_accuracy": 0.902869,
+      "val_weighted_f1": 0.903423,
+      "val_love_f1": 0.858696,
+      "val_surprise_f1": 0.816568,
+      "is_selected": false
+    },
+    {
+      "run_id": 95,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=None",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 4849,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.60738,
+      "val_balanced_accuracy": 0.563324,
+      "val_accuracy": 0.761449,
+      "val_weighted_f1": 0.730875,
+      "val_love_f1": 0.390698,
+      "val_surprise_f1": 0.21978,
+      "is_selected": false
+    },
+    {
+      "run_id": 96,
+      "model_family": "mnb",
+      "display_name": "Multinomial Naive Bayes",
+      "weighting": "sample_weight=balanced",
+      "vectorizer": {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "min_df": 3,
+        "max_features": 20000,
+        "stop_words": "english",
+        "sublinear_tf": true,
+        "lowercase": true,
+        "token_pattern": "(?u)(?:<url>|\\b\\w+\\b)"
+      },
+      "is_default_vectorizer": false,
+      "vocab_size": 4849,
+      "url_token_in_vocab": true,
+      "val_macro_f1": 0.813403,
+      "val_balanced_accuracy": 0.859741,
+      "val_accuracy": 0.848012,
+      "val_weighted_f1": 0.851858,
+      "val_love_f1": 0.772379,
+      "val_surprise_f1": 0.699029,
+      "is_selected": false
+    }
+  ],
+  "outputs": {
+    "baseline_best": "models/baseline_best.joblib",
+    "tfidf_vectorizer": "models/tfidf_vectorizer.joblib",
+    "tfidf_logreg": "models/tfidf_logreg.joblib",
+    "tfidf_linearsvm": "models/tfidf_linearsvm.joblib",
+    "tfidf_mnb": "models/tfidf_mnb.joblib",
+    "baseline_report_json": "reports/baseline_report.json",
+    "baseline_report_md": "reports/baseline_report.md",
+    "figure_val_macro_f1": "reports/figures/09_baseline_val_macro_f1.png",
+    "figure_per_class_f1": "reports/figures/10_baseline_per_class_f1.png",
+    "figure_confusion": "reports/figures/11_baseline_confusion_matrices.png"
+  }
+}
