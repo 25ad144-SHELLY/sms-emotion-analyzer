@@ -5,6 +5,7 @@ const VIEW = {
   ok: { dot: 'bg-good', label: 'Model ready' },
   unavailable: { dot: 'bg-caution', label: 'Model not loaded' },
   offline: { dot: 'bg-danger', label: 'Backend offline' },
+  no_backend: { dot: 'bg-muted', label: 'Demo without a backend' },
 } as const
 
 export function StatusBadge({ state, health, recheck }: HealthState & { recheck: () => void }) {

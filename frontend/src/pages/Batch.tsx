@@ -41,7 +41,7 @@ export function Batch({ batch }: { batch: BatchState }) {
   return (
     <>
       <PageHeader title="Analyze a file">
-        Find the main emotion in every message of a CSV file. Messages go only to your own backend. History keeps the file’s name and totals, never its messages.
+        Find the main emotion in every message of a CSV file. Messages go only to the EMOTIS backend. History keeps the file’s name and totals, never its messages.
       </PageHeader>
       <div className="mt-8 space-y-6">
         {!source ? <FileDrop error={batch.fileError} reading={batch.reading} onFile={batch.open} /> : (

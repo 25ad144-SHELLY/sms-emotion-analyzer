@@ -5,7 +5,9 @@ import { defineConfig } from 'vitest/config'
 // Requests to /api go to the FastAPI backend, so the browser only ever talks to one origin.
 const proxy = { '/api': process.env.EMOTIS_API_URL ?? 'http://127.0.0.1:8000' }
 
-export default defineConfig({
+// GitHub Pages serves the site from a folder named after the repository. Everywhere else it is at the root.
+export default defineConfig(({ mode }) => ({
+  base: mode === 'pages' ? '/sms-emotion-analyzer/' : '/',
   plugins: [react(), tailwindcss()],
   server: {
     host: '127.0.0.1',
@@ -21,4 +23,4 @@ export default defineConfig({
     // Whole pages are slow to render when every core is busy, so leave some free and allow for a slow computer.
     maxWorkers: '50%', testTimeout: 15_000,
   },
-})
+}))

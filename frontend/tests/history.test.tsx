@@ -33,8 +33,11 @@ function open(path: string, reply: (text: string) => Prediction = () => happy) {
   render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>)
   return { user: userEvent.setup(), sent }
 }
-const go = (user: ReturnType<typeof userEvent.setup>, name: string) =>
-  user.click(within(screen.getByRole('navigation')).getByRole('link', { name }))
+async function go(user: ReturnType<typeof userEvent.setup>, name: string) {
+  await user.click(within(screen.getByRole('navigation')).getByRole('link', { name }))
+  // The heading gets focus a moment later. Typing before that would lose letters.
+  await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toHaveFocus())
+}
 const fact = (label: string) => screen.getByText(label, { selector: 'dt' }).nextElementSibling!.textContent
 async function analyze(user: ReturnType<typeof userEvent.setup>, text: string) {
   await user.clear(screen.getByLabelText('Message'))
