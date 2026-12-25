@@ -1,0 +1,2029 @@
+{
+  "project": "EMOTIS — SMS Emotion Analyzer",
+  "phase": "Phase 3 — Error Analysis and Explainability",
+  "generated_at_utc": "2026-12-25T05:15:01.425127+00:00",
+  "test_set_opened": false,
+  "validation_metrics": {
+    "n_rows": 1987,
+    "accuracy": 0.909914,
+    "balanced_accuracy": 0.89518,
+    "macro_f1": 0.884728,
+    "weighted_f1": 0.91036,
+    "per_class": {
+      "sadness": {
+        "label_id": 0,
+        "precision": 0.9375,
+        "recall": 0.927273,
+        "f1": 0.932358,
+        "support": 550
+      },
+      "joy": {
+        "label_id": 1,
+        "precision": 0.941435,
+        "recall": 0.918571,
+        "f1": 0.929863,
+        "support": 700
+      },
+      "love": {
+        "label_id": 2,
+        "precision": 0.814433,
+        "recall": 0.913295,
+        "f1": 0.861035,
+        "support": 173
+      },
+      "anger": {
+        "label_id": 3,
+        "precision": 0.909747,
+        "recall": 0.923077,
+        "f1": 0.916364,
+        "support": 273
+      },
+      "fear": {
+        "label_id": 4,
+        "precision": 0.880597,
+        "recall": 0.838863,
+        "f1": 0.859223,
+        "support": 211
+      },
+      "surprise": {
+        "label_id": 5,
+        "precision": 0.772727,
+        "recall": 0.85,
+        "f1": 0.809524,
+        "support": 80
+      }
+    },
+    "love": {
+      "label_id": 2,
+      "precision": 0.814433,
+      "recall": 0.913295,
+      "f1": 0.861035,
+      "support": 173
+    },
+    "surprise": {
+      "label_id": 5,
+      "precision": 0.772727,
+      "recall": 0.85,
+      "f1": 0.809524,
+      "support": 80
+    },
+    "confusion_matrix": [
+      [
+        510,
+        10,
+        5,
+        13,
+        10,
+        2
+      ],
+      [
+        11,
+        643,
+        29,
+        7,
+        4,
+        6
+      ],
+      [
+        3,
+        12,
+        158,
+        0,
+        0,
+        0
+      ],
+      [
+        10,
+        4,
+        2,
+        252,
+        5,
+        0
+      ],
+      [
+        7,
+        10,
+        0,
+        5,
+        177,
+        12
+      ],
+      [
+        3,
+        4,
+        0,
+        0,
+        5,
+        68
+      ]
+    ],
+    "classification_report": {
+      "sadness": {
+        "precision": 0.9375,
+        "recall": 0.9272727272727272,
+        "f1-score": 0.9323583180987203,
+        "support": 550.0
+      },
+      "joy": {
+        "precision": 0.9414348462664714,
+        "recall": 0.9185714285714286,
+        "f1-score": 0.9298626174981923,
+        "support": 700.0
+      },
+      "love": {
+        "precision": 0.8144329896907216,
+        "recall": 0.9132947976878613,
+        "f1-score": 0.8610354223433242,
+        "support": 173.0
+      },
+      "anger": {
+        "precision": 0.9097472924187726,
+        "recall": 0.9230769230769231,
+        "f1-score": 0.9163636363636364,
+        "support": 273.0
+      },
+      "fear": {
+        "precision": 0.8805970149253731,
+        "recall": 0.8388625592417062,
+        "f1-score": 0.8592233009708737,
+        "support": 211.0
+      },
+      "surprise": {
+        "precision": 0.7727272727272727,
+        "recall": 0.85,
+        "f1-score": 0.8095238095238095,
+        "support": 80.0
+      },
+      "accuracy": 0.9099144438852541,
+      "macro avg": {
+        "precision": 0.8760732360047685,
+        "recall": 0.895179739308441,
+        "f1-score": 0.8847278507997594,
+        "support": 1987.0
+      },
+      "weighted avg": {
+        "precision": 0.9116816620034147,
+        "recall": 0.9099144438852541,
+        "f1-score": 0.9103600046615289,
+        "support": 1987.0
+      }
+    }
+  },
+  "error_analysis": {
+    "rows": 1987,
+    "errors": 179,
+    "confusion_pairs": [
+      {
+        "true": "joy",
+        "predicted": "love",
+        "count": 29,
+        "share_of_errors": 0.16201117318435754,
+        "share_of_true_class": 0.041428571428571426
+      },
+      {
+        "true": "sadness",
+        "predicted": "anger",
+        "count": 13,
+        "share_of_errors": 0.07262569832402235,
+        "share_of_true_class": 0.023636363636363636
+      },
+      {
+        "true": "love",
+        "predicted": "joy",
+        "count": 12,
+        "share_of_errors": 0.0670391061452514,
+        "share_of_true_class": 0.06936416184971098
+      },
+      {
+        "true": "fear",
+        "predicted": "surprise",
+        "count": 12,
+        "share_of_errors": 0.0670391061452514,
+        "share_of_true_class": 0.05687203791469194
+      },
+      {
+        "true": "joy",
+        "predicted": "sadness",
+        "count": 11,
+        "share_of_errors": 0.061452513966480445,
+        "share_of_true_class": 0.015714285714285715
+      },
+      {
+        "true": "sadness",
+        "predicted": "joy",
+        "count": 10,
+        "share_of_errors": 0.055865921787709494,
+        "share_of_true_class": 0.01818181818181818
+      },
+      {
+        "true": "sadness",
+        "predicted": "fear",
+        "count": 10,
+        "share_of_errors": 0.055865921787709494,
+        "share_of_true_class": 0.01818181818181818
+      },
+      {
+        "true": "anger",
+        "predicted": "sadness",
+        "count": 10,
+        "share_of_errors": 0.055865921787709494,
+        "share_of_true_class": 0.03663003663003663
+      },
+      {
+        "true": "fear",
+        "predicted": "joy",
+        "count": 10,
+        "share_of_errors": 0.055865921787709494,
+        "share_of_true_class": 0.04739336492890995
+      },
+      {
+        "true": "joy",
+        "predicted": "anger",
+        "count": 7,
+        "share_of_errors": 0.03910614525139665,
+        "share_of_true_class": 0.01
+      },
+      {
+        "true": "fear",
+        "predicted": "sadness",
+        "count": 7,
+        "share_of_errors": 0.03910614525139665,
+        "share_of_true_class": 0.03317535545023697
+      },
+      {
+        "true": "joy",
+        "predicted": "surprise",
+        "count": 6,
+        "share_of_errors": 0.0335195530726257,
+        "share_of_true_class": 0.008571428571428572
+      },
+      {
+        "true": "sadness",
+        "predicted": "love",
+        "count": 5,
+        "share_of_errors": 0.027932960893854747,
+        "share_of_true_class": 0.00909090909090909
+      },
+      {
+        "true": "anger",
+        "predicted": "fear",
+        "count": 5,
+        "share_of_errors": 0.027932960893854747,
+        "share_of_true_class": 0.018315018315018316
+      },
+      {
+        "true": "fear",
+        "predicted": "anger",
+        "count": 5,
+        "share_of_errors": 0.027932960893854747,
+        "share_of_true_class": 0.023696682464454975
+      },
+      {
+        "true": "surprise",
+        "predicted": "fear",
+        "count": 5,
+        "share_of_errors": 0.027932960893854747,
+        "share_of_true_class": 0.0625
+      },
+      {
+        "true": "joy",
+        "predicted": "fear",
+        "count": 4,
+        "share_of_errors": 0.0223463687150838,
+        "share_of_true_class": 0.005714285714285714
+      },
+      {
+        "true": "anger",
+        "predicted": "joy",
+        "count": 4,
+        "share_of_errors": 0.0223463687150838,
+        "share_of_true_class": 0.014652014652014652
+      },
+      {
+        "true": "surprise",
+        "predicted": "joy",
+        "count": 4,
+        "share_of_errors": 0.0223463687150838,
+        "share_of_true_class": 0.05
+      },
+      {
+        "true": "love",
+        "predicted": "sadness",
+        "count": 3,
+        "share_of_errors": 0.01675977653631285,
+        "share_of_true_class": 0.017341040462427744
+      },
+      {
+        "true": "surprise",
+        "predicted": "sadness",
+        "count": 3,
+        "share_of_errors": 0.01675977653631285,
+        "share_of_true_class": 0.0375
+      },
+      {
+        "true": "sadness",
+        "predicted": "surprise",
+        "count": 2,
+        "share_of_errors": 0.0111731843575419,
+        "share_of_true_class": 0.0036363636363636364
+      },
+      {
+        "true": "anger",
+        "predicted": "love",
+        "count": 2,
+        "share_of_errors": 0.0111731843575419,
+        "share_of_true_class": 0.007326007326007326
+      }
+    ],
+    "negation": {
+      "negation_words": [
+        "not",
+        "no",
+        "never",
+        "cannot",
+        "nor",
+        "neither",
+        "none",
+        "nothing",
+        "nobody",
+        "nowhere",
+        "without"
+      ],
+      "negation_words_in_model_vocabulary": [],
+      "rows_with_negation": {
+        "rows": 594,
+        "errors": 54,
+        "error_rate": 0.09090909090909091
+      },
+      "rows_without_negation": {
+        "rows": 1393,
+        "errors": 125,
+        "error_rate": 0.08973438621679827
+      },
+      "rows_unchanged_when_negation_deleted": 594,
+      "deciding_word_negated": {
+        "rows": 140,
+        "errors": 12,
+        "error_rate": 0.08571428571428572
+      },
+      "deciding_word_not_negated": {
+        "rows": 1847,
+        "errors": 167,
+        "error_rate": 0.09041689225771521
+      },
+      "window_words": 3
+    },
+    "unknown_vocabulary": {
+      "content_tokens": 15999,
+      "unknown_tokens": 1923,
+      "unknown_token_rate": 0.12019501218826177,
+      "rows_with_no_known_features": 1,
+      "by_unknown_share": {
+        "0%": {
+          "rows": 1030,
+          "errors": 82,
+          "error_rate": 0.07961165048543689
+        },
+        "0-10%": {
+          "rows": 164,
+          "errors": 17,
+          "error_rate": 0.10365853658536585
+        },
+        "10-25%": {
+          "rows": 571,
+          "errors": 60,
+          "error_rate": 0.10507880910683012
+        },
+        ">25%": {
+          "rows": 222,
+          "errors": 20,
+          "error_rate": 0.09009009009009009
+        }
+      }
+    },
+    "margins": {
+      "note": "Margin = top score minus second score. It is not a probability.",
+      "by_margin": {
+        "0-0.25": {
+          "rows": 135,
+          "errors": 62,
+          "error_rate": 0.45925925925925926
+        },
+        "0.25-0.5": {
+          "rows": 123,
+          "errors": 39,
+          "error_rate": 0.3170731707317073
+        },
+        "0.5-1": {
+          "rows": 327,
+          "errors": 51,
+          "error_rate": 0.1559633027522936
+        },
+        "1-1.5": {
+          "rows": 405,
+          "errors": 21,
+          "error_rate": 0.05185185185185185
+        },
+        "1.5-2": {
+          "rows": 412,
+          "errors": 5,
+          "error_rate": 0.012135922330097087
+        },
+        ">=2": {
+          "rows": 585,
+          "errors": 1,
+          "error_rate": 0.0017094017094017094
+        }
+      },
+      "low_margin_threshold": 1.0,
+      "low_margin": {
+        "rows": 585,
+        "errors": 152,
+        "error_rate": 0.25982905982905985,
+        "share_of_all_errors": 0.8491620111731844
+      },
+      "high_margin": {
+        "rows": 1402,
+        "errors": 27,
+        "error_rate": 0.01925820256776034,
+        "share_of_all_errors": 0.15083798882681565
+      }
+    },
+    "model_agreement": {
+      "all_three_agree": {
+        "rows": 1774,
+        "errors": 106,
+        "error_rate": 0.05975197294250282
+      },
+      "at_least_one_disagrees": {
+        "rows": 213,
+        "errors": 73,
+        "error_rate": 0.3427230046948357
+      },
+      "models_correct_counts": {
+        "3": 1668,
+        "2": 132,
+        "1": 62,
+        "0": 125
+      },
+      "all_wrong_same_answer": 106,
+      "svm_wrong_but_another_correct": 54
+    },
+    "label_noise": {
+      "rule": "all three models agree on a different label and SVM margin >= 1.0",
+      "candidates": 24,
+      "note": "Candidates for human review, not confirmed label errors. The models share features and training labels, so they can also be wrong together."
+    },
+    "length": {
+      "1-8 words": {
+        "rows": 324,
+        "errors": 25,
+        "error_rate": 0.07716049382716049
+      },
+      "9-16 words": {
+        "rows": 623,
+        "errors": 40,
+        "error_rate": 0.06420545746388442
+      },
+      "17-25 words": {
+        "rows": 542,
+        "errors": 46,
+        "error_rate": 0.08487084870848709
+      },
+      "26+ words": {
+        "rows": 498,
+        "errors": 68,
+        "error_rate": 0.13654618473895583
+      }
+    }
+  },
+  "cross_validation": {
+    "n_folds": 5,
+    "seed": 42,
+    "rows": 15920,
+    "every_row_predicted_exactly_once": true,
+    "folds": [
+      {
+        "fold": 1,
+        "fit_rows": 12736,
+        "held_out_rows": 3184,
+        "linearsvm": {
+          "accuracy": 0.903266,
+          "macro_f1": 0.875999,
+          "per_class_f1": {
+            "sadness": 0.93522,
+            "joy": 0.915045,
+            "love": 0.822222,
+            "anger": 0.91807,
+            "fear": 0.865435,
+            "surprise": 0.8
+          }
+        },
+        "vocab_size": 6837,
+        "fit_macro_f1": 0.9877420537677072,
+        "logreg": {
+          "accuracy": 0.896357,
+          "macro_f1": 0.870052,
+          "per_class_f1": {
+            "sadness": 0.924092,
+            "joy": 0.911479,
+            "love": 0.841567,
+            "anger": 0.91314,
+            "fear": 0.851406,
+            "surprise": 0.778626
+          }
+        },
+        "mnb": {
+          "accuracy": 0.860553,
+          "macro_f1": 0.821252,
+          "per_class_f1": {
+            "sadness": 0.907042,
+            "joy": 0.883325,
+            "love": 0.76699,
+            "anger": 0.884488,
+            "fear": 0.814527,
+            "surprise": 0.671141
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "fit_rows": 12736,
+        "held_out_rows": 3184,
+        "linearsvm": {
+          "accuracy": 0.911746,
+          "macro_f1": 0.88369,
+          "per_class_f1": {
+            "sadness": 0.942391,
+            "joy": 0.923077,
+            "love": 0.8431,
+            "anger": 0.912892,
+            "fear": 0.887728,
+            "surprise": 0.792952
+          }
+        },
+        "vocab_size": 6802,
+        "fit_macro_f1": 0.987274943870233,
+        "logreg": {
+          "accuracy": 0.909862,
+          "macro_f1": 0.88747,
+          "per_class_f1": {
+            "sadness": 0.934723,
+            "joy": 0.924177,
+            "love": 0.858156,
+            "anger": 0.901734,
+            "fear": 0.890646,
+            "surprise": 0.815385
+          }
+        },
+        "mnb": {
+          "accuracy": 0.865892,
+          "macro_f1": 0.822937,
+          "per_class_f1": {
+            "sadness": 0.911336,
+            "joy": 0.891109,
+            "love": 0.786885,
+            "anger": 0.883087,
+            "fear": 0.837873,
+            "surprise": 0.627329
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "fit_rows": 12736,
+        "held_out_rows": 3184,
+        "linearsvm": {
+          "accuracy": 0.914573,
+          "macro_f1": 0.887643,
+          "per_class_f1": {
+            "sadness": 0.943905,
+            "joy": 0.934341,
+            "love": 0.832117,
+            "anger": 0.909302,
+            "fear": 0.880105,
+            "surprise": 0.826087
+          }
+        },
+        "vocab_size": 6759,
+        "fit_macro_f1": 0.9871906102377416,
+        "logreg": {
+          "accuracy": 0.899812,
+          "macro_f1": 0.872358,
+          "per_class_f1": {
+            "sadness": 0.931356,
+            "joy": 0.921965,
+            "love": 0.813445,
+            "anger": 0.894495,
+            "fear": 0.869799,
+            "surprise": 0.803089
+          }
+        },
+        "mnb": {
+          "accuracy": 0.861181,
+          "macro_f1": 0.816926,
+          "per_class_f1": {
+            "sadness": 0.90724,
+            "joy": 0.894632,
+            "love": 0.752,
+            "anger": 0.873563,
+            "fear": 0.834625,
+            "surprise": 0.639498
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "fit_rows": 12736,
+        "held_out_rows": 3184,
+        "linearsvm": {
+          "accuracy": 0.902952,
+          "macro_f1": 0.874045,
+          "per_class_f1": {
+            "sadness": 0.93463,
+            "joy": 0.923224,
+            "love": 0.81362,
+            "anger": 0.888889,
+            "fear": 0.883905,
+            "surprise": 0.8
+          }
+        },
+        "vocab_size": 6827,
+        "fit_macro_f1": 0.9871665224340164,
+        "logreg": {
+          "accuracy": 0.904209,
+          "macro_f1": 0.87883,
+          "per_class_f1": {
+            "sadness": 0.933043,
+            "joy": 0.92204,
+            "love": 0.832765,
+            "anger": 0.903151,
+            "fear": 0.876011,
+            "surprise": 0.80597
+          }
+        },
+        "mnb": {
+          "accuracy": 0.864008,
+          "macro_f1": 0.821214,
+          "per_class_f1": {
+            "sadness": 0.914953,
+            "joy": 0.891119,
+            "love": 0.770465,
+            "anger": 0.862745,
+            "fear": 0.844037,
+            "surprise": 0.643963
+          }
+        }
+      },
+      {
+        "fold": 5,
+        "fit_rows": 12736,
+        "held_out_rows": 3184,
+        "linearsvm": {
+          "accuracy": 0.902952,
+          "macro_f1": 0.867158,
+          "per_class_f1": {
+            "sadness": 0.933549,
+            "joy": 0.923149,
+            "love": 0.830189,
+            "anger": 0.908246,
+            "fear": 0.868318,
+            "surprise": 0.739496
+          }
+        },
+        "vocab_size": 6822,
+        "fit_macro_f1": 0.9873115095302331,
+        "logreg": {
+          "accuracy": 0.891332,
+          "macro_f1": 0.864015,
+          "per_class_f1": {
+            "sadness": 0.925177,
+            "joy": 0.902852,
+            "love": 0.823117,
+            "anger": 0.893424,
+            "fear": 0.868526,
+            "surprise": 0.770992
+          }
+        },
+        "mnb": {
+          "accuracy": 0.850817,
+          "macro_f1": 0.807594,
+          "per_class_f1": {
+            "sadness": 0.909192,
+            "joy": 0.86758,
+            "love": 0.75367,
+            "anger": 0.872604,
+            "fear": 0.819462,
+            "surprise": 0.623053
+          }
+        }
+      }
+    ],
+    "models": {
+      "linearsvm": {
+        "macro_f1_mean": 0.8777069999999998,
+        "macro_f1_std": 0.008095203734310824,
+        "accuracy_mean": 0.9070978000000001,
+        "accuracy_std": 0.005624552977792976,
+        "per_class_f1_mean": {
+          "sadness": 0.9379389999999999,
+          "joy": 0.9237672,
+          "love": 0.8282496,
+          "anger": 0.9074798,
+          "fear": 0.8770982,
+          "surprise": 0.7917069999999999
+        },
+        "per_class_f1_std": {
+          "sadness": 0.004822551243895705,
+          "joy": 0.006874511488098617,
+          "love": 0.011063561736619883,
+          "anger": 0.01107891651742173,
+          "fear": 0.009765861032187594,
+          "surprise": 0.0318082954746085
+        }
+      },
+      "logreg": {
+        "macro_f1_mean": 0.874545,
+        "macro_f1_std": 0.00896197199281497,
+        "accuracy_mean": 0.9003144000000001,
+        "accuracy_std": 0.007122525977488595,
+        "per_class_f1_mean": {
+          "sadness": 0.9296782,
+          "joy": 0.9165026000000001,
+          "love": 0.83381,
+          "anger": 0.9011887999999999,
+          "fear": 0.8712776,
+          "surprise": 0.7948124
+        },
+        "per_class_f1_std": {
+          "sadness": 0.004771093449095258,
+          "joy": 0.0090963243290903,
+          "love": 0.017197850621516648,
+          "anger": 0.007938477983845496,
+          "fear": 0.01416137388462011,
+          "surprise": 0.019010766799369243
+        }
+      },
+      "mnb": {
+        "macro_f1_mean": 0.8179846,
+        "macro_f1_std": 0.0062192522701688055,
+        "accuracy_mean": 0.8604902000000001,
+        "accuracy_std": 0.005822506049803619,
+        "per_class_f1_mean": {
+          "sadness": 0.9099526000000001,
+          "joy": 0.885553,
+          "love": 0.7660020000000001,
+          "anger": 0.8752974,
+          "fear": 0.8301048,
+          "surprise": 0.6409968
+        },
+        "per_class_f1_std": {
+          "sadness": 0.003291128195619244,
+          "joy": 0.010865892117079013,
+          "love": 0.01418739255465921,
+          "anger": 0.008845483158086963,
+          "fear": 0.012558068927984108,
+          "surprise": 0.018897792548337487
+        }
+      }
+    },
+    "svm_minus_logreg_macro_f1_by_fold": [
+      0.005946999999999925,
+      -0.0037800000000000056,
+      0.015284999999999993,
+      -0.004785000000000039,
+      0.003143000000000007
+    ],
+    "svm_out_of_fold": {
+      "errors": 1479,
+      "confusion_pairs": [
+        {
+          "true": "joy",
+          "predicted": "love",
+          "count": 253,
+          "share_of_errors": 0.17106152805949967,
+          "share_of_true_class": 0.04737827715355805
+        },
+        {
+          "true": "love",
+          "predicted": "joy",
+          "count": 143,
+          "share_of_errors": 0.0966869506423259,
+          "share_of_true_class": 0.11145752143413874
+        },
+        {
+          "true": "sadness",
+          "predicted": "joy",
+          "count": 119,
+          "share_of_errors": 0.08045977011494253,
+          "share_of_true_class": 0.025541961794376476
+        },
+        {
+          "true": "sadness",
+          "predicted": "anger",
+          "count": 106,
+          "share_of_errors": 0.07167004732927654,
+          "share_of_true_class": 0.02275166344709165
+        },
+        {
+          "true": "joy",
+          "predicted": "sadness",
+          "count": 98,
+          "share_of_errors": 0.06626098715348208,
+          "share_of_true_class": 0.018352059925093634
+        },
+        {
+          "true": "fear",
+          "predicted": "surprise",
+          "count": 85,
+          "share_of_errors": 0.05747126436781609,
+          "share_of_true_class": 0.044201768070722826
+        },
+        {
+          "true": "anger",
+          "predicted": "sadness",
+          "count": 72,
+          "share_of_errors": 0.0486815415821501,
+          "share_of_true_class": 0.03347280334728033
+        },
+        {
+          "true": "fear",
+          "predicted": "anger",
+          "count": 68,
+          "share_of_errors": 0.04597701149425287,
+          "share_of_true_class": 0.03536141445657826
+        },
+        {
+          "true": "sadness",
+          "predicted": "fear",
+          "count": 66,
+          "share_of_errors": 0.04462474645030426,
+          "share_of_true_class": 0.014166130070830651
+        },
+        {
+          "true": "surprise",
+          "predicted": "fear",
+          "count": 63,
+          "share_of_errors": 0.04259634888438134,
+          "share_of_true_class": 0.11170212765957446
+        },
+        {
+          "true": "fear",
+          "predicted": "sadness",
+          "count": 55,
+          "share_of_errors": 0.03718728870858688,
+          "share_of_true_class": 0.02860114404576183
+        },
+        {
+          "true": "anger",
+          "predicted": "fear",
+          "count": 54,
+          "share_of_errors": 0.036511156186612576,
+          "share_of_true_class": 0.02510460251046025
+        },
+        {
+          "true": "anger",
+          "predicted": "joy",
+          "count": 40,
+          "share_of_errors": 0.027045300878972278,
+          "share_of_true_class": 0.018596001859600187
+        },
+        {
+          "true": "joy",
+          "predicted": "surprise",
+          "count": 38,
+          "share_of_errors": 0.025693035835023664,
+          "share_of_true_class": 0.007116104868913857
+        },
+        {
+          "true": "joy",
+          "predicted": "anger",
+          "count": 34,
+          "share_of_errors": 0.022988505747126436,
+          "share_of_true_class": 0.006367041198501872
+        },
+        {
+          "true": "fear",
+          "predicted": "joy",
+          "count": 33,
+          "share_of_errors": 0.02231237322515213,
+          "share_of_true_class": 0.0171606864274571
+        },
+        {
+          "true": "joy",
+          "predicted": "fear",
+          "count": 27,
+          "share_of_errors": 0.018255578093306288,
+          "share_of_true_class": 0.0050561797752808986
+        },
+        {
+          "true": "sadness",
+          "predicted": "love",
+          "count": 25,
+          "share_of_errors": 0.016903313049357674,
+          "share_of_true_class": 0.0053659583601631256
+        },
+        {
+          "true": "surprise",
+          "predicted": "joy",
+          "count": 22,
+          "share_of_errors": 0.014874915483434753,
+          "share_of_true_class": 0.03900709219858156
+        },
+        {
+          "true": "sadness",
+          "predicted": "surprise",
+          "count": 13,
+          "share_of_errors": 0.00878972278566599,
+          "share_of_true_class": 0.002790298347284825
+        },
+        {
+          "true": "fear",
+          "predicted": "love",
+          "count": 12,
+          "share_of_errors": 0.008113590263691683,
+          "share_of_true_class": 0.0062402496099844
+        },
+        {
+          "true": "anger",
+          "predicted": "love",
+          "count": 11,
+          "share_of_errors": 0.0074374577417173765,
+          "share_of_true_class": 0.005113900511390051
+        },
+        {
+          "true": "surprise",
+          "predicted": "sadness",
+          "count": 11,
+          "share_of_errors": 0.0074374577417173765,
+          "share_of_true_class": 0.01950354609929078
+        },
+        {
+          "true": "love",
+          "predicted": "sadness",
+          "count": 8,
+          "share_of_errors": 0.005409060175794456,
+          "share_of_true_class": 0.006235385814497272
+        },
+        {
+          "true": "love",
+          "predicted": "anger",
+          "count": 6,
+          "share_of_errors": 0.004056795131845842,
+          "share_of_true_class": 0.004676539360872954
+        },
+        {
+          "true": "anger",
+          "predicted": "surprise",
+          "count": 6,
+          "share_of_errors": 0.004056795131845842,
+          "share_of_true_class": 0.002789400278940028
+        },
+        {
+          "true": "love",
+          "predicted": "fear",
+          "count": 5,
+          "share_of_errors": 0.0033806626098715348,
+          "share_of_true_class": 0.003897116134060795
+        },
+        {
+          "true": "surprise",
+          "predicted": "anger",
+          "count": 4,
+          "share_of_errors": 0.002704530087897228,
+          "share_of_true_class": 0.0070921985815602835
+        },
+        {
+          "true": "love",
+          "predicted": "surprise",
+          "count": 1,
+          "share_of_errors": 0.000676132521974307,
+          "share_of_true_class": 0.000779423226812159
+        },
+        {
+          "true": "surprise",
+          "predicted": "love",
+          "count": 1,
+          "share_of_errors": 0.000676132521974307,
+          "share_of_true_class": 0.0017730496453900709
+        }
+      ],
+      "low_margin_rows": 5231,
+      "low_margin_share_of_errors": 0.8951994590939825
+    },
+    "label_review_candidates": 146
+  },
+  "explainability": {
+    "additivity": {
+      "messages": 1987,
+      "scores_checked": 11922,
+      "max_abs_difference": 8.881784197001252e-16,
+      "prediction_mismatches": 0
+    },
+    "top_terms": {
+      "sadness": [
+        {
+          "term": "unfortunate",
+          "coefficient": 3.5384003209369
+        },
+        {
+          "term": "melancholy",
+          "coefficient": 3.315062164978014
+        },
+        {
+          "term": "troubled",
+          "coefficient": 3.207147173525753
+        },
+        {
+          "term": "punished",
+          "coefficient": 3.1548920118293333
+        },
+        {
+          "term": "lethargic",
+          "coefficient": 3.0200943250916588
+        },
+        {
+          "term": "gloomy",
+          "coefficient": 3.012488072264363
+        },
+        {
+          "term": "disturbed",
+          "coefficient": 3.010361307726118
+        },
+        {
+          "term": "dull",
+          "coefficient": 2.977320290322124
+        },
+        {
+          "term": "ignored",
+          "coefficient": 2.9403553545344185
+        },
+        {
+          "term": "abused",
+          "coefficient": 2.92750383313728
+        },
+        {
+          "term": "broke",
+          "coefficient": 2.917482610259887
+        },
+        {
+          "term": "lousy",
+          "coefficient": 2.9044354544146684
+        }
+      ],
+      "joy": [
+        {
+          "term": "innocent",
+          "coefficient": 3.0336083486253735
+        },
+        {
+          "term": "superior",
+          "coefficient": 3.026786095905683
+        },
+        {
+          "term": "resolved",
+          "coefficient": 2.906749167331589
+        },
+        {
+          "term": "pleasant",
+          "coefficient": 2.86889213182662
+        },
+        {
+          "term": "popular",
+          "coefficient": 2.863381346135714
+        },
+        {
+          "term": "smug",
+          "coefficient": 2.850021521995195
+        },
+        {
+          "term": "successful",
+          "coefficient": 2.8215028378644154
+        },
+        {
+          "term": "satisfied",
+          "coefficient": 2.787917632511637
+        },
+        {
+          "term": "clever",
+          "coefficient": 2.770775851108356
+        },
+        {
+          "term": "divine",
+          "coefficient": 2.759523696525976
+        },
+        {
+          "term": "worthwhile",
+          "coefficient": 2.7257564317711904
+        },
+        {
+          "term": "precious",
+          "coefficient": 2.7148644428788526
+        }
+      ],
+      "love": [
+        {
+          "term": "sympathetic",
+          "coefficient": 4.900657215629614
+        },
+        {
+          "term": "loyal",
+          "coefficient": 4.609228685994139
+        },
+        {
+          "term": "fond",
+          "coefficient": 4.585491919072194
+        },
+        {
+          "term": "caring",
+          "coefficient": 4.521616488996118
+        },
+        {
+          "term": "supportive",
+          "coefficient": 4.451555089221164
+        },
+        {
+          "term": "longing",
+          "coefficient": 4.424776261977248
+        },
+        {
+          "term": "tender",
+          "coefficient": 4.260756581968952
+        },
+        {
+          "term": "horny",
+          "coefficient": 4.186410528210262
+        },
+        {
+          "term": "gentle",
+          "coefficient": 4.1838759595237285
+        },
+        {
+          "term": "romantic",
+          "coefficient": 4.164495534933699
+        },
+        {
+          "term": "naughty",
+          "coefficient": 4.109447633969083
+        },
+        {
+          "term": "delicate",
+          "coefficient": 4.0934955505810136
+        }
+      ],
+      "anger": [
+        {
+          "term": "dangerous",
+          "coefficient": 4.374433157168218
+        },
+        {
+          "term": "greedy",
+          "coefficient": 4.040513337420829
+        },
+        {
+          "term": "rude",
+          "coefficient": 3.977503435663902
+        },
+        {
+          "term": "distracted",
+          "coefficient": 3.9567894936803656
+        },
+        {
+          "term": "fucked",
+          "coefficient": 3.9143788027425077
+        },
+        {
+          "term": "stubborn",
+          "coefficient": 3.8925452871961825
+        },
+        {
+          "term": "petty",
+          "coefficient": 3.892299620781746
+        },
+        {
+          "term": "bitchy",
+          "coefficient": 3.8428547952161307
+        },
+        {
+          "term": "irritable",
+          "coefficient": 3.808415981784998
+        },
+        {
+          "term": "rebellious",
+          "coefficient": 3.7988617596062424
+        },
+        {
+          "term": "offended",
+          "coefficient": 3.7758858021035446
+        },
+        {
+          "term": "dissatisfied",
+          "coefficient": 3.733705628154489
+        }
+      ],
+      "fear": [
+        {
+          "term": "shaken",
+          "coefficient": 4.496979401227273
+        },
+        {
+          "term": "terrified",
+          "coefficient": 4.3475108438877985
+        },
+        {
+          "term": "reluctant",
+          "coefficient": 4.24373011329107
+        },
+        {
+          "term": "pressured",
+          "coefficient": 4.1298103713174354
+        },
+        {
+          "term": "intimidated",
+          "coefficient": 4.092935952478588
+        },
+        {
+          "term": "apprehensive",
+          "coefficient": 4.020894889333056
+        },
+        {
+          "term": "shaky",
+          "coefficient": 3.996654014195098
+        },
+        {
+          "term": "vulnerable",
+          "coefficient": 3.9134580901360994
+        },
+        {
+          "term": "paranoid",
+          "coefficient": 3.903515834820914
+        },
+        {
+          "term": "uncertain",
+          "coefficient": 3.839859101960829
+        },
+        {
+          "term": "hesitant",
+          "coefficient": 3.8258516343425555
+        },
+        {
+          "term": "skeptical",
+          "coefficient": 3.759955647520127
+        }
+      ],
+      "surprise": [
+        {
+          "term": "amazed",
+          "coefficient": 5.6234060264319075
+        },
+        {
+          "term": "impressed",
+          "coefficient": 5.401741877202579
+        },
+        {
+          "term": "curious",
+          "coefficient": 4.879998033088768
+        },
+        {
+          "term": "surprised",
+          "coefficient": 4.801473024207069
+        },
+        {
+          "term": "dazed",
+          "coefficient": 4.610852110142201
+        },
+        {
+          "term": "shocked",
+          "coefficient": 4.608462625898508
+        },
+        {
+          "term": "funny",
+          "coefficient": 4.310547006573074
+        },
+        {
+          "term": "stunned",
+          "coefficient": 3.9525709128010322
+        },
+        {
+          "term": "enthralled",
+          "coefficient": 3.274280817402067
+        },
+        {
+          "term": "amazing",
+          "coefficient": 2.8549667665209157
+        },
+        {
+          "term": "overwhelmed",
+          "coefficient": 2.735891743507086
+        },
+        {
+          "term": "strange",
+          "coefficient": 2.531499382600523
+        }
+      ]
+    },
+    "examples": [
+      {
+        "input": "I'm happy",
+        "model_input": "I am happy",
+        "predicted": "joy",
+        "runner_up": "anger",
+        "margin": 1.569210690698772,
+        "scores": {
+          "sadness": -1.1488825604353896,
+          "joy": 0.6880809069705003,
+          "love": -1.3689028995405503,
+          "anger": -0.8811297837282717,
+          "fear": -1.5329210476775001,
+          "surprise": -1.4425546340158582
+        },
+        "intercepts": {
+          "sadness": -0.5789236884674456,
+          "joy": -0.38085429590854186,
+          "love": -1.0226513127059842,
+          "anger": -0.62539656783164,
+          "fear": -0.7347282937063998,
+          "surprise": -1.2117978345756002
+        },
+        "terms": [
+          {
+            "term": "happy",
+            "tfidf": 1.0,
+            "contribution": {
+              "sadness": -0.569958871967944,
+              "joy": 1.0689352028790422,
+              "love": -0.34625158683456625,
+              "anger": -0.2557332158966317,
+              "fear": -0.7981927539711005,
+              "surprise": -0.230756799440258
+            },
+            "pushes_winner_over_runner_up": 1.3246684187756739
+          }
+        ],
+        "unknown_tokens": [],
+        "n_active_features": 1
+      },
+      {
+        "input": "I'm not happy",
+        "model_input": "I am not happy",
+        "predicted": "joy",
+        "runner_up": "anger",
+        "margin": 1.569210690698772,
+        "scores": {
+          "sadness": -1.1488825604353896,
+          "joy": 0.6880809069705003,
+          "love": -1.3689028995405503,
+          "anger": -0.8811297837282717,
+          "fear": -1.5329210476775001,
+          "surprise": -1.4425546340158582
+        },
+        "intercepts": {
+          "sadness": -0.5789236884674456,
+          "joy": -0.38085429590854186,
+          "love": -1.0226513127059842,
+          "anger": -0.62539656783164,
+          "fear": -0.7347282937063998,
+          "surprise": -1.2117978345756002
+        },
+        "terms": [
+          {
+            "term": "happy",
+            "tfidf": 1.0,
+            "contribution": {
+              "sadness": -0.569958871967944,
+              "joy": 1.0689352028790422,
+              "love": -0.34625158683456625,
+              "anger": -0.2557332158966317,
+              "fear": -0.7981927539711005,
+              "surprise": -0.230756799440258
+            },
+            "pushes_winner_over_runner_up": 1.3246684187756739
+          }
+        ],
+        "unknown_tokens": [],
+        "n_active_features": 1
+      },
+      {
+        "input": "I feel nervous but excited about tomorrow",
+        "model_input": "I feel nervous but excited about tomorrow",
+        "predicted": "fear",
+        "runner_up": "love",
+        "margin": 2.7588760854832115,
+        "scores": {
+          "sadness": -1.7073077130075183,
+          "joy": -1.4858024603628526,
+          "love": -1.1983135490341492,
+          "anger": -1.4724534621051433,
+          "fear": 1.560562536449062,
+          "surprise": -1.507622348572055
+        },
+        "intercepts": {
+          "sadness": -0.5789236884674456,
+          "joy": -0.38085429590854186,
+          "love": -1.0226513127059842,
+          "anger": -0.62539656783164,
+          "fear": -0.7347282937063998,
+          "surprise": -1.2117978345756002
+        },
+        "terms": [
+          {
+            "term": "nervous",
+            "tfidf": 0.455844411534547,
+            "contribution": {
+              "sadness": -0.4330459245096696,
+              "joy": -0.6357056806229364,
+              "love": -0.5010591757893526,
+              "anger": -0.24800077405383247,
+              "fear": 1.4274482541493307,
+              "surprise": -0.15288440933298186
+            },
+            "pushes_winner_over_runner_up": 1.9285074299386833
+          },
+          {
+            "term": "feel nervous",
+            "tfidf": 0.5553850719673786,
+            "contribution": {
+              "sadness": -0.33825110678593456,
+              "joy": -0.7556092851495372,
+              "love": -0.0017197478795963092,
+              "anger": -0.08179331180104947,
+              "fear": 1.2236052345556307,
+              "surprise": -0.05129623988953619
+            },
+            "pushes_winner_over_runner_up": 1.225324982435227
+          },
+          {
+            "term": "tomorrow",
+            "tfidf": 0.5340742711885506,
+            "contribution": {
+              "sadness": 0.001343816797249895,
+              "joy": -0.2353696328322041,
+              "love": 0.335482836702072,
+              "anger": 0.02251419292707792,
+              "fear": 0.01818241348144703,
+              "surprise": 0.20654360131117547
+            },
+            "pushes_winner_over_runner_up": -0.317300423220625
+          },
+          {
+            "term": "excited",
+            "tfidf": 0.4331377598193955,
+            "contribution": {
+              "sadness": -0.4365614399212903,
+              "joy": 0.5137037576155078,
+              "love": 0.1155096675462665,
+              "anger": -0.23762291373898023,
+              "fear": -0.07922168803137115,
+              "surprise": -0.12105514105511173
+            },
+            "pushes_winner_over_runner_up": -0.19473135557763765
+          },
+          {
+            "term": "feel",
+            "tfidf": 0.10444926127822252,
+            "contribution": {
+              "sadness": 0.07813062987957181,
+              "joy": 0.008032676534859177,
+              "love": -0.12387581690755468,
+              "anger": -0.3021540876067191,
+              "fear": -0.2947233839995759,
+              "surprise": -0.1771323250300004
+            },
+            "pushes_winner_over_runner_up": -0.17084756709202126
+          }
+        ],
+        "unknown_tokens": [],
+        "n_active_features": 5
+      }
+    ]
+  },
+  "behaviour_tests": {
+    "disclaimer": "Handwritten probes, not a representative performance benchmark.",
+    "by_category": {
+      "negation": {
+        "passed": 1,
+        "total": 8
+      },
+      "slang": {
+        "passed": 7,
+        "total": 8
+      },
+      "emoji": {
+        "passed": 1,
+        "total": 8
+      },
+      "neutral": {
+        "passed": 7,
+        "total": 8
+      },
+      "unknown_vocabulary": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "cases": [
+      {
+        "category": "negation",
+        "text": "I'm not happy",
+        "expected": "sadness / anger",
+        "predicted": "joy",
+        "margin": 1.569210690698772,
+        "n_active_features": 1,
+        "terms_seen": [
+          "happy"
+        ],
+        "passed": false
+      },
+      {
+        "category": "negation",
+        "text": "I am not happy with how you treated me",
+        "expected": "sadness / anger",
+        "predicted": "anger",
+        "margin": 0.19017782368137648,
+        "n_active_features": 2,
+        "terms_seen": [
+          "happy",
+          "treated"
+        ],
+        "passed": true
+      },
+      {
+        "category": "negation",
+        "text": "I don't feel loved anymore",
+        "expected": "sadness",
+        "predicted": "love",
+        "margin": 2.8582825732363855,
+        "n_active_features": 4,
+        "terms_seen": [
+          "feel loved",
+          "loved",
+          "feel",
+          "anymore"
+        ],
+        "passed": false
+      },
+      {
+        "category": "negation",
+        "text": "I'm not scared anymore, I feel great",
+        "expected": "joy",
+        "predicted": "fear",
+        "margin": 1.2197653828688848,
+        "n_active_features": 4,
+        "terms_seen": [
+          "scared",
+          "feel",
+          "anymore",
+          "great"
+        ],
+        "passed": false
+      },
+      {
+        "category": "negation",
+        "text": "I am not angry with you, I'm glad you called",
+        "expected": "joy / love",
+        "predicted": "anger",
+        "margin": 0.3397065229055765,
+        "n_active_features": 3,
+        "terms_seen": [
+          "angry",
+          "glad",
+          "called"
+        ],
+        "passed": false
+      },
+      {
+        "category": "negation",
+        "text": "I never feel excited about anything these days",
+        "expected": "sadness",
+        "predicted": "joy",
+        "margin": 2.514572081542762,
+        "n_active_features": 4,
+        "terms_seen": [
+          "feel excited",
+          "excited",
+          "days",
+          "feel"
+        ],
+        "passed": false
+      },
+      {
+        "category": "negation",
+        "text": "It was not a pleasant evening",
+        "expected": "sadness / anger",
+        "predicted": "joy",
+        "margin": 2.4750668853593965,
+        "n_active_features": 2,
+        "terms_seen": [
+          "pleasant",
+          "evening"
+        ],
+        "passed": false
+      },
+      {
+        "category": "negation",
+        "text": "I can't say I'm satisfied with the service",
+        "expected": "sadness / anger",
+        "predicted": "joy",
+        "margin": 1.9078668579562894,
+        "n_active_features": 3,
+        "terms_seen": [
+          "satisfied",
+          "say",
+          "service"
+        ],
+        "passed": false
+      },
+      {
+        "category": "slang",
+        "text": "omg im so hyped for tonight",
+        "expected": "joy / surprise",
+        "predicted": "joy",
+        "margin": 0.04176065363689385,
+        "n_active_features": 1,
+        "terms_seen": [
+          "tonight"
+        ],
+        "passed": true
+      },
+      {
+        "category": "slang",
+        "text": "ngl that was lit, best night ever",
+        "expected": "joy",
+        "predicted": "joy",
+        "margin": 0.28703970182914934,
+        "n_active_features": 3,
+        "terms_seen": [
+          "night",
+          "lit",
+          "best"
+        ],
+        "passed": true
+      },
+      {
+        "category": "slang",
+        "text": "im so pissed off rn",
+        "expected": "anger",
+        "predicted": "anger",
+        "margin": 4.250632655434235,
+        "n_active_features": 1,
+        "terms_seen": [
+          "pissed"
+        ],
+        "passed": true
+      },
+      {
+        "category": "slang",
+        "text": "wtf dude u ditched me again",
+        "expected": "anger / sadness",
+        "predicted": "anger",
+        "margin": 0.13647735767145208,
+        "n_active_features": 1,
+        "terms_seen": [
+          "u"
+        ],
+        "passed": true
+      },
+      {
+        "category": "slang",
+        "text": "luv u loads babe xoxo",
+        "expected": "love",
+        "predicted": "joy",
+        "margin": 0.010524055299427015,
+        "n_active_features": 2,
+        "terms_seen": [
+          "loads",
+          "u"
+        ],
+        "passed": false
+      },
+      {
+        "category": "slang",
+        "text": "feelin kinda down today tbh",
+        "expected": "sadness",
+        "predicted": "sadness",
+        "margin": 0.09249711102939295,
+        "n_active_features": 3,
+        "terms_seen": [
+          "kinda",
+          "today",
+          "feelin"
+        ],
+        "passed": true
+      },
+      {
+        "category": "slang",
+        "text": "im freaking out about the exam lol",
+        "expected": "fear",
+        "predicted": "fear",
+        "margin": 0.09864208856001513,
+        "n_active_features": 3,
+        "terms_seen": [
+          "exam",
+          "freaking",
+          "lol"
+        ],
+        "passed": true
+      },
+      {
+        "category": "slang",
+        "text": "no way!! u got the job?!",
+        "expected": "surprise / joy",
+        "predicted": "joy",
+        "margin": 0.17448543161274244,
+        "n_active_features": 4,
+        "terms_seen": [
+          "job",
+          "u",
+          "way",
+          "got"
+        ],
+        "passed": true
+      },
+      {
+        "category": "emoji",
+        "text": "😢😢😢",
+        "expected": "sadness",
+        "predicted": "joy",
+        "margin": 0.1980693925589037,
+        "n_active_features": 0,
+        "terms_seen": [],
+        "passed": false
+      },
+      {
+        "category": "emoji",
+        "text": "😡",
+        "expected": "anger",
+        "predicted": "joy",
+        "margin": 0.1980693925589037,
+        "n_active_features": 0,
+        "terms_seen": [],
+        "passed": false
+      },
+      {
+        "category": "emoji",
+        "text": "❤️❤️",
+        "expected": "love",
+        "predicted": "joy",
+        "margin": 0.1980693925589037,
+        "n_active_features": 0,
+        "terms_seen": [],
+        "passed": false
+      },
+      {
+        "category": "emoji",
+        "text": "😱😱",
+        "expected": "fear / surprise",
+        "predicted": "joy",
+        "margin": 0.1980693925589037,
+        "n_active_features": 0,
+        "terms_seen": [],
+        "passed": false
+      },
+      {
+        "category": "emoji",
+        "text": "He left this morning 😭💔",
+        "expected": "sadness",
+        "predicted": "joy",
+        "margin": 0.20303615822734655,
+        "n_active_features": 2,
+        "terms_seen": [
+          "morning",
+          "left"
+        ],
+        "passed": false
+      },
+      {
+        "category": "emoji",
+        "text": "We won the match 🎉😄",
+        "expected": "joy",
+        "predicted": "joy",
+        "margin": 0.8224622417919942,
+        "n_active_features": 2,
+        "terms_seen": [
+          "won",
+          "match"
+        ],
+        "passed": true
+      },
+      {
+        "category": "emoji",
+        "text": "Great, another delay 😡",
+        "expected": "anger",
+        "predicted": "joy",
+        "margin": 0.12099901194909252,
+        "n_active_features": 1,
+        "terms_seen": [
+          "great"
+        ],
+        "passed": false
+      },
+      {
+        "category": "emoji",
+        "text": "Look what they gave me 😲",
+        "expected": "surprise",
+        "predicted": "joy",
+        "margin": 0.7451681516160171,
+        "n_active_features": 2,
+        "terms_seen": [
+          "gave",
+          "look"
+        ],
+        "passed": false
+      },
+      {
+        "category": "neutral",
+        "text": "Meeting moved to 5pm tomorrow",
+        "expected": "low margin",
+        "predicted": "sadness",
+        "margin": 0.13822530420301493,
+        "n_active_features": 3,
+        "terms_seen": [
+          "meeting",
+          "moved",
+          "tomorrow"
+        ],
+        "passed": true
+      },
+      {
+        "category": "neutral",
+        "text": "Your OTP is 482913. Do not share it.",
+        "expected": "low margin",
+        "predicted": "fear",
+        "margin": 0.025422974655964492,
+        "n_active_features": 1,
+        "terms_seen": [
+          "share"
+        ],
+        "passed": true
+      },
+      {
+        "category": "neutral",
+        "text": "ok",
+        "expected": "low margin",
+        "predicted": "joy",
+        "margin": 2.7287266613363625,
+        "n_active_features": 1,
+        "terms_seen": [
+          "ok"
+        ],
+        "passed": false
+      },
+      {
+        "category": "neutral",
+        "text": "I'm at the bus stop",
+        "expected": "low margin",
+        "predicted": "joy",
+        "margin": 0.10049547000963355,
+        "n_active_features": 2,
+        "terms_seen": [
+          "stop",
+          "bus"
+        ],
+        "passed": true
+      },
+      {
+        "category": "neutral",
+        "text": "Please send me the address",
+        "expected": "low margin",
+        "predicted": "joy",
+        "margin": 0.2534229535093372,
+        "n_active_features": 2,
+        "terms_seen": [
+          "send",
+          "address"
+        ],
+        "passed": true
+      },
+      {
+        "category": "neutral",
+        "text": "Your parcel will arrive between 2 and 4",
+        "expected": "low margin",
+        "predicted": "sadness",
+        "margin": 0.030281301843354924,
+        "n_active_features": 1,
+        "terms_seen": [
+          "arrive"
+        ],
+        "passed": true
+      },
+      {
+        "category": "neutral",
+        "text": "Can you pick up milk on the way home?",
+        "expected": "low margin",
+        "predicted": "fear",
+        "margin": 0.04573293444981763,
+        "n_active_features": 4,
+        "terms_seen": [
+          "milk",
+          "pick",
+          "home",
+          "way"
+        ],
+        "passed": true
+      },
+      {
+        "category": "neutral",
+        "text": "The invoice is attached",
+        "expected": "low margin",
+        "predicted": "joy",
+        "margin": 0.6681922084807468,
+        "n_active_features": 1,
+        "terms_seen": [
+          "attached"
+        ],
+        "passed": true
+      },
+      {
+        "category": "unknown_vocabulary",
+        "text": "asdfgh qwerty zxcvb",
+        "expected": "low margin",
+        "predicted": "joy",
+        "margin": 0.1980693925589037,
+        "n_active_features": 0,
+        "terms_seen": [],
+        "passed": true
+      },
+      {
+        "category": "unknown_vocabulary",
+        "text": "brb gtg ttyl",
+        "expected": "low margin",
+        "predicted": "joy",
+        "margin": 0.1980693925589037,
+        "n_active_features": 0,
+        "terms_seen": [],
+        "passed": true
+      },
+      {
+        "category": "unknown_vocabulary",
+        "text": "Bahut khushi hui yaar",
+        "expected": "low margin",
+        "predicted": "joy",
+        "margin": 0.1980693925589037,
+        "n_active_features": 0,
+        "terms_seen": [],
+        "passed": true
+      },
+      {
+        "category": "unknown_vocabulary",
+        "text": "Estoy muy triste hoy",
+        "expected": "low margin",
+        "predicted": "joy",
+        "margin": 0.1980693925589037,
+        "n_active_features": 0,
+        "terms_seen": [],
+        "passed": true
+      },
+      {
+        "category": "unknown_vocabulary",
+        "text": "K8 thx cya l8r",
+        "expected": "low margin",
+        "predicted": "joy",
+        "margin": 0.1980693925589037,
+        "n_active_features": 0,
+        "terms_seen": [],
+        "passed": true
+      },
+      {
+        "category": "unknown_vocabulary",
+        "text": "7349 1182 5560",
+        "expected": "low margin",
+        "predicted": "joy",
+        "margin": 0.1980693925589037,
+        "n_active_features": 0,
+        "terms_seen": [],
+        "passed": true
+      }
+    ]
+  },
+  "figures": [
+    "reports/figures/12_validation_confusion_pairs.png",
+    "reports/figures/13_validation_error_by_margin.png",
+    "reports/figures/14_cv_per_class_f1.png",
+    "reports/figures/15_top_terms_per_emotion.png"
+  ],
+  "repo_files_opened": [
+    "ml/data/processed/train_clean.csv",
+    "ml/data/processed/validation_clean.csv",
+    "ml/evaluation/__pycache__/behaviour_tests.cpython-312.pyc",
+    "ml/evaluation/__pycache__/cross_validation.cpython-312.pyc",
+    "ml/evaluation/__pycache__/error_analysis.cpython-312.pyc",
+    "ml/evaluation/__pycache__/metrics.cpython-312.pyc",
+    "ml/evaluation/behaviour_tests.py",
+    "ml/evaluation/cross_validation.py",
+    "ml/evaluation/error_analysis.py",
+    "ml/explainability/__pycache__/explain.cpython-312.pyc",
+    "ml/explainability/explain.py",
+    "ml/preprocessing/__pycache__/preprocess.cpython-312.pyc",
+    "models/baseline_best.joblib",
+    "models/tfidf_logreg.joblib",
+    "models/tfidf_mnb.joblib",
+    "reports/figures/12_validation_confusion_pairs.png",
+    "reports/figures/13_validation_error_by_margin.png",
+    "reports/figures/14_cv_per_class_f1.png",
+    "reports/figures/15_top_terms_per_emotion.png",
+    "reports/phase3_cv_oof_predictions.csv",
+    "reports/phase3_label_review_candidates.csv",
+    "reports/phase3_report.md",
+    "reports/phase3_validation_errors.csv"
+  ]
+}

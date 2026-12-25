@@ -1,0 +1,245 @@
+{
+  "project": "EMOTIS — SMS Emotion Analyzer",
+  "phase": "Phase 3 — QC",
+  "generated_at_utc": "2026-12-25T05:16:30.562130+00:00",
+  "overall_status": "PASS",
+  "checks_passed": 47,
+  "checks_total": 47,
+  "checks": [
+    {
+      "check": "lock:load_split_rejects_test",
+      "passed": true,
+      "detail": "TestSetLockedError raised"
+    },
+    {
+      "check": "lock:blocks_open",
+      "passed": true,
+      "detail": "decoy file"
+    },
+    {
+      "check": "lock:blocks_pathlib",
+      "passed": true,
+      "detail": "decoy file"
+    },
+    {
+      "check": "lock:blocks_pandas",
+      "passed": true,
+      "detail": "decoy file"
+    },
+    {
+      "check": "lock:blocks_numpy",
+      "passed": true,
+      "detail": "decoy file"
+    },
+    {
+      "check": "lock:training_script_refuses",
+      "passed": true,
+      "detail": "exit=1"
+    },
+    {
+      "check": "static_no_test_reference:ml/evaluation/run_phase3.py",
+      "passed": true,
+      "detail": "none found"
+    },
+    {
+      "check": "static_no_test_reference:ml/evaluation/error_analysis.py",
+      "passed": true,
+      "detail": "none found"
+    },
+    {
+      "check": "static_no_test_reference:ml/evaluation/cross_validation.py",
+      "passed": true,
+      "detail": "none found"
+    },
+    {
+      "check": "static_no_test_reference:ml/evaluation/behaviour_tests.py",
+      "passed": true,
+      "detail": "none found"
+    },
+    {
+      "check": "static_no_test_reference:ml/evaluation/verify_phase3.py",
+      "passed": true,
+      "detail": "none found"
+    },
+    {
+      "check": "static_no_test_reference:ml/explainability/explain.py",
+      "passed": true,
+      "detail": "none found"
+    },
+    {
+      "check": "runtime_log:phase3_run_opened_no_test_file",
+      "passed": true,
+      "detail": "23 repo files opened, 0 protected"
+    },
+    {
+      "check": "validation_metrics_match_phase2",
+      "passed": true,
+      "detail": "macro_f1=0.884728, accuracy=0.909914"
+    },
+    {
+      "check": "errors_reconcile",
+      "passed": true,
+      "detail": "179 errors in model, report, CSV and pairs"
+    },
+    {
+      "check": "groups_cover_all_rows:margin",
+      "passed": true,
+      "detail": "rows=1987, errors=179"
+    },
+    {
+      "check": "groups_cover_all_rows:unknown_vocabulary",
+      "passed": true,
+      "detail": "rows=1987, errors=179"
+    },
+    {
+      "check": "groups_cover_all_rows:length",
+      "passed": true,
+      "detail": "rows=1987, errors=179"
+    },
+    {
+      "check": "groups_cover_all_rows:agreement",
+      "passed": true,
+      "detail": "rows=1987, errors=179"
+    },
+    {
+      "check": "groups_cover_all_rows:negation",
+      "passed": true,
+      "detail": "rows=1987, errors=179"
+    },
+    {
+      "check": "negation_finding_reproduced",
+      "passed": true,
+      "detail": "negated and plain text give identical input"
+    },
+    {
+      "check": "label_review_follows_rule",
+      "passed": true,
+      "detail": "24 candidates"
+    },
+    {
+      "check": "cv_each_train_row_once",
+      "passed": true,
+      "detail": "15920 rows, fold sizes=[3184, 3184, 3184, 3184, 3184]"
+    },
+    {
+      "check": "cv_scores_match_saved_predictions",
+      "passed": true,
+      "detail": "max difference=5.0e-07 over 15 scores"
+    },
+    {
+      "check": "cv_fold1_refit_reproduces",
+      "passed": true,
+      "detail": "3184 predictions, vocabulary=6837"
+    },
+    {
+      "check": "cv_vocabulary_is_per_fold",
+      "passed": true,
+      "detail": "[6837, 6802, 6759, 6827, 6822] vs full-train 8218"
+    },
+    {
+      "check": "cv_uses_no_validation_text",
+      "passed": true,
+      "detail": "0 validation messages in CV data"
+    },
+    {
+      "check": "contributions_plus_intercept_equal_score",
+      "passed": true,
+      "detail": "11922 scores, max difference=8.9e-16"
+    },
+    {
+      "check": "no_feature_message_equals_intercept",
+      "passed": true,
+      "detail": "emoji-only message"
+    },
+    {
+      "check": "behaviour_results_reproduced",
+      "passed": true,
+      "detail": "negation 1/8; slang 7/8; emoji 1/8; neutral 7/8; unknown_vocabulary 6/6"
+    },
+    {
+      "check": "behaviour_all_categories_present",
+      "passed": true,
+      "detail": "38 cases"
+    },
+    {
+      "check": "behaviour_disclaimer_in_report",
+      "passed": true,
+      "detail": "present"
+    },
+    {
+      "check": "figure:12_validation_confusion_pairs.png",
+      "passed": true,
+      "detail": "1370x709"
+    },
+    {
+      "check": "figure:13_validation_error_by_margin.png",
+      "passed": true,
+      "detail": "1152x722"
+    },
+    {
+      "check": "figure:14_cv_per_class_f1.png",
+      "passed": true,
+      "detail": "1267x687"
+    },
+    {
+      "check": "figure:15_top_terms_per_emotion.png",
+      "passed": true,
+      "detail": "2146x1314"
+    },
+    {
+      "check": "unchanged:models/baseline_best.joblib",
+      "passed": true,
+      "detail": "sha256=10f010c5662c9d46..."
+    },
+    {
+      "check": "unchanged:models/tfidf_linearsvm.joblib",
+      "passed": true,
+      "detail": "sha256=10f010c5662c9d46..."
+    },
+    {
+      "check": "unchanged:models/tfidf_logreg.joblib",
+      "passed": true,
+      "detail": "sha256=c9dff36c2f61a6d2..."
+    },
+    {
+      "check": "unchanged:models/tfidf_mnb.joblib",
+      "passed": true,
+      "detail": "sha256=ca54d56c6ff81657..."
+    },
+    {
+      "check": "unchanged:models/tfidf_vectorizer.joblib",
+      "passed": true,
+      "detail": "sha256=0c19d5d8a6df45f2..."
+    },
+    {
+      "check": "unchanged:reports/baseline_report.json",
+      "passed": true,
+      "detail": "sha256=f17c159f3f815460..."
+    },
+    {
+      "check": "unchanged:reports/baseline_report.md",
+      "passed": true,
+      "detail": "sha256=8a4bb93b6d93c622..."
+    },
+    {
+      "check": "unchanged:ml/data/processed/train_clean.csv",
+      "passed": true,
+      "detail": "sha256=1095a3815b2da02f..."
+    },
+    {
+      "check": "unchanged:ml/data/processed/validation_clean.csv",
+      "passed": true,
+      "detail": "sha256=d40f04df02de070b..."
+    },
+    {
+      "check": "no_new_model_files",
+      "passed": true,
+      "detail": "5 files"
+    },
+    {
+      "check": "runtime_log:qc_opened_no_test_file",
+      "passed": true,
+      "detail": "29 repo files opened, 0 protected"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+validation_row,text,dataset_label,svm_prediction,logreg_prediction,mnb_prediction,margin,has_negation,negated_deciding_word,unknown_tokens,top_terms_for_prediction
+1206,i it seemed like forever i want to put my phone life in knowing loving feeling seeing believing trusting and caring for her,joy,love,love,love,2.8091,False,,,caring +1.37; loving +1.19; seeing +0.17; like +0.09
+477,i feel hated there but had to remind my selfish self that none of this was about me,sadness,anger,anger,anger,1.9095,True,,,selfish +1.12; hated +0.75; selfish self +0.27; remind +0.04
+365,i feel assaulted by all directions,sadness,fear,fear,fear,1.7888,False,,,assaulted +1.07; feel assaulted +0.73; directions -0.01; feel -0.27
+1581,deception from a person i loved very much,anger,love,love,love,1.5958,False,,deception,loved +1.66; person +0.14
+685,i have been feeling for years all the things i am so afraid of feeling they got him guilty on six counts he was remanded to jail,fear,sadness,sadness,sadness,1.5899,False,,counts remanded jail,guilty +0.65; afraid feeling +0.44; feeling +0.09; years +0.08
+666,i feel so blessed to have known both,joy,love,love,love,1.531,False,,,feel blessed +1.19; blessed +0.70; known +0.03; feel -0.15
+27,i feel as if i am the beloved preparing herself for the wedding,joy,love,love,love,1.4471,False,,,beloved +1.09; feel beloved +0.44; wedding +0.29; preparing -0.00
+1841,i know exactly how she feels because i hated it so badly i got so depressed i was cutting myself when i got so low i started thinking about suicide i did run away to nyc the farthest place from them where they would not be able to find me,anger,sadness,sadness,sadness,1.4181,True,,farthest,low +0.38; depressed +0.34; suicide +0.28; know exactly +0.11
+1500,i guess this is a memoir so it feels like that should be fine too except i do not know something about such a deep amount of self absorption made me feel uncomfortable,joy,fear,fear,fear,1.376,True,,memoir absorption,uncomfortable +0.85; feel uncomfortable +0.73; deep +0.22; self +0.11
+1304,i am surprised that she is shocked by what i have said and begin to feel dismayed as she becomes increasingly sympathetic in her responses towards me,sadness,surprise,surprise,surprise,1.3259,False,,,surprised +1.31; shocked +1.31; begin +0.08; increasingly +0.07
+1672,i had applied for a job and they had assured me that the exams would take place a few months later a week later i went to obtain some more information and they told me that the exams had already taken place,anger,joy,joy,joy,1.3022,False,,applied,assured +0.54; exams +0.20; information +0.12; job +0.08
+1927,i feel accepted and loved and forgiven the grace of god is so healing,joy,love,love,love,1.2875,False,,forgiven,loved +0.75; accepted +0.61; feel accepted +0.41; god +0.17
+1114,i feel so amazing about taking this trip as i think ill finally be able to relax and feel comfortable at home and somehow just melt back into it,surprise,joy,joy,joy,1.2681,False,,melt,feel comfortable +0.51; comfortable +0.36; trip +0.19; amazing +0.14
+1013,i do remember my left quad starting to feel strange not hurting yet an aggravating feeling about a week or two before the marathon,surprise,fear,fear,fear,1.2129,True,,quad aggravating,strange +0.57; feel strange +0.29; hurting +0.26; marathon +0.16
+1795,i am afraid of my emotions because certain people cause me to feel assaulted by feeling and i just get hammered by their waves as if i am an tempestuous ocean raging and only god knows why,sadness,fear,fear,fear,1.1914,False,,hammered tempestuous,afraid +0.55; assaulted +0.53; feel assaulted +0.36; god +0.05
+1858,i guess i feel betrayed because i admired him so much and for someone to do this to his wife and kids just goes beyond the pale,joy,love,love,love,1.1388,False,,,admired +0.99; betrayed +0.18; goes +0.15; guess +0.14
+901,i cannot stop the joyful tears from flowing as i feel this sweet baby moving,love,joy,joy,joy,1.1363,True,joyful,,joyful +0.77; flowing +0.10; moving +0.08; sweet +0.08
+334,i always feel accepted by them,joy,love,love,love,1.1199,False,,,accepted +1.18; feel accepted +0.80; feel -0.18
+149,i feel accepted by the boys,joy,love,love,love,1.1127,False,,,accepted +0.91; feel accepted +0.62; boys +0.19; feel -0.14
+1059,i am feeling generous lets make that winners and,joy,love,love,love,1.0871,False,,winners,generous +1.02; lets make +0.61; lets +0.25; feeling generous -0.07
+559,i love those kiddos and yet am left feeling so helpless,sadness,fear,fear,fear,1.074,False,,kiddos,helpless +0.81; feeling helpless +0.56; left feeling +0.03; left +0.02
+116,i want to without feeling too inhibited,sadness,fear,fear,fear,1.0644,True,feeling inhibited,,feeling inhibited +0.84; inhibited +0.61; want feeling +0.13; want -0.02
+114,i went from feeling helpless to powerful,sadness,fear,fear,fear,1.0189,False,,,helpless +0.66; feeling helpless +0.46; went feeling +0.17; went -0.02
+971,i feel it is my sincere duty to rid you of that house that god scared into being built,joy,fear,fear,fear,1.006,False,,built,scared +1.03; rid +0.12; house +0.11; god +0.09

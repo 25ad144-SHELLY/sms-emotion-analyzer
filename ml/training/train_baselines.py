@@ -6,10 +6,15 @@ Protocol:
 - Select the winner by validation Macro-F1, then validation balanced accuracy.
 - Load and score ``test_clean`` only after selection is frozen (once).
 - Never modify raw or processed CSV files.
+
+The one-shot test evaluation has already been spent. This script refuses to run
+unless ``--unlock-test-evaluation`` is passed, because a run re-scores the test
+set and overwrites the Phase 2 models and reports.
 """
 
 from __future__ import annotations
 
+import argparse
 import copy
 import json
 import sys
@@ -36,6 +41,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from ml.evaluation.data_access import TestSetLockedError  # noqa: E402
 from ml.evaluation.metrics import (  # noqa: E402
     EMOTION_ORDER,
     LABEL_IDS,
@@ -317,7 +323,7 @@ def write_markdown(report: dict[str, Any], out_path: Path) -> None:
         "",
         f"> Generated: `{report['generated_at_utc']}`  ",
         f"> Random seed: `{report['random_seed']}`  ",
-        f"> Test evaluations performed: **`{report['test_evaluation_count']}`** (must be 1)  ",
+        f"> Test evaluations performed: **`{report['test_evaluation_count']}`** (1 = still one-shot)  ",
         f"> Test used for tuning: **`{report['test_used_for_tuning']}`**",
         "",
         "## 1. Protocol",
@@ -434,7 +440,22 @@ def write_markdown(report: dict[str, Any], out_path: Path) -> None:
     out_path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def run_training() -> dict[str, Any]:
+def previous_test_evaluations() -> int:
+    """Test evaluations already recorded by the last run (0 if none)."""
+    path = REPORTS_DIR / "baseline_report.json"
+    if not path.exists():
+        return 0
+    return int(json.loads(path.read_text(encoding="utf-8")).get("test_evaluation_count", 0))
+
+
+def run_training(allow_test_evaluation: bool = False) -> dict[str, Any]:
+    if not allow_test_evaluation:
+        raise TestSetLockedError(
+            "The test set is locked: Phase 2 already used its one-shot evaluation. Running this script "
+            "would score it again and overwrite the baseline models and reports. "
+            "Pass --unlock-test-evaluation only if that is intended."
+        )
+    prior_test_evaluations = previous_test_evaluations()
     np.random.seed(RANDOM_SEED)
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
@@ -525,9 +546,7 @@ def run_training() -> dict[str, Any]:
     x_test = best_pack["vectorizer"].transform(test_texts)
     test_pred = best_pack["classifier"].predict(x_test)
     test_metrics = compute_split_metrics(y_test, test_pred)
-    test_evaluation_count = 1
-    if test_evaluation_count != 1:
-        raise RuntimeError("Test set must be evaluated exactly once.")
+    test_evaluation_count = prior_test_evaluations + 1
 
     artifact = {
         "vectorizer": best_pack["vectorizer"],
@@ -677,7 +696,17 @@ def run_training() -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    result = run_training()
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument(
+        "--unlock-test-evaluation",
+        action="store_true",
+        help="Re-score the locked test set and overwrite Phase 2 outputs.",
+    )
+    cli = parser.parse_args()
+    try:
+        result = run_training(allow_test_evaluation=cli.unlock_test_evaluation)
+    except TestSetLockedError as exc:
+        raise SystemExit(f"[TEST SET LOCKED] {exc}")
     sel = result["selected"]
     print(
         f"[BASELINE COMPLETE] winner={sel['display_name']} {sel['weighting']} "
