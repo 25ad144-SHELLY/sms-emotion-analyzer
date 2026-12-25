@@ -7,4 +7,4 @@ Read `PROTOCOL.md` for the rules and `reports/phase4_interim_report.md` for resu
 3. `python experiments/phase4/evaluate_rules.py`
 4. `python experiments/phase4/verify_and_report.py`
 
-Labelling: `sms/LABELLING_GUIDE.md`, then `sms/build_sheets.py` and `sms/merge_labels.py`.
+Labelling: `sms/LABELLING_GUIDE.md` and `sms/SOURCE.md`, then `sms/build_sheets.py` and `sms/merge_labels.py`.

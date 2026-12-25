@@ -37,3 +37,11 @@ Written before any Phase 4 result was seen. DistilBERT is out of scope.
 Interval: paired bootstrap over training rows (1,000 resamples), averaged over the 3 repeats. It does not
 include refitting variation, so a corrected resampled t-test over the 15 folds is reported beside it.
 Several systems are compared, so a borderline pass is weak evidence. All results are reported.
+
+## Amendment 1 (after cross-validation, before any SMS label exists)
+- SMS source is the NUS SMS Corpus (see `sms/SOURCE.md`), not the UCI collection, whose messages lack clear consent information.
+- The corpus has no emoji, only emoticons. Emoji handling stays untested unless consented emoji messages are added.
+- Claude read all 600 messages for privacy before labelling, including the 400 locked ones. The emoji map and negation rules
+  were already committed (`44ed7db`) and must not be changed because of what was seen in the locked messages.
+- `neutral` and `unclear` are not model classes. Emotion scores use messages labelled with one of the six emotions; abstention
+  is judged on all messages except `unclear`.
