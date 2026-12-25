@@ -2,19 +2,32 @@ import { API_URL, NO_BACKEND } from './address'
 import { isBatchResponse, isExplanation, isHealth, isPrediction } from './check'
 import type { Explanation, Health, Prediction } from './types'
 
-export type ApiErrorKind = 'offline' | 'no_backend' | 'model_unavailable' | 'invalid_input' | 'incompatible' | 'unexpected'
+export type ApiErrorKind = 'offline' | 'no_backend' | 'model_unavailable' | 'invalid_input' | 'rate_limited' | 'incompatible' | 'unexpected'
 
 export class ApiError extends Error {
   readonly kind: ApiErrorKind
+  /** Seconds to wait before trying again, for "rate_limited". */
+  readonly retryAfter: number
 
-  constructor(kind: ApiErrorKind, message: string) {
+  constructor(kind: ApiErrorKind, message: string, retryAfter = 0) {
     super(message)
     this.name = 'ApiError'
     this.kind = kind
+    this.retryAfter = retryAfter
   }
 }
 
 const TIMEOUT_MS = 15_000
+
+/** Retry-After is a number of seconds or a date. Without a usable one, a full minute is safe. */
+function secondsToWait(header: string | null): number {
+  if (header && /^\d+$/.test(header.trim())) return Number(header)
+  const date = Date.parse(header ?? '')
+  return Number.isNaN(date) ? 60 : Math.max(0, Math.ceil((date - Date.now()) / 1000))
+}
+
+export const duration = (seconds: number) =>
+  seconds > 90 ? `${Math.ceil(seconds / 60)} minutes` : `${seconds} ${seconds === 1 ? 'second' : 'seconds'}`
 
 async function send(path: string, init: RequestInit = {}): Promise<{ status: number; body: unknown }> {
   if (NO_BACKEND) throw new ApiError('no_backend', 'No backend is connected.')
@@ -28,6 +41,10 @@ async function send(path: string, init: RequestInit = {}): Promise<{ status: num
   } catch (cause) {
     if (init.signal?.aborted) throw cause // cancelled on purpose; callers ignore it
     throw new ApiError('offline', 'The backend did not respond.')
+  }
+  if (response.status === 429) { // checked first, because a proxy in front of the backend may not answer in JSON
+    const seconds = secondsToWait(response.headers.get('Retry-After'))
+    throw new ApiError('rate_limited', `Too many requests were sent in a short time. Try again in ${duration(seconds)}.`, seconds)
   }
   try {
     return { status: response.status, body: JSON.parse(text) }

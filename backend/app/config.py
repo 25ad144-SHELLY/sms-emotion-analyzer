@@ -1,4 +1,4 @@
-"""Backend settings. Paths and limits are fixed; three values can be set with environment variables."""
+"""Backend settings. Paths and sizes are fixed; the other values can be set with environment variables."""
 
 from __future__ import annotations
 
@@ -21,14 +21,21 @@ class Settings:
     margin_threshold: float = 0.648
     allowed_origins: tuple[str, ...] = ()
     allowed_hosts: tuple[str, ...] = ("127.0.0.1", "localhost", "[::1]")
+    # Requests per client and minute; 0 turns a limit off.
+    rate_limit: int = 60  # predict and explain together
+    batch_rate_limit: int = 10
+    # How many proxies in front of the server add to X-Forwarded-For; 0 ignores the header. See ratelimit.client_key.
+    trusted_proxies: int = 0
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.margin_threshold) or self.margin_threshold < 0:
             raise ValueError("The margin threshold must be a finite number of 0 or more.")
+        if min(self.rate_limit, self.batch_rate_limit, self.trusted_proxies) < 0:
+            raise ValueError("Rate limits and the number of trusted proxies must be 0 or more.")
 
     @classmethod
     def from_env(cls) -> Settings:
-        """Read EMOTIS_MARGIN_THRESHOLD, EMOTIS_ALLOWED_ORIGINS and EMOTIS_ALLOWED_HOSTS (both comma-separated)."""
+        """Read the EMOTIS_* variables listed in backend/README.md. Origins and hosts are comma-separated."""
         def names(variable: str) -> tuple[str, ...]:
             return tuple(v.strip() for v in os.environ.get(variable, "").split(",") if v.strip())
 
@@ -36,4 +43,7 @@ class Settings:
             margin_threshold=float(os.environ.get("EMOTIS_MARGIN_THRESHOLD", cls.margin_threshold)),
             allowed_origins=names("EMOTIS_ALLOWED_ORIGINS"),
             allowed_hosts=tuple(h.lower() for h in names("EMOTIS_ALLOWED_HOSTS")) or cls.allowed_hosts,
+            rate_limit=int(os.environ.get("EMOTIS_RATE_LIMIT", cls.rate_limit)),
+            batch_rate_limit=int(os.environ.get("EMOTIS_BATCH_RATE_LIMIT", cls.batch_rate_limit)),
+            trusted_proxies=int(os.environ.get("EMOTIS_TRUSTED_PROXIES", cls.trusted_proxies)),
         )

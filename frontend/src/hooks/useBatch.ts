@@ -19,21 +19,58 @@ interface Run {
   /** Rows the backend itself refused, with its reason. */
   rejected: ReadonlyMap<number, string>
   error: ApiError | null
+  /** Seconds the run is pausing for, because the backend asked it to slow down. */
+  waiting: number | null
 }
 
-const FRESH: Run = { state: 'ready', results: new Map(), rejected: new Map(), error: null }
+const FRESH: Run = { state: 'ready', results: new Map(), rejected: new Map(), error: null, waiting: null }
 
-/** Predicts a group. If the backend refuses it, halves it until only the refused rows are left out. */
-async function predictRows(rows: BatchRow[], signal: AbortSignal): Promise<{ row: number; result: Prediction | string }[]> {
+/** How often one request is repeated after "too many requests", and the longest pause worth waiting for. */
+const MAX_RETRIES = 3
+const LONGEST_WAIT = 300
+
+function pause(seconds: number, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const stop = () => { clearTimeout(timer); reject(signal.reason) }
+    const timer = setTimeout(() => { signal.removeEventListener('abort', stop); resolve() }, seconds * 1000)
+    signal.addEventListener('abort', stop, { once: true })
+  })
+}
+
+/** Sends one group, and waits as long as the backend asks when it is told to slow down. */
+async function sendPatiently(texts: string[], signal: AbortSignal, onWait: (seconds: number | null) => void): Promise<Prediction[]> {
+  for (let retries = 0; ; retries++) {
+    try {
+      return await predictBatch(texts, signal)
+    } catch (cause) {
+      if (!(cause instanceof ApiError) || cause.kind !== 'rate_limited') throw cause
+      if (retries === MAX_RETRIES || cause.retryAfter > LONGEST_WAIT) throw cause
+      onWait(cause.retryAfter)
+      await pause(cause.retryAfter, signal)
+      onWait(null)
+    }
+  }
+}
+
+type Send = (texts: string[]) => Promise<Prediction[]>
+type Keep = (answers: [row: number, result: Prediction | string][]) => void
+
+/**
+ * Predicts a group. If the backend refuses it, halves it until only the refused rows are left out.
+ * Every answer is kept as soon as it arrives, so a later failure never makes finished rows run again.
+ */
+async function predictRows(rows: BatchRow[], send: Send, keep: Keep): Promise<void> {
+  let predictions: Prediction[]
   try {
-    const predictions = await predictBatch(rows.map((r) => r.text), signal)
-    return rows.map((r, i) => ({ row: r.row, result: predictions[i]! }))
+    predictions = await send(rows.map((r) => r.text))
   } catch (cause) {
     if (!(cause instanceof ApiError) || cause.kind !== 'invalid_input') throw cause
-    if (rows.length === 1) return [{ row: rows[0]!.row, result: 'Not accepted by the backend' }]
+    if (rows.length === 1) return keep([[rows[0]!.row, 'Not accepted by the backend']])
     const half = Math.ceil(rows.length / 2)
-    return [...await predictRows(rows.slice(0, half), signal), ...await predictRows(rows.slice(half), signal)]
+    await predictRows(rows.slice(0, half), send, keep)
+    return predictRows(rows.slice(half), send, keep)
   }
+  keep(rows.map((r, i) => [r.row, predictions[i]!]))
 }
 
 export function useBatch(onConnectionProblem: () => void) {
@@ -87,21 +124,28 @@ export function useBatch(onConnectionProblem: () => void) {
     const results = new Map(run.results)
     const rejected = new Map(run.rejected)
     const waiting = valid.filter((r) => !results.has(r.row) && !rejected.has(r.row))
-    const show = (state: Run['state'], error: ApiError | null = null) =>
-      setRun({ state, results: new Map(results), rejected: new Map(rejected), error })
+    const show = (state: Run['state'], error: ApiError | null = null, pausing: number | null = null) =>
+      setRun({ state, results: new Map(results), rejected: new Map(rejected), error, waiting: pausing })
+    const send: Send = (texts) => sendPatiently(texts, controller.signal, (seconds) => {
+      if (!controller.signal.aborted) show('running', null, seconds)
+    })
+    const keep: Keep = (answers) => {
+      if (controller.signal.aborted) return
+      for (const [row, result] of answers) {
+        if (typeof result === 'string') rejected.set(row, result)
+        else results.set(row, result)
+      }
+      show('running')
+    }
     if (waiting.length === 0) return show('done')
     show('running')
     try {
       for (let i = 0; i < waiting.length; i += MAX_BATCH) {
-        const group = await predictRows(waiting.slice(i, i + MAX_BATCH), controller.signal)
+        await predictRows(waiting.slice(i, i + MAX_BATCH), send, keep)
         if (controller.signal.aborted) return
-        for (const { row, result } of group) {
-          if (typeof result === 'string') rejected.set(row, result)
-          else results.set(row, result)
-        }
-        show(i + MAX_BATCH < waiting.length ? 'running' : 'done')
         if (i === 0 && run.error) onConnectionProblem() // it works again, so the status shown can be out of date
       }
+      show('done')
       if (!source.sample) saveFile(source.name, [...results.values()], rows.length - results.size)
     } catch (cause) {
       if (controller.signal.aborted) return
@@ -113,7 +157,7 @@ export function useBatch(onConnectionProblem: () => void) {
 
   const cancel = useCallback(() => {
     request.current?.abort()
-    setRun((r) => (r.state === 'running' ? { ...r, state: 'stopped' } : r))
+    setRun((r) => (r.state === 'running' ? { ...r, state: 'stopped', waiting: null } : r))
   }, [])
 
   return { source, fileError, reading, names, rows, valid, run, open, reset, configure, start, cancel }
