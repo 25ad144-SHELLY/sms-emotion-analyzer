@@ -3,6 +3,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 import type { HealthState } from '../../hooks/useHealth'
 import { focusPageTitle } from './PageHeader'
 import { Logo, Sidebar } from './Sidebar'
+import { WakingNotice } from './WakingNotice'
 
 export function AppShell({ health, children }: { health: HealthState & { recheck: () => void }; children: ReactNode }) {
   const [open, setOpen] = useState(false)
@@ -60,7 +61,10 @@ export function AppShell({ health, children }: { health: HealthState & { recheck
             <Menu className="size-5" aria-hidden />
           </button>
         </header>
-        <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:py-12">{children}</main>
+        <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:py-12">
+          {health.state === 'waking' && <WakingNotice />}
+          {children}
+        </main>
       </div>
     </div>
   )

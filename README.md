@@ -40,7 +40,7 @@ Keep the backend on your own computer: it has no login.
 
 GitHub Pages only serves files, so it cannot run the Python backend. Without one, the site opens but cannot analyze messages, and it says so. To connect one:
 
-1. Host the backend with HTTPS, and set `EMOTIS_ALLOWED_ORIGINS` to `https://25ad144-shelly.github.io` and `EMOTIS_ALLOWED_HOSTS` to the backend's own host name. Start it as described under [rate limit](backend/README.md#rate-limit).
+1. Host the backend with HTTPS. [render.yaml](render.yaml) does this on Render; see [the steps](backend/README.md#hosting-on-render). Elsewhere, set `EMOTIS_ALLOWED_ORIGINS` to `https://25ad144-shelly.github.io` and `EMOTIS_ALLOWED_HOSTS` to the backend's own host name. Start it as described under [rate limit](backend/README.md#rate-limit).
 2. In the repository settings, under **Secrets and variables > Actions > Variables**, add `EMOTIS_API_URL` with the backend's address.
 3. Run the workflow again.
 

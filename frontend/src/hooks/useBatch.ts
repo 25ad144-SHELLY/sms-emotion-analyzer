@@ -3,6 +3,7 @@ import { ApiError, predictBatch } from '../api/client'
 import { MAX_BATCH, type Prediction } from '../api/types'
 import { type BatchRow, CsvError, columnNames, guessColumn, prepareRows, readCsv } from '../lib/csv'
 import { saveFile } from '../lib/history'
+import { pause } from '../lib/pause'
 
 interface Source {
   name: string
@@ -29,14 +30,6 @@ const FRESH: Run = { state: 'ready', results: new Map(), rejected: new Map(), er
 const MAX_RETRIES = 3
 const LONGEST_WAIT = 300
 
-function pause(seconds: number, signal: AbortSignal): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const stop = () => { clearTimeout(timer); reject(signal.reason) }
-    const timer = setTimeout(() => { signal.removeEventListener('abort', stop); resolve() }, seconds * 1000)
-    signal.addEventListener('abort', stop, { once: true })
-  })
-}
-
 /** Sends one group, and waits as long as the backend asks when it is told to slow down. */
 async function sendPatiently(texts: string[], signal: AbortSignal, onWait: (seconds: number | null) => void): Promise<Prediction[]> {
   for (let retries = 0; ; retries++) {
@@ -46,7 +39,7 @@ async function sendPatiently(texts: string[], signal: AbortSignal, onWait: (seco
       if (!(cause instanceof ApiError) || cause.kind !== 'rate_limited') throw cause
       if (retries === MAX_RETRIES || cause.retryAfter > LONGEST_WAIT) throw cause
       onWait(cause.retryAfter)
-      await pause(cause.retryAfter, signal)
+      await pause(cause.retryAfter * 1000, signal)
       onWait(null)
     }
   }

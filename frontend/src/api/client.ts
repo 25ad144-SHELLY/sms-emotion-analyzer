@@ -1,5 +1,6 @@
 import { API_URL, NO_BACKEND } from './address'
 import { isBatchResponse, isExplanation, isHealth, isPrediction } from './check'
+import { pause } from '../lib/pause'
 import type { Explanation, Health, Prediction } from './types'
 
 export type ApiErrorKind = 'offline' | 'no_backend' | 'model_unavailable' | 'invalid_input' | 'rate_limited' | 'incompatible' | 'unexpected'
@@ -17,7 +18,9 @@ export class ApiError extends Error {
   }
 }
 
-const TIMEOUT_MS = 15_000
+/** A hosted backend may be asleep. Render says waking takes about a minute, and then the model still has to load. */
+const TIMEOUT_MS = API_URL ? 120_000 : 15_000
+const RETRY_MS = 5_000
 
 /** Retry-After is a number of seconds or a date. Without a usable one, a full minute is safe. */
 function secondsToWait(header: string | null): number {
@@ -29,17 +32,32 @@ function secondsToWait(header: string | null): number {
 export const duration = (seconds: number) =>
   seconds > 90 ? `${Math.ceil(seconds / 60)} minutes` : `${seconds} ${seconds === 1 ? 'second' : 'seconds'}`
 
-async function send(path: string, init: RequestInit = {}): Promise<{ status: number; body: unknown }> {
+interface Reply { status: number; body: unknown }
+
+/** While a hosted backend wakes up, its host may refuse requests or answer with a page of its own, so those are repeated. */
+async function send(path: string, init: RequestInit = {}): Promise<Reply> {
   if (NO_BACKEND) throw new ApiError('no_backend', 'No backend is connected.')
   const timeout = AbortSignal.timeout(TIMEOUT_MS)
   const signal = init.signal ? AbortSignal.any([init.signal, timeout]) : timeout
+  for (;;) {
+    try {
+      return await attempt(path, { ...init, signal })
+    } catch (cause) {
+      if (init.signal?.aborted) throw cause // cancelled on purpose; callers ignore it
+      const mayBeWaking = API_URL !== '' && navigator.onLine && cause instanceof ApiError && cause.kind === 'offline'
+      if (!mayBeWaking || timeout.aborted) throw cause
+      await pause(RETRY_MS, signal).catch(() => { throw init.signal?.aborted ? init.signal.reason : cause })
+    }
+  }
+}
+
+async function attempt(path: string, init: RequestInit): Promise<Reply> {
   let response: Response
   let text: string
   try {
-    response = await fetch(API_URL + path, { ...init, signal })
+    response = await fetch(API_URL + path, init)
     text = await response.text()
-  } catch (cause) {
-    if (init.signal?.aborted) throw cause // cancelled on purpose; callers ignore it
+  } catch {
     throw new ApiError('offline', 'The backend did not respond.')
   }
   if (response.status === 429) { // checked first, because a proxy in front of the backend may not answer in JSON

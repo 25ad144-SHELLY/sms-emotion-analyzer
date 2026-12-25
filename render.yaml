@@ -1,0 +1,31 @@
+# Runs the backend on Render's free plan. The website stays on GitHub Pages. See "Hosting on Render" in backend/README.md.
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+services:
+  - type: web
+    name: emotis-api
+    runtime: python
+    plan: free
+    branch: development
+    autoDeployTrigger: checksPass # only after the GitHub tests pass
+    buildFilter:
+      paths:
+        - backend/app/**
+        - backend/requirements.txt
+        - ml/**/*.py
+        - models/**
+        - requirements.txt
+        - render.yaml
+    buildCommand: python -m pip install -r backend/requirements.txt
+    # Render fills in RENDER_EXTERNAL_HOSTNAME and PORT. Two parts matter for the rate limit: one worker, because the
+    # counts are kept in its memory, and --no-proxy-headers, because clients could otherwise make up their address.
+    startCommand: >-
+      EMOTIS_ALLOWED_HOSTS="$RENDER_EXTERNAL_HOSTNAME"
+      python -m uvicorn backend.app.main:app --host 0.0.0.0 --port "$PORT" --workers 1 --no-proxy-headers
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8 # the version the backend was tested with; Render's default is newer
+      - key: EMOTIS_ALLOWED_ORIGINS
+        value: https://25ad144-shelly.github.io
+      - key: EMOTIS_TRUSTED_PROXIES
+        value: "0" # change only after the two checks under "Rate limit" in backend/README.md

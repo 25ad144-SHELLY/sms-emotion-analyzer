@@ -58,6 +58,18 @@ through the same proxy then share one limit. To find the right number, raise it 
 
 Until both pass on the deployed server, do not rely on the limit to stop clients that fake their address.
 
+## Hosting on Render
+[render.yaml](../render.yaml) describes the server for Render's free plan. Nothing runs until you create it there:
+
+1. In the Render dashboard, choose **New > Blueprint** and this repository. Render reads `render.yaml` from the branch you pick.
+2. When it is live, open `https://<its address>.onrender.com/api/health`. It should say `"status": "ok"`.
+3. In GitHub, set the Actions variable `EMOTIS_API_URL` to that address without `/api/health`, and run **Deploy website** again.
+4. Do the two checks under [rate limit](#rate-limit).
+
+After that, every change to the backend on `development` is deployed once its GitHub tests pass. The free plan stops the
+server after 15 minutes without visitors. The next visitor waits while it starts, and the website says so. Messages are
+sent to Render's servers, so tell visitors not to enter private ones.
+
 ## Limits
 - Scores and margins are not probabilities.
 - The model does not understand negation: "I'm not happy" is still predicted as joy. A rule spots that the deciding word is
