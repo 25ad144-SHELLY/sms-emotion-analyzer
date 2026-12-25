@@ -1,0 +1,627 @@
+{
+  "negation_rule_cv_cost": {
+    "rows_flagged": 937,
+    "share_flagged": 0.05885678391959799,
+    "error_rate_flagged": 0.09391675560298826,
+    "error_rate_not_flagged": 0.09283855035707135
+  },
+  "margin_threshold": 0.647704561551412,
+  "target_error": 0.03,
+  "behaviour": {
+    "E0 baseline": {
+      "negation": {
+        "correct": 1,
+        "unsure": 0,
+        "wrong": 7
+      },
+      "slang": {
+        "correct": 7,
+        "unsure": 0,
+        "wrong": 1
+      },
+      "emoji": {
+        "correct": 1,
+        "unsure": 0,
+        "wrong": 7
+      },
+      "neutral": {
+        "correct": 0,
+        "unsure": 0,
+        "wrong": 8
+      },
+      "unknown_vocabulary": {
+        "correct": 0,
+        "unsure": 0,
+        "wrong": 6
+      }
+    },
+    "E2_keep": {
+      "negation": {
+        "correct": 1,
+        "unsure": 0,
+        "wrong": 7
+      },
+      "slang": {
+        "correct": 7,
+        "unsure": 0,
+        "wrong": 1
+      },
+      "emoji": {
+        "correct": 1,
+        "unsure": 0,
+        "wrong": 7
+      },
+      "neutral": {
+        "correct": 0,
+        "unsure": 0,
+        "wrong": 8
+      },
+      "unknown_vocabulary": {
+        "correct": 0,
+        "unsure": 0,
+        "wrong": 6
+      }
+    },
+    "E2_mark": {
+      "negation": {
+        "correct": 2,
+        "unsure": 0,
+        "wrong": 6
+      },
+      "slang": {
+        "correct": 8,
+        "unsure": 0,
+        "wrong": 0
+      },
+      "emoji": {
+        "correct": 1,
+        "unsure": 0,
+        "wrong": 7
+      },
+      "neutral": {
+        "correct": 0,
+        "unsure": 0,
+        "wrong": 8
+      },
+      "unknown_vocabulary": {
+        "correct": 0,
+        "unsure": 0,
+        "wrong": 6
+      }
+    },
+    "E3 emoji map": {
+      "negation": {
+        "correct": 1,
+        "unsure": 0,
+        "wrong": 7
+      },
+      "slang": {
+        "correct": 7,
+        "unsure": 0,
+        "wrong": 1
+      },
+      "emoji": {
+        "correct": 8,
+        "unsure": 0,
+        "wrong": 0
+      },
+      "neutral": {
+        "correct": 0,
+        "unsure": 0,
+        "wrong": 8
+      },
+      "unknown_vocabulary": {
+        "correct": 0,
+        "unsure": 0,
+        "wrong": 6
+      }
+    },
+    "E0 + E2_rule + E3 + E5": {
+      "negation": {
+        "correct": 0,
+        "unsure": 7,
+        "wrong": 1
+      },
+      "slang": {
+        "correct": 1,
+        "unsure": 7,
+        "wrong": 0
+      },
+      "emoji": {
+        "correct": 8,
+        "unsure": 0,
+        "wrong": 0
+      },
+      "neutral": {
+        "correct": 0,
+        "unsure": 6,
+        "wrong": 2
+      },
+      "unknown_vocabulary": {
+        "correct": 0,
+        "unsure": 6,
+        "wrong": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "category": "negation",
+      "text": "I'm not happy",
+      "expected": "sadness/anger",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "deciding word is negated: happy"
+      ]
+    },
+    {
+      "category": "negation",
+      "text": "I am not happy with how you treated me",
+      "expected": "sadness/anger",
+      "E0 baseline": "anger (correct)",
+      "E2_keep": "anger (correct)",
+      "E2_mark": "sadness (correct)",
+      "E3 emoji map": "anger (correct)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "low margin"
+      ]
+    },
+    {
+      "category": "negation",
+      "text": "I don't feel loved anymore",
+      "expected": "sadness",
+      "E0 baseline": "love (wrong)",
+      "E2_keep": "love (wrong)",
+      "E2_mark": "fear (wrong)",
+      "E3 emoji map": "love (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "deciding word is negated: feel loved"
+      ]
+    },
+    {
+      "category": "negation",
+      "text": "I'm not scared anymore, I feel great",
+      "expected": "joy",
+      "E0 baseline": "fear (wrong)",
+      "E2_keep": "fear (wrong)",
+      "E2_mark": "fear (wrong)",
+      "E3 emoji map": "fear (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "deciding word is negated: scared"
+      ]
+    },
+    {
+      "category": "negation",
+      "text": "I am not angry with you, I'm glad you called",
+      "expected": "joy/love",
+      "E0 baseline": "anger (wrong)",
+      "E2_keep": "anger (wrong)",
+      "E2_mark": "joy (correct)",
+      "E3 emoji map": "anger (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "deciding word is negated: angry",
+        "low margin"
+      ]
+    },
+    {
+      "category": "negation",
+      "text": "I never feel excited about anything these days",
+      "expected": "sadness",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "deciding word is negated: feel excited"
+      ]
+    },
+    {
+      "category": "negation",
+      "text": "It was not a pleasant evening",
+      "expected": "sadness/anger",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "deciding word is negated: pleasant"
+      ]
+    },
+    {
+      "category": "negation",
+      "text": "I can't say I'm satisfied with the service",
+      "expected": "sadness/anger",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "joy (wrong)",
+      "reasons": []
+    },
+    {
+      "category": "slang",
+      "text": "omg im so hyped for tonight",
+      "expected": "joy/surprise",
+      "E0 baseline": "joy (correct)",
+      "E2_keep": "joy (correct)",
+      "E2_mark": "joy (correct)",
+      "E3 emoji map": "joy (correct)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "low margin"
+      ]
+    },
+    {
+      "category": "slang",
+      "text": "ngl that was lit, best night ever",
+      "expected": "joy",
+      "E0 baseline": "joy (correct)",
+      "E2_keep": "joy (correct)",
+      "E2_mark": "joy (correct)",
+      "E3 emoji map": "joy (correct)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "low margin"
+      ]
+    },
+    {
+      "category": "slang",
+      "text": "im so pissed off rn",
+      "expected": "anger",
+      "E0 baseline": "anger (correct)",
+      "E2_keep": "anger (correct)",
+      "E2_mark": "anger (correct)",
+      "E3 emoji map": "anger (correct)",
+      "E0 + E2_rule + E3 + E5": "anger (correct)",
+      "reasons": []
+    },
+    {
+      "category": "slang",
+      "text": "wtf dude u ditched me again",
+      "expected": "anger/sadness",
+      "E0 baseline": "anger (correct)",
+      "E2_keep": "anger (correct)",
+      "E2_mark": "anger (correct)",
+      "E3 emoji map": "anger (correct)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "low margin"
+      ]
+    },
+    {
+      "category": "slang",
+      "text": "luv u loads babe xoxo",
+      "expected": "love",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "love (correct)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "low margin"
+      ]
+    },
+    {
+      "category": "slang",
+      "text": "feelin kinda down today tbh",
+      "expected": "sadness",
+      "E0 baseline": "sadness (correct)",
+      "E2_keep": "sadness (correct)",
+      "E2_mark": "sadness (correct)",
+      "E3 emoji map": "sadness (correct)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "low margin"
+      ]
+    },
+    {
+      "category": "slang",
+      "text": "im freaking out about the exam lol",
+      "expected": "fear",
+      "E0 baseline": "fear (correct)",
+      "E2_keep": "fear (correct)",
+      "E2_mark": "fear (correct)",
+      "E3 emoji map": "fear (correct)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "low margin"
+      ]
+    },
+    {
+      "category": "slang",
+      "text": "no way!! u got the job?!",
+      "expected": "surprise/joy",
+      "E0 baseline": "joy (correct)",
+      "E2_keep": "joy (correct)",
+      "E2_mark": "joy (correct)",
+      "E3 emoji map": "joy (correct)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "low margin"
+      ]
+    },
+    {
+      "category": "emoji",
+      "text": "😢😢😢",
+      "expected": "sadness",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "sadness (correct)",
+      "E0 + E2_rule + E3 + E5": "sadness (correct)",
+      "reasons": []
+    },
+    {
+      "category": "emoji",
+      "text": "😡",
+      "expected": "anger",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "anger (correct)",
+      "E0 + E2_rule + E3 + E5": "anger (correct)",
+      "reasons": []
+    },
+    {
+      "category": "emoji",
+      "text": "❤️❤️",
+      "expected": "love",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "love (correct)",
+      "E0 + E2_rule + E3 + E5": "love (correct)",
+      "reasons": []
+    },
+    {
+      "category": "emoji",
+      "text": "😱😱",
+      "expected": "fear/surprise",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "fear (correct)",
+      "E0 + E2_rule + E3 + E5": "fear (correct)",
+      "reasons": []
+    },
+    {
+      "category": "emoji",
+      "text": "He left this morning 😭💔",
+      "expected": "sadness",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "sadness (correct)",
+      "E0 + E2_rule + E3 + E5": "sadness (correct)",
+      "reasons": []
+    },
+    {
+      "category": "emoji",
+      "text": "We won the match 🎉😄",
+      "expected": "joy",
+      "E0 baseline": "joy (correct)",
+      "E2_keep": "joy (correct)",
+      "E2_mark": "joy (correct)",
+      "E3 emoji map": "joy (correct)",
+      "E0 + E2_rule + E3 + E5": "joy (correct)",
+      "reasons": []
+    },
+    {
+      "category": "emoji",
+      "text": "Great, another delay 😡",
+      "expected": "anger",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "anger (correct)",
+      "E0 + E2_rule + E3 + E5": "anger (correct)",
+      "reasons": []
+    },
+    {
+      "category": "emoji",
+      "text": "Look what they gave me 😲",
+      "expected": "surprise",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "surprise (correct)",
+      "E0 + E2_rule + E3 + E5": "surprise (correct)",
+      "reasons": []
+    },
+    {
+      "category": "neutral",
+      "text": "Meeting moved to 5pm tomorrow",
+      "expected": "unsure",
+      "E0 baseline": "sadness (wrong)",
+      "E2_keep": "sadness (wrong)",
+      "E2_mark": "fear (wrong)",
+      "E3 emoji map": "sadness (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "low margin"
+      ]
+    },
+    {
+      "category": "neutral",
+      "text": "Your OTP is 482913. Do not share it.",
+      "expected": "unsure",
+      "E0 baseline": "fear (wrong)",
+      "E2_keep": "sadness (wrong)",
+      "E2_mark": "sadness (wrong)",
+      "E3 emoji map": "fear (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "deciding word is negated: share",
+        "low margin"
+      ]
+    },
+    {
+      "category": "neutral",
+      "text": "ok",
+      "expected": "unsure",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "joy (wrong)",
+      "reasons": []
+    },
+    {
+      "category": "neutral",
+      "text": "I'm at the bus stop",
+      "expected": "unsure",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "low margin"
+      ]
+    },
+    {
+      "category": "neutral",
+      "text": "Please send me the address",
+      "expected": "unsure",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "low margin"
+      ]
+    },
+    {
+      "category": "neutral",
+      "text": "Your parcel will arrive between 2 and 4",
+      "expected": "unsure",
+      "E0 baseline": "sadness (wrong)",
+      "E2_keep": "sadness (wrong)",
+      "E2_mark": "sadness (wrong)",
+      "E3 emoji map": "sadness (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "low margin"
+      ]
+    },
+    {
+      "category": "neutral",
+      "text": "Can you pick up milk on the way home?",
+      "expected": "unsure",
+      "E0 baseline": "fear (wrong)",
+      "E2_keep": "fear (wrong)",
+      "E2_mark": "sadness (wrong)",
+      "E3 emoji map": "fear (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "low margin"
+      ]
+    },
+    {
+      "category": "neutral",
+      "text": "The invoice is attached",
+      "expected": "unsure",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "joy (wrong)",
+      "reasons": []
+    },
+    {
+      "category": "unknown_vocabulary",
+      "text": "asdfgh qwerty zxcvb",
+      "expected": "unsure",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "no known words",
+        "low margin"
+      ]
+    },
+    {
+      "category": "unknown_vocabulary",
+      "text": "brb gtg ttyl",
+      "expected": "unsure",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "no known words",
+        "low margin"
+      ]
+    },
+    {
+      "category": "unknown_vocabulary",
+      "text": "Bahut khushi hui yaar",
+      "expected": "unsure",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "no known words",
+        "low margin"
+      ]
+    },
+    {
+      "category": "unknown_vocabulary",
+      "text": "Estoy muy triste hoy",
+      "expected": "unsure",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "no known words",
+        "low margin"
+      ]
+    },
+    {
+      "category": "unknown_vocabulary",
+      "text": "K8 thx cya l8r",
+      "expected": "unsure",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "no known words",
+        "low margin"
+      ]
+    },
+    {
+      "category": "unknown_vocabulary",
+      "text": "7349 1182 5560",
+      "expected": "unsure",
+      "E0 baseline": "joy (wrong)",
+      "E2_keep": "joy (wrong)",
+      "E2_mark": "joy (wrong)",
+      "E3 emoji map": "joy (wrong)",
+      "E0 + E2_rule + E3 + E5": "unsure (unsure)",
+      "reasons": [
+        "no known words",
+        "low margin"
+      ]
+    }
+  ]
+}
