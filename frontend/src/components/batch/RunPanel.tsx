@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { API_URL } from '../../api/address'
 import { useFocusFallback } from '../../hooks/useFocusFallback'
 import type { BatchState } from '../../hooks/useBatch'
 import { Button } from '../ui/Button'
@@ -21,7 +22,7 @@ function RunContent({ batch }: { batch: BatchState }) {
   const running = run.state === 'running'
   return (
     <div className="space-y-6">
-      {run.error && <ErrorNotice error={run.error} help={run.error.kind === 'offline' ? 'Start it from the project folder, then continue. Finished results are kept.' : undefined} />}
+      {run.error && <ErrorNotice error={run.error} help={run.error.kind === 'offline' ? `${API_URL ? 'Wait a minute' : 'Start it from the project folder'}, then continue. Finished results are kept.` : undefined} />}
       <section className="rounded-2xl border border-line bg-panel p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

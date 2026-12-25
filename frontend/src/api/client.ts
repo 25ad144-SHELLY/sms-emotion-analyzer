@@ -1,7 +1,8 @@
+import { API_URL, NO_BACKEND } from './address'
 import { isBatchResponse, isExplanation, isHealth, isPrediction } from './check'
 import type { Explanation, Health, Prediction } from './types'
 
-export type ApiErrorKind = 'offline' | 'model_unavailable' | 'invalid_input' | 'incompatible' | 'unexpected'
+export type ApiErrorKind = 'offline' | 'no_backend' | 'model_unavailable' | 'invalid_input' | 'incompatible' | 'unexpected'
 
 export class ApiError extends Error {
   readonly kind: ApiErrorKind
@@ -16,12 +17,13 @@ export class ApiError extends Error {
 const TIMEOUT_MS = 15_000
 
 async function send(path: string, init: RequestInit = {}): Promise<{ status: number; body: unknown }> {
+  if (NO_BACKEND) throw new ApiError('no_backend', 'No backend is connected.')
   const timeout = AbortSignal.timeout(TIMEOUT_MS)
   const signal = init.signal ? AbortSignal.any([init.signal, timeout]) : timeout
   let response: Response
   let text: string
   try {
-    response = await fetch(path, { ...init, signal })
+    response = await fetch(API_URL + path, { ...init, signal })
     text = await response.text()
   } catch (cause) {
     if (init.signal?.aborted) throw cause // cancelled on purpose; callers ignore it

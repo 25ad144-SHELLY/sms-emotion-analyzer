@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getHealth } from '../api/client'
+import { ApiError, getHealth } from '../api/client'
 import type { Health } from '../api/types'
 
 export interface HealthState {
-  state: 'checking' | 'ok' | 'unavailable' | 'offline'
+  state: 'checking' | 'ok' | 'unavailable' | 'offline' | 'no_backend'
   health: Health | null
 }
 
@@ -19,8 +19,9 @@ export function useHealth(): HealthState & { recheck: () => void } {
       try {
         const health = await getHealth(controller.signal)
         if (!controller.signal.aborted) setValue({ state: health.status, health })
-      } catch {
-        if (!controller.signal.aborted) setValue({ state: 'offline', health: null })
+      } catch (cause) {
+        const state = cause instanceof ApiError && cause.kind === 'no_backend' ? 'no_backend' : 'offline'
+        if (!controller.signal.aborted) setValue({ state, health: null })
       }
     }
     void check()

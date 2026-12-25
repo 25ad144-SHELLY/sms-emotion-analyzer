@@ -34,6 +34,7 @@ Requests to `/api` are forwarded to the backend. Set `EMOTIS_API_URL` first if i
 | `npm test` | Tests, with made-up messages and no backend |
 | `npm run typecheck` and `npm run lint` | Type and code checks |
 | `npm run build` | Production build in `dist/` |
+| `npm run build:pages` | The same for GitHub Pages, under `/sms-emotion-analyzer/` |
 | `npm run preview` | Serves that build at http://127.0.0.1:4173 |
 
 To host the build elsewhere, the server must forward `/api` to the backend and return `index.html` for unknown paths.
