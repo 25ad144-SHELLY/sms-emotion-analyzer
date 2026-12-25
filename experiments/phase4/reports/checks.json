@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "check": "earlier_phases_unchanged",
+      "passed": true,
+      "detail": "0 files differ from tag phase3-baseline"
+    },
+    {
+      "check": "baseline_model_hash",
+      "passed": true,
+      "detail": "10f010c5662c9d46"
+    },
+    {
+      "check": "test_split_refused",
+      "passed": true,
+      "detail": "TestSetLockedError"
+    },
+    {
+      "check": "no_test_file_named_in_code",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "check": "validation_not_used_for_experiments",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "check": "every_row_predicted_in_each_repeat",
+      "passed": true,
+      "detail": "15920 rows x 3"
+    },
+    {
+      "check": "no_fold_overlap",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "macro_f1_matches_sklearn",
+      "passed": true,
+      "detail": "max difference 2.2e-16"
+    },
+    {
+      "check": "refit_reproduces:E0",
+      "passed": true,
+      "detail": "100.00% of 3184 predictions (repeat 2, fold 1)"
+    },
+    {
+      "check": "refit_reproduces:E1_C",
+      "passed": true,
+      "detail": "100.00% of 3184 predictions (repeat 2, fold 1)"
+    },
+    {
+      "check": "emoji_map_never_changes_training_text",
+      "passed": true,
+      "detail": "15920 of 15920 rows identical"
+    },
+    {
+      "check": "unit:negation_marking",
+      "passed": true,
+      "detail": "scope and 'but'"
+    },
+    {
+      "check": "unit:emoji",
+      "passed": true,
+      "detail": "modifiers, unknown and ambiguous"
+    },
+    {
+      "check": "unit:unsure",
+      "passed": true,
+      "detail": "negated, plain and unknown"
+    },
+    {
+      "check": "no_test_file_opened",
+      "passed": true,
+      "detail": "25 repo files opened"
+    }
+  ],
+  "e1_c_robustness": {
+    "ci95_other_seed": [
+      0.0005315297091119479,
+      0.006105828286429242
+    ],
+    "gain_by_repeat": [
+      0.002722420775097545,
+      0.0036254530322729073,
+      0.002700483330479564
+    ]
+  }
+}

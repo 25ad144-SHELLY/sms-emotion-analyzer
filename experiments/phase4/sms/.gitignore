@@ -1,0 +1,4 @@
+# Message texts and labels stay out of Git
+*.csv
+*.zip
+*.xml

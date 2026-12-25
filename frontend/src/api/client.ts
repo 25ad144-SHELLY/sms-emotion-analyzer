@@ -1,0 +1,84 @@
+import { isBatchResponse, isExplanation, isHealth, isPrediction } from './check'
+import type { Explanation, Health, Prediction } from './types'
+
+export type ApiErrorKind = 'offline' | 'model_unavailable' | 'invalid_input' | 'incompatible' | 'unexpected'
+
+export class ApiError extends Error {
+  readonly kind: ApiErrorKind
+
+  constructor(kind: ApiErrorKind, message: string) {
+    super(message)
+    this.name = 'ApiError'
+    this.kind = kind
+  }
+}
+
+const TIMEOUT_MS = 15_000
+
+async function send(path: string, init: RequestInit = {}): Promise<{ status: number; body: unknown }> {
+  const timeout = AbortSignal.timeout(TIMEOUT_MS)
+  const signal = init.signal ? AbortSignal.any([init.signal, timeout]) : timeout
+  let response: Response
+  let text: string
+  try {
+    response = await fetch(path, { ...init, signal })
+    text = await response.text()
+  } catch (cause) {
+    if (init.signal?.aborted) throw cause // cancelled on purpose; callers ignore it
+    throw new ApiError('offline', 'The backend did not respond.')
+  }
+  try {
+    return { status: response.status, body: JSON.parse(text) }
+  } catch {
+    // The backend always answers in JSON, so anything else comes from the proxy in front of it.
+    throw new ApiError('offline', 'The backend is not reachable.')
+  }
+}
+
+function errorMessage(body: unknown): string | undefined {
+  const message = (body as { error?: { message?: unknown } } | null)?.error?.message
+  return typeof message === 'string' ? message : undefined
+}
+
+function checked<T>(body: unknown, isValid: (body: unknown) => body is T): T {
+  if (!isValid(body)) throw new ApiError('incompatible', 'The backend sent an answer this website does not understand.')
+  return body
+}
+
+async function post<T>(path: string, payload: unknown, isValid: (body: unknown) => body is T, signal?: AbortSignal): Promise<T> {
+  const { status, body } = await send(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    signal,
+  })
+  if (status === 200) return checked(body, isValid)
+  if (status === 503) throw new ApiError('model_unavailable', 'The model is not loaded.')
+  if (status === 422) throw new ApiError('invalid_input', errorMessage(body) ?? 'The message was not accepted.')
+  throw new ApiError('unexpected', 'Something went wrong in the backend.')
+}
+
+export function predict(text: string, signal?: AbortSignal): Promise<Prediction> {
+  return post('/api/predict', { text }, isPrediction, signal)
+}
+
+/** Predicts up to 100 messages and returns the results in the same order. */
+export async function predictBatch(texts: string[], signal?: AbortSignal): Promise<Prediction[]> {
+  const { results } = await post('/api/batch-predict', { texts }, isBatchResponse, signal)
+  if (results.length !== texts.length || results.some((r, i) => r.index !== i)) {
+    throw new ApiError('unexpected', 'The backend returned an incomplete batch.')
+  }
+  return results
+}
+
+/** Asks for every term, so the contributions on screen always add up to the score. */
+export function explain(text: string, signal?: AbortSignal): Promise<Explanation> {
+  return post('/api/explain', { text, top_n: null }, isExplanation, signal)
+}
+
+/** Resolves for both 200 and 503, because the backend describes its own state in each. */
+export async function getHealth(signal?: AbortSignal): Promise<Health> {
+  const { status, body } = await send('/api/health', { signal })
+  if (status !== 200 && status !== 503) throw new ApiError('unexpected', 'The health check failed.')
+  return checked(body, isHealth)
+}
