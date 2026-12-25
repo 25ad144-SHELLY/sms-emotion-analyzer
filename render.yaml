@@ -5,6 +5,7 @@ services:
     name: emotis-api
     runtime: python
     plan: free
+    region: singapore # cannot be changed after the service is created
     branch: development
     autoDeployTrigger: checksPass # only after the GitHub tests pass
     buildFilter:
