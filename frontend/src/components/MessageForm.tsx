@@ -3,6 +3,7 @@ import { type FormEvent, type KeyboardEvent, type ReactNode, useRef, useState } 
 import { MAX_TEXT_CHARS } from '../api/types'
 import { charCount, isBlank } from '../lib/text'
 import { Button } from './ui/Button'
+import { PRIVACY_NOTE_ID, PrivacyNote } from './ui/PrivacyNote'
 
 const EXAMPLES = [
   "I'm so angry you forgot again!",
@@ -56,7 +57,7 @@ export function MessageForm({ initialText = '', action, busyAction, busy, onSubm
         <label htmlFor="message" className="block px-5 pt-4 text-sm font-medium text-soft">Message</label>
         <textarea
           ref={box} id="message" rows={5} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={submitWithKeyboard}
-          placeholder="Type or paste a message" aria-invalid={tooLong} aria-describedby="message-count"
+          placeholder="Type or paste a message" aria-invalid={tooLong} aria-describedby={PRIVACY_NOTE_ID ? `message-count ${PRIVACY_NOTE_ID}` : 'message-count'}
           className="block w-full resize-none bg-transparent px-5 pt-2 pb-4 text-lg leading-relaxed outline-none placeholder:text-muted"
         />
         <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-3.5">
@@ -75,6 +76,7 @@ export function MessageForm({ initialText = '', action, busyAction, busy, onSubm
           </div>
         </div>
       </div>
+      <PrivacyNote className="mt-3" />
       {note && <p className="mt-3 text-sm text-muted">{note}</p>}
       <p className="mt-6 text-sm text-muted">Try an example</p>
       <ul className="mt-3 flex flex-wrap gap-2">

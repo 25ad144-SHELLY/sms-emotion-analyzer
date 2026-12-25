@@ -9,6 +9,7 @@ import { EmotionResult } from '../components/results/EmotionResult'
 import { ExplainLink } from '../components/results/ExplainLink'
 import { UncertaintyNotice } from '../components/results/UncertaintyNotice'
 import { ErrorNotice } from '../components/ui/ErrorNotice'
+import { PRIVACY_NOTE_ID, PrivacyNote } from '../components/ui/PrivacyNote'
 import { useMessageRequest } from '../hooks/useMessageRequest'
 import { breakdown } from '../lib/contributions'
 import { EMOTION_VIEW, TRUST_VIEW, trustOf } from '../lib/emotions'
@@ -77,7 +78,7 @@ export function Home({ onConnectionProblem }: { onConnectionProblem: () => void 
           <form onSubmit={submit} className="mt-7 flex flex-col gap-2 rounded-2xl border border-line bg-panel p-2 transition-colors focus-within:border-accent sm:flex-row lg:flex-col">
             <input
               value={text} onChange={(e) => setText(e.target.value)} maxLength={MAX_TEXT_CHARS} autoComplete="off" enterKeyHint="go"
-              aria-label="Your message" placeholder="Type a message…"
+              aria-label="Your message" aria-describedby={PRIVACY_NOTE_ID} placeholder="Type a message…"
               className="min-w-0 bg-transparent px-3 py-3 text-lg outline-none sm:flex-1 lg:flex-none placeholder:text-muted"
             />
             <button
@@ -88,6 +89,7 @@ export function Home({ onConnectionProblem }: { onConnectionProblem: () => void 
               {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : <ArrowRight className="size-4" aria-hidden />}
             </button>
           </form>
+          <PrivacyNote className="mt-3" />
           <p className="mt-3 text-sm text-muted">
             Nothing you try here is saved. Feeling sneaky?{' '}
             <button type="button" onClick={() => tryExample(TRICKY_EXAMPLE)} className="min-h-6 font-medium text-soft underline underline-offset-4 hover:text-ink">

@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { BrowserRouter } from 'react-router'
-import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import replies from './explain-replies.json'
 import { healthy, json } from './fixtures'
 
@@ -38,4 +38,31 @@ test('with a backend, requests go to its address, and links stay under the proje
   expect(new Set(fetch.mock.calls.map(([url]) => url))).toEqual(new Set(['https://api.example/api/health', 'https://api.example/api/explain']))
   await user.click(screen.getByRole('link', { name: 'History' }))
   await waitFor(() => expect(window.location.pathname).toBe('/sms-emotion-analyzer/history'))
+})
+
+describe('the privacy note', () => {
+  const NOTE = /sent to an online server to be analyzed.*leave out private details/
+  const PAGES = [['', 'Your message'], ['analyze', 'Message'], ['explain', 'Message'], ['batch', null]] as const
+
+  test.each(PAGES)('is on /%s with a hosted backend, before anything is sent', async (path, box) => {
+    window.history.replaceState(null, '', `/sms-emotion-analyzer/${path}`)
+    const { fetch } = await open('https://api.example')
+    expect(screen.getByText(NOTE)).toBeVisible()
+    if (box) expect(screen.getByRole('textbox', { name: box })).toHaveAccessibleDescription(NOTE)
+    expect(fetch.mock.calls.every(([url]) => url.endsWith('/api/health'))).toBe(true)
+  })
+
+  test.each(PAGES)('is not on /%s without one', async (path) => {
+    window.history.replaceState(null, '', `/sms-emotion-analyzer/${path}`)
+    await open('')
+    expect(screen.queryByText(NOTE)).toBeNull()
+  })
+
+  test('stays on the Batch page after a file is chosen', async () => {
+    window.history.replaceState(null, '', '/sms-emotion-analyzer/batch')
+    const { user } = await open('https://api.example')
+    await user.upload(screen.getByLabelText('CSV file'), new File(['text\nhello'], 'a.csv', { type: 'text/csv' }))
+    expect(await screen.findByRole('button', { name: 'Analyze 1 message' })).toBeVisible()
+    expect(screen.getByText(NOTE)).toBeVisible()
+  })
 })

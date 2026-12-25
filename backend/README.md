@@ -68,7 +68,7 @@ Until both pass on the deployed server, do not rely on the limit to stop clients
 
 After that, every change to the backend on `development` is deployed once its GitHub tests pass. The free plan stops the
 server after 15 minutes without visitors. The next visitor waits while it starts, and the website says so. Messages are
-sent to Render's servers, so tell visitors not to enter private ones.
+sent to Render's servers, so the website asks visitors to leave out private details.
 
 ## Limits
 - Scores and margins are not probabilities.
