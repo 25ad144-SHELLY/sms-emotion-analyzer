@@ -12,12 +12,20 @@ export const EMOTION_VIEW: Record<Emotion, { label: string; color: string; icon:
   surprise: { label: 'Surprise', color: '#1a9e8f', icon: Sparkles },
 }
 
-export type Trust = 'confident' | 'uncertain' | 'negated'
+export const TRUSTS = ['confident', 'uncertain', 'negated'] as const
+export type Trust = (typeof TRUSTS)[number]
 
-/** The backend can call a negated message "confident", so a negation warning always overrides that. */
+export function countTrust(items: { trust: Trust }[]): Record<Trust, number> {
+  const counts = { confident: 0, uncertain: 0, negated: 0 }
+  for (const { trust } of items) counts[trust]++
+  return counts
+}
+
+/** Negation gets its own badge, unless the answer is also doubtful for another reason. */
 export function trustOf(p: Prediction): Trust {
-  if (p.status === 'uncertain') return 'uncertain'
-  return p.warnings.includes('possible_negation') ? 'negated' : 'confident'
+  if (p.uncertainty_reasons.some((reason) => reason !== 'possible_negation')) return 'uncertain'
+  if (p.warnings.includes('possible_negation')) return 'negated'
+  return p.status
 }
 
 export const TRUST_VIEW: Record<Trust, { lead: string; badge: string; style: string }> = {

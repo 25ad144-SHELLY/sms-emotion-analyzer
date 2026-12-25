@@ -1,13 +1,16 @@
 import { ArrowRight, LoaderCircle } from 'lucide-react'
-import { type FormEvent, type KeyboardEvent, useState } from 'react'
+import { type FormEvent, type KeyboardEvent, type ReactNode, useRef, useState } from 'react'
 import { MAX_TEXT_CHARS } from '../api/types'
 import { charCount, isBlank } from '../lib/text'
+import { Button } from './ui/Button'
 
 const EXAMPLES = [
   "I'm so angry you forgot again!",
   "I'm not happy about this",
   'I feel nervous but excited about tomorrow',
+  'Wow, I was amazed by the surprise party',
   'Meeting moved to 5pm tomorrow',
+  'brb, gtg l8r',
 ]
 
 interface Props {
@@ -16,10 +19,15 @@ interface Props {
   busyAction: string
   busy: boolean
   onSubmit: (text: string) => void
+  /** Removes the result as well. */
+  onClear: () => void
+  hasResult: boolean
+  note?: ReactNode
 }
 
-export function MessageForm({ initialText = '', action, busyAction, busy, onSubmit }: Props) {
+export function MessageForm({ initialText = '', action, busyAction, busy, onSubmit, onClear, hasResult, note }: Props) {
   const [text, setText] = useState(initialText)
+  const box = useRef<HTMLTextAreaElement>(null)
   const count = charCount(text)
   const tooLong = count > MAX_TEXT_CHARS
   const canSubmit = !busy && !tooLong && !isBlank(text)
@@ -36,12 +44,18 @@ export function MessageForm({ initialText = '', action, busyAction, busy, onSubm
     }
   }
 
+  function clear() {
+    setText('')
+    onClear()
+    box.current?.focus()
+  }
+
   return (
     <form onSubmit={submit} className="lg:sticky lg:top-12">
       <div className={`rounded-2xl border bg-panel transition-colors ${tooLong ? 'border-danger' : 'border-line focus-within:border-violet'}`}>
         <label htmlFor="message" className="block px-5 pt-4 text-sm font-medium text-soft">Message</label>
         <textarea
-          id="message" rows={5} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={submitWithKeyboard}
+          ref={box} id="message" rows={5} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={submitWithKeyboard}
           placeholder="Type or paste a message" aria-invalid={tooLong} aria-describedby="message-count"
           className="block w-full resize-none bg-transparent px-5 pt-2 pb-4 text-lg leading-relaxed outline-none placeholder:text-muted"
         />
@@ -49,15 +63,19 @@ export function MessageForm({ initialText = '', action, busyAction, busy, onSubm
           <p id="message-count" className={`text-sm tabular-nums ${tooLong ? 'font-medium text-danger' : 'text-muted'}`}>
             {count.toLocaleString('en')} / {MAX_TEXT_CHARS.toLocaleString('en')}{tooLong && ', too long'}
           </p>
-          <button
-            type="submit" disabled={!canSubmit}
-            className="flex items-center gap-2 rounded-lg bg-linear-to-r from-[#6f5ee6] to-[#3f72dc] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:bg-raised disabled:bg-none disabled:text-muted"
-          >
-            {busy ? busyAction : action}
-            {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : <ArrowRight className="size-4" aria-hidden />}
-          </button>
+          <div className="flex items-center gap-2">
+            {(text !== '' || hasResult || busy) && <Button onClick={clear}>Clear</Button>}
+            <button
+              type="submit" disabled={!canSubmit}
+              className="flex items-center gap-2 rounded-lg bg-linear-to-r from-[#6f5ee6] to-[#3f72dc] px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:bg-raised disabled:bg-none disabled:text-muted"
+            >
+              {busy ? busyAction : action}
+              {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : <ArrowRight className="size-4" aria-hidden />}
+            </button>
+          </div>
         </div>
       </div>
+      {note && <p className="mt-3 text-sm text-muted">{note}</p>}
       <p className="mt-6 text-sm text-muted">Try an example</p>
       <ul className="mt-3 flex flex-wrap gap-2">
         {EXAMPLES.map((example) => (

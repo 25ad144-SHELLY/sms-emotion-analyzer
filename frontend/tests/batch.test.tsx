@@ -72,7 +72,7 @@ describe('writing results', () => {
       ['10', 'waiting', '', 'Not analyzed'], ['11', 'a', '', 'Skipped: Has more columns than the first row']])
     expect(out[4]!['Column 3']).toBe('b')
     expect(out[0]).toMatchObject({
-      emotis_runner_up: 'anger', emotis_status: 'confident', emotis_warnings: 'possible_negation', emotis_threshold: '0.648',
+      emotis_runner_up: 'anger', emotis_status: 'uncertain', emotis_uncertainty_reasons: 'possible_negation', emotis_warnings: 'possible_negation', emotis_threshold: '0.648',
       emotis_margin: String(negated.confidence.margin), emotis_score_fear: String(negated.scores.fear) })
   })
 
@@ -81,6 +81,13 @@ describe('writing results', () => {
     const out = read(csv.buildCsv(['text'], rowsOf('text\n' + texts.join('\n')), new Map([[2, happy]]), new Map()))
     expect(out.map((r) => r.text)).toEqual(["'=1+1", "'+1", "'-1", "'@SUM(A1)", 'fine'])
     expect(out[0]!.emotis_score_fear).toBe('-1.5329')
+  })
+
+  test('formulas are also stopped in messages with several lines and in column names', () => {
+    const texts = ['=1+1\nsecond line', '@SUM(A1)\r\nmore', '\t=1', 'a normal\n=message']
+    const rows = texts.map((text, i) => ({ row: i + 2, cells: [text], text, problem: null }))
+    const out = Papa.parse<string[]>(csv.buildCsv(['=cmd'], rows, new Map(), new Map()).replace('\uFEFF', ''), { newline: '\r\n' }).data
+    expect(out.map((r) => r[0])).toEqual(["'=cmd", "'=1+1\nsecond line", "'@SUM(A1)\r\nmore", "'\t=1", 'a normal\n=message'])
   })
 })
 
@@ -118,9 +125,10 @@ test('sends valid messages in groups of 100 and shows the totals', async () => {
   expect(sent.map((s) => s.length)).toEqual([100, 100, 50])
   expect(sent.flat()).toEqual(Array.from({ length: 250 }, (_, i) => `message ${i + 1}`))
   const fact = (label: string) => screen.getByText(label, { selector: 'dt' }).nextElementSibling!.textContent
-  expect(['Analyzed', 'Confident', 'Need a second look', 'Skipped'].map(fact)).toEqual(['250', '248', '2', '0'])
+  expect(['Analyzed', 'Confident', 'Uncertain', 'May be reversed', 'Skipped'].map(fact)).toEqual(['250', '248', '1', '1', '0'])
   expect(screen.getByText('Page 1 of 10')).toBeVisible()
-  await user.click(screen.getByLabelText('Only those needing a second look'))
+  await user.click(screen.getByRole('button', { name: 'Uncertain 1' }))
+  await user.click(screen.getByRole('button', { name: 'May be reversed 1' }))
   const table = within(screen.getByRole('table', { name: 'Results for each message' }))
   expect(table.getAllByRole('row').slice(1).map((r) => r.textContent)).toEqual([
     expect.stringMatching(/message 1Explain.*JoyUncertain/), expect.stringMatching(/message 2Explain.*JoyMay be reversed/)])

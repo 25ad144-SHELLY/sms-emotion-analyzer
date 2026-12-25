@@ -1,18 +1,22 @@
-import { ArrowRight, FlaskConical } from 'lucide-react'
-import { lazy, Suspense, useState } from 'react'
+import { ArrowRight, FileSpreadsheet, FlaskConical, MessageSquareText } from 'lucide-react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { EmotionBars } from '../components/charts/EmotionBars'
+import { type Dates, PeriodPicker } from '../components/dashboard/PeriodPicker'
 import { PageHeader } from '../components/layout/PageHeader'
 import { EmotionTag } from '../components/results/ResultTable'
+import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
+import { Notice } from '../components/ui/Notice'
 import { useHistory } from '../lib/history'
+import { allTime, customRange, lastDays, type Period, toField, within } from '../lib/period'
 import { sampleHistory } from '../lib/sampleHistory'
 import { activity, emotionMix, type Scope, totals } from '../lib/summary'
-import { formatTime } from '../lib/text'
+import { formatShare, formatTime } from '../lib/text'
 
-const DAYS = 14
+const n = (value: number) => value.toLocaleString('en')
 const SCOPES: { value: Scope; label: string }[] = [
-  { value: 'all', label: 'Everything' }, { value: 'messages', label: 'Single messages' }, { value: 'files', label: 'Files' },
+  { value: 'all', label: 'Everything' }, { value: 'messages', label: 'Single messages' }, { value: 'files', label: 'Batch files' },
 ]
 const ActivityChart = lazy(() => import('../components/charts/ActivityChart').then((m) => ({ default: m.ActivityChart })))
 const LINK = 'inline-flex min-h-6 items-center gap-1.5 text-sm font-medium text-soft underline-offset-4 hover:text-ink hover:underline'
@@ -20,15 +24,24 @@ const LINK = 'inline-flex min-h-6 items-center gap-1.5 text-sm font-medium text-
 export function Dashboard() {
   const saved = useHistory()
   const [scope, setScope] = useState<Scope>('all')
+  const [period, setPeriod] = useState<Period>('all')
+  const [dates, setDates] = useState<Dates>(() => ({ from: toField(lastDays(30).from), to: toField(new Date()) }))
+  const periodBox = useRef<HTMLSelectElement>(null)
   const isSample = saved.messages.length + saved.files.length === 0
-  const history = isSample ? sampleHistory() : saved
+  const everything = isSample ? sampleHistory() : saved
+  const range = period === 'all' ? allTime(everything) : period === 'custom' ? customRange(dates.from, dates.to) : lastDays(Number(period))
+  const history = range ? within(everything, range) : { ...everything, messages: [], files: [] }
+  const files = scope === 'messages' ? [] : history.files
+  const messages = scope === 'files' ? [] : history.messages
   const counts = emotionMix(history, scope)
   const { count, sure } = totals(counts)
-  const days = activity(history, scope, DAYS)
-  const facts = [
+  const chart = range && activity(history, scope, range)
+  const inFiles = totals(emotionMix(history, 'files')).count
+  const nothingSaved = scope === 'files' ? everything.files.length === 0 : scope === 'messages' && everything.messages.length === 0
+  const facts: { label: string; value: number; share?: string }[] = [
     { label: 'Messages analyzed', value: count },
-    { label: 'Confident', value: sure },
-    { label: 'Need a second look', value: count - sure },
+    { label: 'Confident', value: sure, share: formatShare(sure, count) },
+    { label: 'Need a second look', value: count - sure, share: formatShare(count - sure, count) },
   ]
 
   return (
@@ -49,7 +62,9 @@ export function Dashboard() {
         </div>
       </div>
 
-      <div className="mt-8 space-y-6">
+      <div className="mt-6"><PeriodPicker ref={periodBox} period={period} dates={dates} onPeriod={setPeriod} onDates={setDates} /></div>
+
+      <div className="mt-6 space-y-6">
         {isSample && (
           <section aria-label="Sample data" className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-violet/40 bg-violet/10 p-5">
             <FlaskConical className="size-5 shrink-0 text-violet" aria-hidden />
@@ -65,34 +80,55 @@ export function Dashboard() {
           </section>
         )}
 
-        {count === 0 ? (
-          <p className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted">
-            {scope === 'files' ? 'No files in your history yet.' : 'No single messages in your history yet.'}
-          </p>
+        {!range ? (
+          <Notice>
+            Choose a start date and an end date. The start can’t be after the end.
+          </Notice>
+        ) : count === 0 ? (
+          <div className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted">
+            <p>
+              {nothingSaved ? (scope === 'files' ? 'No files in your history yet.' : 'No single messages in your history yet.')
+                : period === 'all' ? 'No messages were analyzed.' : 'Nothing was analyzed in this period.'}
+            </p>
+            {!nothingSaved && period !== 'all' && (
+              <Button className="mt-4" onClick={() => { setPeriod('all'); periodBox.current?.focus() }}>Show all time</Button>
+            )}
+          </div>
         ) : (
           <>
-            <dl className="grid grid-cols-2 gap-x-10 gap-y-5 rounded-2xl border border-line bg-linear-to-br from-violet/16 via-panel via-55% to-panel p-5 sm:grid-cols-[2fr_1fr_1fr] sm:items-end sm:p-7">
-              {facts.map(({ label, value }, i) => (
-                <div key={label} className={`flex flex-col-reverse ${i === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
-                  <dt className="mt-1 text-sm text-soft">{label}</dt>
-                  <dd className={`font-semibold tracking-tight tabular-nums ${i === 0 ? 'text-5xl' : 'text-2xl'}`}>{value.toLocaleString('en')}</dd>
-                </div>
-              ))}
-            </dl>
+            <section aria-label="Totals" className="rounded-2xl border border-line bg-linear-to-br from-violet/16 via-panel via-55% to-panel p-5 sm:p-7">
+              <dl className="grid grid-cols-2 gap-x-10 gap-y-5 sm:grid-cols-[2fr_1fr_1fr] sm:items-end">
+                {facts.map(({ label, value, share }, i) => (
+                  <div key={label} className={`flex flex-col ${i === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
+                    <dt className="order-2 mt-1 text-sm text-soft">{label}</dt>
+                    <dd className={`font-semibold tracking-tight tabular-nums ${i === 0 ? 'text-5xl' : 'text-2xl'}`}>{n(value)}</dd>
+                    {share && <dd className="order-3 text-sm text-muted tabular-nums">{share}</dd>}
+                  </div>
+                ))}
+              </dl>
+              <ul aria-label="Where they came from" className="mt-6 flex flex-wrap gap-x-8 gap-y-2 border-t border-line pt-4 text-sm text-soft">
+                {scope !== 'files' && (
+                  <li className="flex items-center gap-2"><MessageSquareText className="size-4 shrink-0 text-violet" aria-hidden />{n(messages.length)} typed in the Analyzer</li>
+                )}
+                {scope !== 'messages' && (
+                  <li className="flex items-center gap-2"><FileSpreadsheet className="size-4 shrink-0 text-violet" aria-hidden />{n(inFiles)} from {n(files.length)} batch {files.length === 1 ? 'file' : 'files'}</li>
+                )}
+              </ul>
+            </section>
             <div className="grid items-start gap-6 xl:grid-cols-2">
-              <Card title="Emotions" hint="Faded bars are uncertain or possibly reversed, so treat them as guesses.">
+              <Card title="Emotions" hint="Percentages are shares of these messages, not probabilities. Faded bars are uncertain or may be reversed.">
                 <EmotionBars counts={counts} />
               </Card>
-              <Card title={`Last ${DAYS} days`} hint="Messages analyzed each day.">
-                {days.some((d) => d.sure + d.unsure > 0) ? (
-                  <Suspense fallback={<div className="h-61" />}><ActivityChart days={days} /></Suspense>
-                ) : <p className="text-sm text-muted">Nothing was analyzed in the last {DAYS} days.</p>}
-              </Card>
+              {chart && (
+                <Card title="Activity" hint={`Messages analyzed each ${chart.unit}.`}>
+                  <Suspense fallback={<div className="h-61" />}><ActivityChart {...chart} /></Suspense>
+                </Card>
+              )}
             </div>
-            {scope !== 'files' && history.messages.length > 0 && (
-              <Card title="Latest messages">
+            {messages.length > 0 && (
+              <Card title="Latest single messages" hint="Typed in the Analyzer.">
                 <ul className="-mt-3 text-sm">
-                  {history.messages.slice(0, 5).map((m) => (
+                  {messages.slice(0, 5).map((m) => (
                     <li key={m.id} className="flex items-start justify-between gap-4 border-t border-line py-3 first:border-0">
                       <div className="min-w-0">
                         <p className="line-clamp-2 [overflow-wrap:anywhere]">{m.text}</p>
@@ -103,6 +139,24 @@ export function Dashboard() {
                   ))}
                 </ul>
                 {!isSample && <Link to="/history" className={`mt-3 ${LINK}`}>See all history <ArrowRight className="size-4" aria-hidden /></Link>}
+              </Card>
+            )}
+            {files.length > 0 && (
+              <Card title="Latest batch files" hint="Totals only. Messages from files are never kept.">
+                <ul className="-mt-3 text-sm">
+                  {files.slice(0, 5).map((f) => {
+                    const file = totals(f.emotions)
+                    return (
+                      <li key={f.id} className="flex items-start justify-between gap-4 border-t border-line py-3 first:border-0">
+                        <div className="min-w-0">
+                          <p className="truncate font-medium">{f.name}</p>
+                          <p className="mt-0.5 text-xs text-muted">{formatTime(f.at)}</p>
+                        </div>
+                        <p className="shrink-0 text-right tabular-nums">{n(file.count)} analyzed<span className="block text-xs text-muted">{n(file.count - file.sure)} unsure</span></p>
+                      </li>
+                    )
+                  })}
+                </ul>
               </Card>
             )}
           </>

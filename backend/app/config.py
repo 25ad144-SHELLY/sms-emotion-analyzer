@@ -1,4 +1,4 @@
-"""Backend settings. Paths and limits are fixed; two values can be set with environment variables."""
+"""Backend settings. Paths and limits are fixed; three values can be set with environment variables."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ class Settings:
     # Provisional: chosen in Phase 4 on training data (3% error target), not on SMS.
     margin_threshold: float = 0.648
     allowed_origins: tuple[str, ...] = ()
+    allowed_hosts: tuple[str, ...] = ("127.0.0.1", "localhost", "[::1]")
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.margin_threshold) or self.margin_threshold < 0:
@@ -27,9 +28,12 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> Settings:
-        """Read EMOTIS_MARGIN_THRESHOLD and EMOTIS_ALLOWED_ORIGINS (comma-separated)."""
-        origins = os.environ.get("EMOTIS_ALLOWED_ORIGINS", "").split(",")
+        """Read EMOTIS_MARGIN_THRESHOLD, EMOTIS_ALLOWED_ORIGINS and EMOTIS_ALLOWED_HOSTS (both comma-separated)."""
+        def names(variable: str) -> tuple[str, ...]:
+            return tuple(v.strip() for v in os.environ.get(variable, "").split(",") if v.strip())
+
         return cls(
             margin_threshold=float(os.environ.get("EMOTIS_MARGIN_THRESHOLD", cls.margin_threshold)),
-            allowed_origins=tuple(o.strip() for o in origins if o.strip()),
+            allowed_origins=names("EMOTIS_ALLOWED_ORIGINS"),
+            allowed_hosts=tuple(h.lower() for h in names("EMOTIS_ALLOWED_HOSTS")) or cls.allowed_hosts,
         )

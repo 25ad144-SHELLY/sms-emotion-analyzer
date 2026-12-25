@@ -16,5 +16,9 @@ export default defineConfig({
     fs: { strict: true, allow: ['.'] },
   },
   preview: { host: '127.0.0.1', port: 4173, strictPort: true, proxy },
-  test: { environment: 'jsdom', setupFiles: './tests/setup.ts', restoreMocks: true, unstubGlobals: true },
+  test: {
+    environment: 'jsdom', setupFiles: './tests/setup.ts', restoreMocks: true, unstubGlobals: true,
+    // Whole pages are slow to render when every core is busy, so leave some free and allow for a slow computer.
+    maxWorkers: '50%', testTimeout: 15_000,
+  },
 })

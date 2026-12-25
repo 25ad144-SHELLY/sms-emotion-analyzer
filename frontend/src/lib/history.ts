@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from 'react'
 import { type Emotion, EMOTIONS, type Prediction } from '../api/types'
+import { isCount, isRecord } from './guards'
 import { type Trust, TRUST_VIEW, trustOf } from './emotions'
+import { forgetPassedMessages, newKey } from './passedMessages'
 
 export const MAX_MESSAGES = 200
 export const MAX_FILES = 50
@@ -49,9 +51,7 @@ export function countEmotions(items: { emotion: Emotion; trust: Trust }[]): Emot
   return counts
 }
 
-const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null
-const isCount = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0
-const isTime = (v: unknown) => typeof v === 'number' && !Number.isNaN(new Date(v).getTime())
+const isTime = (v: unknown) => typeof v === 'number' && v >= Date.UTC(2000, 0) && v < Date.UTC(2100, 0)
 
 function isMessage(v: unknown): v is SavedMessage {
   return isRecord(v) && typeof v.id === 'string' && isTime(v.at) && typeof v.text === 'string' && Number.isFinite(v.margin)
@@ -132,23 +132,37 @@ export function useHistory(): Snapshot {
   return useSyncExternalStore(subscribe, read)
 }
 
-const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10)
-
+/**
+ * A message is kept once: analyzing it again replaces the older entry and moves it to the top.
+ * Without this, a second click or a retry would count the same message twice.
+ */
 export function saveMessage(text: string, p: Prediction): void {
   update(({ saving, messages }) => saving ? {
     messages: [
-      { id: newId(), at: Date.now(), text, emotion: p.emotion, trust: trustOf(p), margin: p.confidence.margin }, ...messages,
+      { id: newKey(), at: Date.now(), text, emotion: p.emotion, trust: trustOf(p), margin: p.confidence.margin },
+      ...messages.filter((m) => m.text.trim() !== text.trim()),
     ].slice(0, MAX_MESSAGES),
   } : {})
 }
 
+const sameTotals = (a: EmotionCounts, b: EmotionCounts) =>
+  EMOTIONS.every((e) => a[e].count === b[e].count && a[e].sure === b[e].sure)
+
+/** The same name with the same totals is taken to be the same file. A changed file is kept as a new entry. */
 export function saveFile(name: string, predictions: Prediction[], skipped: number): void {
   const emotions = countEmotions(predictions.map((p) => ({ emotion: p.emotion, trust: trustOf(p) })))
-  update(({ saving, files }) =>
-    saving ? { files: [{ id: newId(), at: Date.now(), name, skipped, emotions }, ...files].slice(0, MAX_FILES) } : {})
+  update(({ saving, files }) => saving ? {
+    files: [
+      { id: newKey(), at: Date.now(), name, skipped, emotions },
+      ...files.filter((f) => !(f.name === name && f.skipped === skipped && sameTotals(f.emotions, emotions))),
+    ].slice(0, MAX_FILES),
+  } : {})
 }
 
 export const setSaving = (saving: boolean) => update(() => ({ saving }))
 export const removeMessage = (id: string) => update(({ messages }) => ({ messages: messages.filter((m) => m.id !== id) }))
 export const removeFile = (id: string) => update(({ files }) => ({ files: files.filter((f) => f.id !== id) }))
-export const clearHistory = () => update(() => ({ messages: [], files: [] }))
+export function clearHistory(): void {
+  forgetPassedMessages()
+  update(() => ({ messages: [], files: [] }))
+}

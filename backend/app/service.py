@@ -4,18 +4,19 @@ from __future__ import annotations
 
 import hashlib
 import io
-import re
 import sys
 from typing import Any
 
 import joblib
 
 from backend.app.config import REPO_ROOT, Settings
+from backend.app.text import plain_apostrophes
+from backend.app.uncertainty import rests_on_negated_word
 
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ml.evaluation.error_analysis import negated_deciding_word  # noqa: E402
+from backend.app.highlight import message_parts  # noqa: E402
 from ml.evaluation.metrics import EMOTION_ORDER, LABEL_IDS  # noqa: E402
 from ml.explainability.explain import explain  # noqa: E402
 
@@ -36,6 +37,10 @@ class EmotionService:
             raise ModelLoadError("The model file does not match its expected checksum.")
         artifact = joblib.load(io.BytesIO(data))
         self.vectorizer, self.classifier = artifact["vectorizer"], artifact["classifier"]
+        # ``explain`` asks for all feature names on every call, and rebuilding the list took most of its time.
+        names = self.vectorizer.get_feature_names_out()
+        names.setflags(write=False)
+        self.vectorizer.get_feature_names_out = lambda: names
         self.name: str = artifact["display_name"]
         self.features = len(self.vectorizer.vocabulary_)
         if list(self.classifier.classes_) != LABEL_IDS or self.classifier.coef_.shape != (6, self.features):
@@ -43,21 +48,21 @@ class EmotionService:
 
     def _analyse(self, text: str) -> tuple[dict[str, Any], dict[str, Any]]:
         """Return ``(prediction, full explanation)``. ``explain`` cleans the text exactly once."""
-        e = explain(text, self.vectorizer, self.classifier, raw_sms=True)
+        e = explain(plain_apostrophes(text), self.vectorizer, self.classifier, raw_sms=True)
         reasons = []
         if not e["terms"]:
             reasons.append("no_known_words")
         if e["margin"] < self.threshold:
             reasons.append("low_margin")
-        # The Phase 4 rule compares whole words, so punctuation is removed first ("not happy!").
-        # It is unproven, so it only warns and never changes the status.
-        plain = re.sub(r"[^\w\s]", " ", e["model_input"])
+        negated = rests_on_negated_word(e, self.vectorizer)
+        if negated:
+            reasons.append("possible_negation")
         prediction = {
             "emotion": e["predicted"],
             "runner_up": e["runner_up"],
             "status": "uncertain" if reasons else "confident",
             "uncertainty_reasons": reasons,
-            "warnings": ["possible_negation"] if negated_deciding_word(plain, e) else [],
+            "warnings": ["possible_negation"] if negated else [],
             "confidence": {"margin": e["margin"], "threshold": self.threshold, "is_probability": False},
             "scores": e["scores"],
         }
@@ -73,6 +78,7 @@ class EmotionService:
         omitted = e["terms"][len(shown):]
         return prediction | {
             "model_input": e["model_input"],
+            "message_parts": message_parts(text, e["model_input"], {t["term"] for t in e["terms"]}, self.vectorizer),
             "intercepts": e["intercepts"],
             "terms": [
                 {"term": t["term"], "tfidf": t["tfidf"], "contributions": t["contribution"]} for t in shown

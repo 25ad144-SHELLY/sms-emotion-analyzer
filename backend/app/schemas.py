@@ -51,9 +51,12 @@ class Prediction(BaseModel):
     emotion: Emotion = Field(description="Best guess, given even when the status is uncertain.")
     runner_up: Emotion
     status: Literal["confident", "uncertain"]
-    uncertainty_reasons: list[Literal["no_known_words", "low_margin"]]
+    uncertainty_reasons: list[Literal["no_known_words", "low_margin", "possible_negation"]] = Field(
+        description="Empty when the status is confident."
+    )
     warnings: list[Literal["possible_negation"]] = Field(
-        description="possible_negation: the deciding word seems negated, which the model cannot see."
+        description="possible_negation: the deciding word seems negated, which the model cannot see. "
+        "Also listed in uncertainty_reasons."
     )
     confidence: Confidence
     scores: dict[Emotion, float] = Field(description="SVM decision scores. Not probabilities.")
@@ -74,10 +77,18 @@ class Term(BaseModel):
     contributions: dict[Emotion, float] = Field(description="TF-IDF value x coefficient, for each emotion.")
 
 
+class MessagePart(BaseModel):
+    text: str
+    terms: list[str] = Field(description="Every term this part belongs to, shown or not. Empty if the model did not use it.")
+
+
 class Explanation(Prediction):
     model_config = ConfigDict(protected_namespaces=())
 
     model_input: str = Field(description="The message after cleaning.")
+    message_parts: list[MessagePart] = Field(
+        description="The message as it was sent, split into parts that join back into it exactly."
+    )
     intercepts: dict[Emotion, float]
     terms: list[Term] = Field(description="Ordered by effect on the winner compared with the runner-up.")
     omitted_terms: int

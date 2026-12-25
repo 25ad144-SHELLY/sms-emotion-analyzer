@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from backend.app.config import Settings
+from backend.app.guard import RequestGuard
 from backend.app.routes import router
 from backend.app.service import EmotionService
 
@@ -75,6 +76,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             logger.error("%s in %s", type(exc).__name__, request.url.path)
             return error(500, "internal_error", "Something went wrong.")
 
+    app.add_middleware(RequestGuard, allowed_hosts=settings.allowed_hosts, error=error)
     if settings.allowed_origins:
         app.add_middleware(
             CORSMiddleware, allow_origins=list(settings.allowed_origins),

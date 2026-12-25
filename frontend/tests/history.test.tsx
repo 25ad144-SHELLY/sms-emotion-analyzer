@@ -7,6 +7,7 @@ import type { Prediction } from '../src/api/types'
 import { countEmotions, type SavedFile, type SavedMessage } from '../src/lib/history'
 import { sampleHistory } from '../src/lib/sampleHistory'
 import { SAMPLE_CSV } from '../src/lib/sampleBatch'
+import { allTime, lastDays } from '../src/lib/period'
 import { activity, emotionMix, totals } from '../src/lib/summary'
 import { close, happy, healthy, json, negated } from './fixtures'
 
@@ -173,10 +174,10 @@ describe('dashboard', () => {
     const { user } = open('/')
     const all = () => ['Messages analyzed', 'Confident', 'Need a second look'].map(fact)
     expect(all()).toEqual(['1,002', '901', '101'])
-    expect(document.body.textContent).not.toContain('%')
+    expect(screen.getByRole('row', { name: /^Fear/ })).toHaveTextContent('1,001 99.9%101 unsure')
     await user.click(screen.getByRole('button', { name: 'Single messages' }))
     expect(all()).toEqual(['2', '1', '1'])
-    await user.click(screen.getByRole('button', { name: 'Files' }))
+    await user.click(screen.getByRole('button', { name: 'Batch files' }))
     expect(all()).toEqual(['1,000', '900', '100'])
     expect(screen.queryByRole('heading', { name: 'Latest messages' })).toBeNull()
   })
@@ -184,7 +185,7 @@ describe('dashboard', () => {
   test('says so when there is nothing of the chosen kind', async () => {
     put({ messages: [message(1)] })
     const { user } = open('/')
-    await user.click(screen.getByRole('button', { name: 'Files' }))
+    await user.click(screen.getByRole('button', { name: 'Batch files' }))
     expect(screen.getByText('No files in your history yet.')).toBeVisible()
   })
 
@@ -194,7 +195,8 @@ describe('dashboard', () => {
     const history = { saving: true, files: [], messages: [
       message(1, { at: at(2026, 2, 31, 0, 1) }), message(2, { at: at(2026, 2, 30, 23, 59), trust: 'negated' }),
       message(3, { at: at(2026, 2, 18, 0, 0) }), message(4, { at: at(2026, 2, 17, 23, 59) })] }
-    const days = activity(history, 'all', 14, now)
+    const { unit, buckets: days } = activity(history, 'all', lastDays(14, now))
+    expect(unit).toBe('day')
     expect(days).toHaveLength(14)
     expect(new Set(days.map((d) => d.date.toDateString())).size).toBe(14)
     expect(days.map((d) => [d.sure, d.unsure]).filter(([a, b]) => a! + b! > 0)).toEqual([[1, 0], [0, 1], [1, 0]])
@@ -206,7 +208,7 @@ describe('dashboard', () => {
     const sample = sampleHistory()
     const { count, sure } = totals(emotionMix(sample, 'all'))
     expect(sure).toBeLessThan(count)
-    expect(activity(sample, 'all', 14).reduce((n, d) => n + d.sure + d.unsure, 0)).toBe(count)
+    expect(activity(sample, 'all', allTime(sample)).buckets.reduce((n, d) => n + d.sure + d.unsure, 0)).toBe(count)
     for (const f of sample.files) for (const c of Object.values(f.emotions)) expect(c.sure).toBeLessThanOrEqual(c.count)
   })
 })

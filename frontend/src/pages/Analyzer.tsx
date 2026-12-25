@@ -5,6 +5,7 @@ import { ScoreBars } from '../components/charts/ScoreBars'
 import { PageHeader } from '../components/layout/PageHeader'
 import { MessageForm } from '../components/MessageForm'
 import { EmotionResult } from '../components/results/EmotionResult'
+import { ExplainLink } from '../components/results/ExplainLink'
 import { MarginMeter } from '../components/results/MarginMeter'
 import { ResultArea } from '../components/results/ResultArea'
 import { UncertaintyNotice } from '../components/results/UncertaintyNotice'
@@ -19,14 +20,23 @@ async function predictAndSave(text: string, signal: AbortSignal) {
 }
 
 export function Analyzer({ onConnectionProblem }: { onConnectionProblem: () => void }) {
-  const { view, busy, run } = useMessageRequest(predictAndSave, onConnectionProblem)
+  const { view, busy, run, clear } = useMessageRequest(predictAndSave, onConnectionProblem)
   const { saving, stored } = useHistory()
   return (
     <>
       <PageHeader title="Analyze a message">Find the main emotion in a short English message, and see how sure the model is.</PageHeader>
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <MessageForm action="Analyze" busyAction="Analyzing" busy={busy} onSubmit={run} />
+        <MessageForm
+          action="Analyze" busyAction="Analyzing" busy={busy} onSubmit={run} onClear={clear} hasResult={view.state !== 'empty'}
+          note={
+            <>
+              {!saving ? 'Saving is off, so messages are not kept.'
+                : stored ? 'Messages you analyze are saved in this browser only.' : 'This browser is blocking storage, so messages are not kept.'}{' '}
+              <Link to="/history" className="inline-flex min-h-6 items-center text-soft underline underline-offset-4 hover:text-ink">Change this in History</Link>
+            </>
+          }
+        />
         <ResultArea
           view={view} busy={busy}
           empty={
@@ -41,11 +51,10 @@ export function Analyzer({ onConnectionProblem }: { onConnectionProblem: () => v
           {(text, prediction) => (
             <>
               <EmotionResult prediction={prediction} text={text}>
-                {/* The text travels in navigation state, so it never appears in the address. */}
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
-                  <Link to="/explain" state={{ text }} className="inline-flex min-h-6 items-center gap-1.5 font-medium text-soft underline-offset-4 hover:text-ink hover:underline">
+                  <ExplainLink text={text} className="inline-flex min-h-6 items-center gap-1.5 font-medium text-soft underline-offset-4 hover:text-ink hover:underline">
                     See which words led to this <ArrowRight className="size-4" aria-hidden />
-                  </Link>
+                  </ExplainLink>
                   {saving && stored && (
                     <Link to="/history" className="inline-flex min-h-6 items-center text-muted underline-offset-4 hover:text-ink hover:underline">Saved in History</Link>
                   )}

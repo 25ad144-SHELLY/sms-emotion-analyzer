@@ -101,11 +101,12 @@ export function buildCsv(
     ]
   })
   // escapeFormulae puts an apostrophe before text such as "=1+1", so a spreadsheet can't run it. Numbers are untouched.
-  return '\uFEFF' + Papa.unparse({ fields: [...original, ...RESULT_COLUMNS], data }, { escapeFormulae: true, newline: '\r\n' })
+  // Our own pattern is needed: the library's default misses text with more than one line.
+  return '\uFEFF' + Papa.unparse({ fields: [...original, ...RESULT_COLUMNS], data }, { escapeFormulae: /^[=+\-@\t\r]/, newline: '\r\n' })
 }
 
-export function download(name: string, content: string): void {
-  const url = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8' }))
+export function download(name: string, content: string, type = 'text/csv'): void {
+  const url = URL.createObjectURL(new Blob([content], { type: `${type};charset=utf-8` }))
   const link = document.createElement('a')
   link.href = url
   link.download = name

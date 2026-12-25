@@ -1,10 +1,11 @@
-import { CircleAlert, Upload } from 'lucide-react'
+import { Upload } from 'lucide-react'
 import { type DragEvent, useRef, useState } from 'react'
 import { MAX_ROWS } from '../../lib/csv'
 import { SAMPLE_CSV } from '../../lib/sampleBatch'
 import { Button } from '../ui/Button'
+import { Notice } from '../ui/Notice'
 
-export function FileDrop({ error, onFile }: { error: string | null; onFile: (file: File, sample?: boolean) => void }) {
+export function FileDrop({ error, reading, onFile }: { error: string | null; reading: boolean; onFile: (file: File, sample?: boolean) => void }) {
   const input = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
 
@@ -23,7 +24,7 @@ export function FileDrop({ error, onFile }: { error: string | null; onFile: (fil
       >
         <div>
           <Upload className="mx-auto size-7 text-violet" aria-hidden />
-          <p className="mt-4 font-medium">Drop a CSV file here</p>
+          <p role="status" className="mt-4 font-medium">{reading ? 'Reading the file…' : 'Drop a CSV file here'}</p>
           <p className="mx-auto mt-2 max-w-sm text-sm text-muted">
             One message per row, up to {MAX_ROWS.toLocaleString('en')} rows. The first row can hold column names.
           </p>
@@ -41,15 +42,7 @@ export function FileDrop({ error, onFile }: { error: string | null; onFile: (fil
           </div>
         </div>
       </div>
-      {error && (
-        <div role="alert" className="flex gap-3 rounded-2xl border border-danger/35 bg-danger/8 p-5">
-          <CircleAlert className="mt-0.5 size-5 shrink-0 text-danger" aria-hidden />
-          <div>
-            <p className="font-semibold">This file can’t be used</p>
-            <p className="mt-1 text-sm text-soft">{error}</p>
-          </div>
-        </div>
-      )}
+      {error && <Notice title="This file can’t be used"><p className="mt-1 text-sm text-soft">{error}</p></Notice>}
     </div>
   )
 }

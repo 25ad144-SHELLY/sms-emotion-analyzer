@@ -14,6 +14,7 @@ export function useMessageRequest<T>(
   const [view, setView] = useState<View<T>>({ state: 'empty' })
   const [busy, setBusy] = useState(false)
   const request = useRef<AbortController | null>(null)
+  const failed = useRef(false)
   useEffect(() => () => request.current?.abort(), [])
 
   const run = useCallback(async (text: string) => {
@@ -23,16 +24,27 @@ export function useMessageRequest<T>(
     setBusy(true)
     try {
       const data = await send(text, controller.signal)
-      if (!controller.signal.aborted) setView({ state: 'result', text, data })
+      if (controller.signal.aborted) return
+      setView({ state: 'result', text, data })
+      if (failed.current) onConnectionProblem() // it works again, so the status shown can be out of date
+      failed.current = false
     } catch (cause) {
       if (controller.signal.aborted) return
       const error = cause instanceof ApiError ? cause : new ApiError('unexpected', 'Something went wrong.')
       setView({ state: 'error', error })
+      failed.current = true
       if (error.kind === 'offline' || error.kind === 'model_unavailable') onConnectionProblem()
     } finally {
       if (request.current === controller) setBusy(false)
     }
   }, [send, onConnectionProblem])
 
-  return { view, busy, run }
+  const clear = useCallback(() => {
+    request.current?.abort()
+    request.current = null
+    setBusy(false)
+    setView({ state: 'empty' })
+  }, [])
+
+  return { view, busy, run, clear }
 }

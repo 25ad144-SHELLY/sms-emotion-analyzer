@@ -4,9 +4,11 @@ import { explain } from '../api/client'
 import type { Explanation } from '../api/types'
 import { PageHeader } from '../components/layout/PageHeader'
 import { MessageForm } from '../components/MessageForm'
+import { Calculation } from '../components/results/Calculation'
 import { ContributionTable } from '../components/results/ContributionTable'
 import { EmotionPicker } from '../components/results/EmotionPicker'
 import { EmotionResult } from '../components/results/EmotionResult'
+import { HighlightedMessage } from '../components/results/HighlightedMessage'
 import { HowToRead } from '../components/results/HowToRead'
 import { ResultArea } from '../components/results/ResultArea'
 import { ScoreSum } from '../components/results/ScoreSum'
@@ -16,6 +18,7 @@ import { Card } from '../components/ui/Card'
 import { useMessageRequest } from '../hooks/useMessageRequest'
 import { breakdown, strongest } from '../lib/contributions'
 import { EMOTION_VIEW } from '../lib/emotions'
+import { passedMessage } from '../lib/passedMessages'
 
 const CHART_LIMIT = 10
 // The chart library is large, so it is only downloaded when there is something to draw.
@@ -34,7 +37,8 @@ function ExplanationResult({ text, data }: { text: string; data: Explanation }) 
       <UncertaintyNotice prediction={data} />
       <Card title="How the score adds up" hint="Choose an emotion to see how the model reached its score.">
         <EmotionPicker value={emotion} predicted={data.emotion} onChange={setEmotion} />
-        <div className="mt-5"><ScoreSum parts={parts} omittedTerms={data.omitted_terms} /></div>
+        <div className="mt-6"><HighlightedMessage messageParts={data.message_parts} parts={parts} emotion={name} /></div>
+        <div className="mt-6 border-t border-line pt-4"><ScoreSum parts={parts} omittedTerms={data.omitted_terms} /></div>
       </Card>
       <Card
         title={`Words behind the ${name} score`}
@@ -56,20 +60,16 @@ function ExplanationResult({ text, data }: { text: string; data: Explanation }) 
           </p>
         )}
       </Card>
+      <Card title="How a contribution is calculated"><Calculation parts={parts} emotion={name} /></Card>
       <Card title="How to read this"><HowToRead /></Card>
       <Card title="What the model read"><UnusedWords tokens={data.unknown_tokens} modelInput={data.model_input} /></Card>
     </>
   )
 }
 
-function passedText(state: unknown): string {
-  const text = (state as { text?: unknown } | null)?.text
-  return typeof text === 'string' ? text : ''
-}
-
 export function Explain({ onConnectionProblem }: { onConnectionProblem: () => void }) {
-  const { view, busy, run } = useMessageRequest(explain, onConnectionProblem)
-  const text = passedText(useLocation().state)
+  const { view, busy, run, clear } = useMessageRequest(explain, onConnectionProblem)
+  const text = passedMessage(useLocation().state)
   useEffect(() => {
     if (text) void run(text)
   }, [text, run])
@@ -79,7 +79,9 @@ export function Explain({ onConnectionProblem }: { onConnectionProblem: () => vo
       <PageHeader title="Explain a prediction">See exactly how much each word moved the model’s score.</PageHeader>
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <MessageForm initialText={text} action="Explain" busyAction="Explaining" busy={busy} onSubmit={run} />
+        <MessageForm
+          initialText={text} action="Explain" busyAction="Explaining" busy={busy} onSubmit={run} onClear={clear} hasResult={view.state !== 'empty'}
+        />
         <ResultArea
           view={view} busy={busy}
           empty={

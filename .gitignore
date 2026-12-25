@@ -1,7 +1,17 @@
-﻿.venv/
+# Python
+.venv/
 __pycache__/
 *.pyc
 .pytest_cache/
-.env
+
+# Frontend
 node_modules/
 frontend/dist/
+*.tsbuildinfo
+
+# Local settings
+.env
+.env.*
+
+# Annotators' sheets hold real SMS texts. The CSV versions are ignored by the file in that folder.
+experiments/phase4/sms/*.xlsx

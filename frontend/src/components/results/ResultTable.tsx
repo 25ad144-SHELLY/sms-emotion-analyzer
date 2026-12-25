@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { type Emotion, EMOTIONS } from '../../api/types'
-import { EMOTION_VIEW, type Trust, TRUST_VIEW } from '../../lib/emotions'
-import { formatScore } from '../../lib/text'
+import { countTrust, EMOTION_VIEW, type Trust, TRUST_VIEW } from '../../lib/emotions'
+import { formatScore, searchable } from '../../lib/text'
 import { Button } from '../ui/Button'
+import { ExplainLink } from './ExplainLink'
+import { StatusFilter } from './StatusFilter'
 
 const PAGE = 25
 const ACTION = 'inline-flex min-h-6 items-center font-medium text-muted underline-offset-4 hover:text-ink hover:underline'
@@ -22,6 +23,10 @@ interface Props {
   items: ResultItem[]
   labelTitle: string
   labelWidth: string
+  /** Adds a search box. */
+  search?: boolean
+  /** More controls beside the filters. */
+  controls?: ReactNode
   onRemove?: (id: string) => void
 }
 
@@ -37,12 +42,14 @@ export function EmotionTag({ emotion, trust }: { emotion: Emotion; trust: Trust 
   )
 }
 
-export function ResultTable({ items, labelTitle, labelWidth, onRemove }: Props) {
+export function ResultTable({ items, labelTitle, labelWidth, search = false, controls, onRemove }: Props) {
   const [emotion, setEmotion] = useState<Emotion | 'all'>('all')
-  const [unsureOnly, setUnsureOnly] = useState(false)
+  const [statuses, setStatuses] = useState<ReadonlySet<Trust>>(new Set())
+  const [query, setQuery] = useState('')
   const [page, setPage] = useState(0)
 
   // After a removal, move to the next row's button so that several can be removed in turn.
+  const emotionBox = useRef<HTMLSelectElement>(null)
   const box = useRef<HTMLDivElement>(null)
   const removedAt = useRef<number | null>(null)
   useEffect(() => {
@@ -52,31 +59,45 @@ export function ResultTable({ items, labelTitle, labelWidth, onRemove }: Props) 
     removedAt.current = null
   }, [items])
 
-  const found = items.filter((i) => (emotion === 'all' || i.emotion === emotion) && !(unsureOnly && i.trust === 'confident'))
+  const wanted = searchable(query.trim())
+  const matching = items.filter((i) => (emotion === 'all' || i.emotion === emotion) && (!wanted || searchable(i.text).includes(wanted)))
+  const found = matching.filter((i) => statuses.size === 0 || statuses.has(i.trust))
+  const filtered = emotion !== 'all' || statuses.size > 0 || wanted !== ''
   const last = Math.max(0, Math.ceil(found.length / PAGE) - 1)
   const at = Math.min(page, last)
   const shown = found.slice(at * PAGE, (at + 1) * PAGE)
 
   return (
     <div ref={box}>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+        {search && (
+          <input
+            type="search" value={query} aria-label="Search messages" placeholder="Search messages" autoComplete="off" spellCheck={false}
+            onChange={(e) => { setQuery(e.target.value); setPage(0) }}
+            className="w-full rounded-lg border border-line bg-raised px-3 py-2 text-ink placeholder:text-muted sm:w-64"
+          />
+        )}
         <label className="flex items-center gap-2.5 text-soft">
           Emotion
           <select
-            value={emotion} onChange={(e) => { setEmotion(e.target.value as Emotion | 'all'); setPage(0) }}
+            ref={emotionBox} value={emotion} onChange={(e) => { setEmotion(e.target.value as Emotion | 'all'); setPage(0) }}
             className="rounded-lg border border-line bg-raised px-3 py-2 text-ink"
           >
             <option value="all">All</option>
             {EMOTIONS.map((e) => <option key={e} value={e}>{EMOTION_VIEW[e].label}</option>)}
           </select>
         </label>
-        <label className="flex min-h-6 items-center gap-2.5 text-soft">
-          <input type="checkbox" checked={unsureOnly} className="size-4 accent-violet" onChange={(e) => { setUnsureOnly(e.target.checked); setPage(0) }} />
-          Only those needing a second look
-        </label>
+        {controls}
+        <StatusFilter chosen={statuses} counts={countTrust(matching)} onChange={(chosen) => { setStatuses(chosen); setPage(0) }} />
       </div>
+      <p role="status" className="mt-4 text-sm text-muted empty:hidden">
+        {filtered && `${found.length.toLocaleString('en')} of ${items.length.toLocaleString('en')} messages`}
+      </p>
       {shown.length === 0 ? (
-        <p className="mt-6 text-sm text-muted">No messages match these filters.</p>
+        <div className="mt-5 text-sm">
+          <p className="mb-4 text-muted">No messages match these filters.</p>
+          <Button onClick={() => { setEmotion('all'); setStatuses(new Set()); setQuery(''); setPage(0); emotionBox.current?.focus() }}>Clear filters</Button>
+        </div>
       ) : (
         <table className="mt-5 w-full table-fixed text-sm">
           <caption className="sr-only">Results for each message</caption>
@@ -94,8 +115,8 @@ export function ResultTable({ items, labelTitle, labelWidth, onRemove }: Props) 
                 <td className="hidden py-3 text-muted tabular-nums sm:table-cell">{i.label}</td>
                 <td className="py-3">
                   <p className="line-clamp-2 [overflow-wrap:anywhere]">{i.text}</p>
-                  <p className="flex gap-4 text-xs">
-                    <Link to="/explain" state={{ text: i.text }} aria-label={`Explain: ${i.text}`} className={ACTION}>Explain</Link>
+                  <p className="flex flex-wrap items-center gap-x-4 text-xs">
+                    <ExplainLink text={i.text} label={`Explain: ${i.text}`} className={ACTION}>Explain</ExplainLink>
                     {onRemove && (
                       <button
                         type="button" data-remove aria-label={`Remove: ${i.text}`} className={ACTION}
@@ -104,6 +125,7 @@ export function ResultTable({ items, labelTitle, labelWidth, onRemove }: Props) 
                         Remove
                       </button>
                     )}
+                    <span className="text-muted tabular-nums sm:hidden">{labelTitle}: {i.label}</span>
                   </p>
                 </td>
                 <td className="py-3 pl-4"><EmotionTag emotion={i.emotion} trust={i.trust} /></td>

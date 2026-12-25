@@ -9,6 +9,7 @@ from backend.app.config import MAX_BATCH, MAX_TEXT_CHARS, Settings
 from backend.app.main import create_app
 from ml.evaluation.metrics import EMOTION_ORDER
 
+LOCAL = "http://127.0.0.1"
 POSTS = ["/api/predict", "/api/batch-predict", "/api/explain"]
 
 
@@ -115,7 +116,7 @@ def test_unknown_path_and_method(client):
 
 
 def test_model_not_loaded(tmp_path):
-    with TestClient(create_app(Settings(model_path=tmp_path / "none.joblib"))) as c:
+    with TestClient(create_app(Settings(model_path=tmp_path / "none.joblib")), base_url=LOCAL) as c:
         r = c.get("/api/health")
         assert r.status_code == 503 and r.json()["status"] == "unavailable" and not r.json()["model_loaded"]
         for path in POSTS:
@@ -123,7 +124,7 @@ def test_model_not_loaded(tmp_path):
 
 
 def test_unexpected_error_is_hidden(monkeypatch, caplog):
-    with TestClient(create_app(Settings())) as c:
+    with TestClient(create_app(Settings()), base_url=LOCAL) as c:
         def fail(text):
             raise RuntimeError(f"secret detail: {text}")
         monkeypatch.setattr(c.app.state.service, "predict", fail)
@@ -137,7 +138,7 @@ def test_unexpected_error_is_hidden(monkeypatch, caplog):
 def test_cors_is_off_unless_configured(client):
     origin = "http://localhost:5173"
     assert "access-control-allow-origin" not in client.get("/api/health", headers={"Origin": origin}).headers
-    with TestClient(create_app(Settings(allowed_origins=(origin,)))) as c:
+    with TestClient(create_app(Settings(allowed_origins=(origin,))), base_url=LOCAL) as c:
         ok = c.get("/api/health", headers={"Origin": origin})
         assert ok.headers["access-control-allow-origin"] == origin
         assert "access-control-allow-origin" not in c.get("/api/health", headers={"Origin": "http://evil.test"}).headers
@@ -146,8 +147,11 @@ def test_cors_is_off_unless_configured(client):
 def test_settings_from_environment(monkeypatch):
     monkeypatch.setenv("EMOTIS_MARGIN_THRESHOLD", "0.9")
     monkeypatch.setenv("EMOTIS_ALLOWED_ORIGINS", "http://a.test, http://b.test")
+    assert Settings.from_env().allowed_hosts == Settings.allowed_hosts
+    monkeypatch.setenv("EMOTIS_ALLOWED_HOSTS", "Emotis.test, ")
     s = Settings.from_env()
     assert (s.margin_threshold, s.allowed_origins) == (0.9, ("http://a.test", "http://b.test"))
+    assert s.allowed_hosts == ("emotis.test",)
 
 
 def test_documentation(client):

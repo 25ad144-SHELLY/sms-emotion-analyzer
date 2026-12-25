@@ -1,8 +1,10 @@
 import { EMOTIONS } from '../api/types'
 import { countEmotions, type EmotionCounts, type SavedHistory } from './history'
+import { type Range, steps, type Unit, unitFor } from './period'
 
 export type Scope = 'all' | 'messages' | 'files'
-export interface Day { date: Date; sure: number; unsure: number }
+/** One bar of the activity chart. `date` is its first day. */
+export interface Bucket { date: Date; sure: number; unsure: number }
 
 export function totals(counts: EmotionCounts): { count: number; sure: number } {
   return EMOTIONS.reduce((sum, e) => ({ count: sum.count + counts[e].count, sure: sum.sure + counts[e].sure }), { count: 0, sure: 0 })
@@ -27,18 +29,16 @@ export function emotionMix(history: SavedHistory, scope: Scope): EmotionCounts {
   return sum
 }
 
-/** Messages analyzed on each of the last days, in local time, oldest first. Quiet days are included. */
-export function activity(history: SavedHistory, scope: Scope, days: number, now = new Date()): Day[] {
-  const list = Array.from({ length: days }, (_, i) => ({
-    date: new Date(now.getFullYear(), now.getMonth(), now.getDate() - (days - 1 - i)), sure: 0, unsure: 0,
-  }))
-  const byDate = new Map(list.map((d) => [d.date.toDateString(), d]))
+/** Messages analyzed in each day, week, month or year of a range, in local time, oldest first. Quiet ones are included. */
+export function activity(history: SavedHistory, scope: Scope, range: Range): { unit: Unit; buckets: Bucket[] } {
+  const unit = unitFor(range)
+  const buckets = steps(range, unit).map((date) => ({ date, sure: 0, unsure: 0 }))
   for (const { at, counts } of parts(history, scope)) {
-    const day = byDate.get(new Date(at).toDateString())
-    if (!day) continue
+    const bucket = at < range.to.getTime() ? buckets.findLast((b) => b.date.getTime() <= at) : undefined
+    if (!bucket) continue
     const { count, sure } = totals(counts)
-    day.sure += sure
-    day.unsure += count - sure
+    bucket.sure += sure
+    bucket.unsure += count - sure
   }
-  return list
+  return { unit, buckets }
 }

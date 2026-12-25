@@ -27,5 +27,5 @@ def service() -> EmotionService:
 
 @pytest.fixture(scope="session")
 def client():
-    with TestClient(create_app(Settings())) as c:
+    with TestClient(create_app(Settings()), base_url="http://127.0.0.1") as c:
         yield c

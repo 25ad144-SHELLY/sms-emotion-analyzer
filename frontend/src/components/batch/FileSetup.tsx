@@ -1,11 +1,15 @@
 import { FileSpreadsheet } from 'lucide-react'
+import { useState } from 'react'
 import type { BatchState } from '../../hooks/useBatch'
 import { Button } from '../ui/Button'
 
+const SHORT = 5
+const LONG = 25
 const n = (value: number) => value.toLocaleString('en')
 
 export function FileSetup({ batch }: { batch: BatchState }) {
   const { source, names, rows, valid, run } = batch
+  const [more, setMore] = useState(false)
   if (!source) return null
   const running = run.state === 'running'
   const skipped = rows.length - valid.length
@@ -42,13 +46,28 @@ export function FileSetup({ batch }: { batch: BatchState }) {
           </label>
         </div>
         <div className="min-w-0">
-          <p className="text-sm font-medium text-soft">First messages</p>
+          <p className="text-sm font-medium text-soft">First rows</p>
           {valid.length === 0 ? (
             <p className="mt-2 text-sm text-muted">There are no messages to analyze in this column. Choose another one.</p>
           ) : (
-            <ul className="mt-2 divide-y divide-line text-sm">
-              {valid.slice(0, 3).map((r) => <li key={r.row} className="truncate py-2">{r.text}</li>)}
-            </ul>
+            <>
+              <ol className={`mt-2 divide-y divide-line text-sm ${more ? 'max-h-80 overflow-y-auto' : ''}`} tabIndex={more ? 0 : undefined} aria-label="First rows">
+                {rows.slice(0, more ? LONG : SHORT).map((r) => (
+                  <li key={r.row} className="flex gap-4 py-2">
+                    <span className="w-14 shrink-0 text-muted tabular-nums">Row {n(r.row)}</span>
+                    <span className="min-w-0">
+                      {r.text.trim() && <span className="line-clamp-2 [overflow-wrap:anywhere]">{r.text}</span>}
+                      {r.problem && <span className="block text-caution">Will be skipped: {r.problem}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              {rows.length > SHORT && (
+                <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="mt-2 min-h-6 text-sm font-medium text-soft underline-offset-4 hover:text-ink hover:underline">
+                  {more ? 'Show fewer' : `Show the first ${n(Math.min(LONG, rows.length))} rows`}
+                </button>
+              )}
+            </>
           )}
         </div>
       </div>

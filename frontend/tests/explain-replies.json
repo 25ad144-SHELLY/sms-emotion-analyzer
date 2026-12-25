@@ -21,6 +21,40 @@
    "surprise": -1.4252187359132058
   },
   "model_input": "I am so happy about my new job",
+  "message_parts": [
+   {
+    "text": "I am so ",
+    "terms": []
+   },
+   {
+    "text": "happy",
+    "terms": [
+     "happy"
+    ]
+   },
+   {
+    "text": " about my ",
+    "terms": []
+   },
+   {
+    "text": "new",
+    "terms": [
+     "new",
+     "new job"
+    ]
+   },
+   {
+    "text": " ",
+    "terms": []
+   },
+   {
+    "text": "job",
+    "terms": [
+     "new job",
+     "job"
+    ]
+   }
+  ],
   "intercepts": {
    "sadness": -0.5789236884674456,
    "joy": -0.38085429590854186,
@@ -110,6 +144,50 @@
    "surprise": -1.507622348572055
   },
   "model_input": "I feel nervous but excited about tomorrow",
+  "message_parts": [
+   {
+    "text": "I ",
+    "terms": []
+   },
+   {
+    "text": "feel",
+    "terms": [
+     "feel",
+     "feel nervous"
+    ]
+   },
+   {
+    "text": " ",
+    "terms": []
+   },
+   {
+    "text": "nervous",
+    "terms": [
+     "feel nervous",
+     "nervous"
+    ]
+   },
+   {
+    "text": " but ",
+    "terms": []
+   },
+   {
+    "text": "excited",
+    "terms": [
+     "excited"
+    ]
+   },
+   {
+    "text": " about ",
+    "terms": []
+   },
+   {
+    "text": "tomorrow",
+    "terms": [
+     "tomorrow"
+    ]
+   }
+  ],
   "intercepts": {
    "sadness": -0.5789236884674456,
    "joy": -0.38085429590854186,
@@ -194,8 +272,10 @@
  "negatedReply": {
   "emotion": "joy",
   "runner_up": "anger",
-  "status": "confident",
-  "uncertainty_reasons": [],
+  "status": "uncertain",
+  "uncertainty_reasons": [
+   "possible_negation"
+  ],
   "warnings": [
    "possible_negation"
   ],
@@ -213,6 +293,22 @@
    "surprise": -1.4425546340158582
   },
   "model_input": "I am not happy about this",
+  "message_parts": [
+   {
+    "text": "I'm not ",
+    "terms": []
+   },
+   {
+    "text": "happy",
+    "terms": [
+     "happy"
+    ]
+   },
+   {
+    "text": " about this",
+    "terms": []
+   }
+  ],
   "intercepts": {
    "sadness": -0.5789236884674456,
    "joy": -0.38085429590854186,
@@ -269,6 +365,12 @@
    "surprise": -1.2117978345756002
   },
   "model_input": "asdfgh qwerty",
+  "message_parts": [
+   {
+    "text": "asdfgh qwerty",
+    "terms": []
+   }
+  ],
   "intercepts": {
    "sadness": -0.5789236884674456,
    "joy": -0.38085429590854186,
@@ -312,6 +414,54 @@
    "surprise": -1.1999178852313037
   },
   "model_input": "I miss you so much and I feel lonely tonight blorptastic",
+  "message_parts": [
+   {
+    "text": "I ",
+    "terms": []
+   },
+   {
+    "text": "miss",
+    "terms": [
+     "miss"
+    ]
+   },
+   {
+    "text": " you so much and I ",
+    "terms": []
+   },
+   {
+    "text": "feel",
+    "terms": [
+     "feel",
+     "feel lonely"
+    ]
+   },
+   {
+    "text": " ",
+    "terms": []
+   },
+   {
+    "text": "lonely",
+    "terms": [
+     "feel lonely",
+     "lonely"
+    ]
+   },
+   {
+    "text": " ",
+    "terms": []
+   },
+   {
+    "text": "tonight",
+    "terms": [
+     "tonight"
+    ]
+   },
+   {
+    "text": " blorptastic",
+    "terms": []
+   }
+  ],
   "intercepts": {
    "sadness": -0.5789236884674456,
    "joy": -0.38085429590854186,

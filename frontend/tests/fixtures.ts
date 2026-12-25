@@ -5,7 +5,9 @@ export const happy: Prediction = {
   confidence: { margin: 1.5692, threshold: 0.648, is_probability: false },
   scores: { sadness: -1.1489, joy: 0.6881, love: -1.3689, anger: -0.8811, fear: -1.5329, surprise: -1.4426 },
 }
-export const negated: Prediction = { ...happy, warnings: ['possible_negation'] }
+export const negated: Prediction = {
+  ...happy, status: 'uncertain', uncertainty_reasons: ['possible_negation'], warnings: ['possible_negation'],
+}
 export const close: Prediction = {
   ...happy, status: 'uncertain', uncertainty_reasons: ['low_margin'], confidence: { ...happy.confidence, margin: 0.45 },
 }

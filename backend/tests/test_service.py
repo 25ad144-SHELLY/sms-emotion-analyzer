@@ -73,9 +73,10 @@ def test_bad_threshold_is_refused(value):
 
 
 @pytest.mark.parametrize("message", ["I'm not happy about this", "I'm not happy!"])
-def test_negation_warns_without_changing_the_status(service, message):
+def test_a_negated_answer_is_never_confident(service, message):
     r = service.predict(message)
-    assert (r["emotion"], r["status"], r["warnings"]) == ("joy", "confident", ["possible_negation"])
+    assert (r["emotion"], r["status"], r["warnings"]) == ("joy", "uncertain", ["possible_negation"])
+    assert r["uncertainty_reasons"] == ["possible_negation"]
 
 
 def test_no_negation_warning(service):

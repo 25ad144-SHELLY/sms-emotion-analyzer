@@ -9,7 +9,7 @@ export interface Prediction {
   emotion: Emotion
   runner_up: Emotion
   status: 'confident' | 'uncertain'
-  uncertainty_reasons: ('no_known_words' | 'low_margin')[]
+  uncertainty_reasons: ('no_known_words' | 'low_margin' | 'possible_negation')[]
   warnings: 'possible_negation'[]
   confidence: { margin: number; threshold: number; is_probability: false }
   scores: Record<Emotion, number>
@@ -26,8 +26,14 @@ export interface Term {
   contributions: Record<Emotion, number>
 }
 
+export interface MessagePart {
+  text: string
+  terms: string[]
+}
+
 export interface Explanation extends Prediction {
   model_input: string
+  message_parts: MessagePart[]
   intercepts: Record<Emotion, number>
   terms: Term[]
   omitted_terms: number

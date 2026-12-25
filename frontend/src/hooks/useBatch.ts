@@ -39,6 +39,7 @@ async function predictRows(rows: BatchRow[], signal: AbortSignal): Promise<{ row
 export function useBatch(onConnectionProblem: () => void) {
   const [source, setSource] = useState<Source | null>(null)
   const [fileError, setFileError] = useState<string | null>(null)
+  const [reading, setReading] = useState(false)
   const [run, setRun] = useState<Run>(FRESH)
   const request = useRef<AbortController | null>(null)
   const opening = useRef(0)
@@ -53,18 +54,21 @@ export function useBatch(onConnectionProblem: () => void) {
     opening.current++
     setSource(null)
     setFileError(null)
+    setReading(false)
     setRun(FRESH)
   }, [])
 
   const open = useCallback(async (file: File, sample = false) => {
     reset()
     const turn = opening.current
+    setReading(true)
     try {
       const grid = await readCsv(file)
       if (turn === opening.current) setSource({ name: file.name, grid, hasHeader: true, column: guessColumn(grid), sample })
     } catch (cause) {
       if (turn === opening.current) setFileError(cause instanceof CsvError ? cause.message : 'The file could not be read.')
     }
+    if (turn === opening.current) setReading(false)
   }, [reset])
 
   /** Results belong to one column, so choosing another starts again. */
@@ -96,6 +100,7 @@ export function useBatch(onConnectionProblem: () => void) {
           else results.set(row, result)
         }
         show(i + MAX_BATCH < waiting.length ? 'running' : 'done')
+        if (i === 0 && run.error) onConnectionProblem() // it works again, so the status shown can be out of date
       }
       if (!source.sample) saveFile(source.name, [...results.values()], rows.length - results.size)
     } catch (cause) {
@@ -111,7 +116,7 @@ export function useBatch(onConnectionProblem: () => void) {
     setRun((r) => (r.state === 'running' ? { ...r, state: 'stopped' } : r))
   }, [])
 
-  return { source, fileError, names, rows, valid, run, open, reset, configure, start, cancel }
+  return { source, fileError, reading, names, rows, valid, run, open, reset, configure, start, cancel }
 }
 
 export type BatchState = ReturnType<typeof useBatch>
