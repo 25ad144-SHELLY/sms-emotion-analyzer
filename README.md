@@ -100,6 +100,8 @@ The single planned test evaluation is spent. Do not open `ml/data/raw/test.csv`,
 | `docs` | The [deployment steps](docs/deployment.md), the [plan for accounts](docs/auth_plan.md), the [improvement audit](docs/improvement_audit.md) and the screenshots |
 
 ## Data sources and licence
-- **Training data:** the [`dair-ai/emotion`](https://huggingface.co/datasets/dair-ai/emotion) dataset, which its authors say is for educational and research purposes only. Please cite Saravia, E. et al. (2018). [CARER: Contextualized Affect Representations for Emotion Recognition](https://aclanthology.org/D18-1404/). *EMNLP*, 3687-3697.
+- **V1 training data:** the [`dair-ai/emotion`](https://huggingface.co/datasets/dair-ai/emotion) dataset (20,000 labelled Twitter messages), which its authors say is for educational and research purposes only.
+- **V2 training data:** the [Emotions](https://www.kaggle.com/datasets/nelgiriyewithana/emotions) dataset (416,809 labelled Twitter messages), published on Kaggle by Nidula Elgiriyewithana. Kaggle lists its licence as "Other (specified in description)", but the description names no licence or original source (checked on 27 December 2026). It has the same number of rows and the same six emotions as the unsplit version of `dair-ai/emotion`, so it is probably a copy. We therefore treat it as for educational and research purposes only too. V2 uses a sample of 100,000 messages: 80,000 for training, 10,000 for validation and 10,000 for testing. The V2 dataset files are not in this repository.
+- **Citation for both:** Saravia, E. et al. (2018). [CARER: Contextualized Affect Representations for Emotion Recognition](https://aclanthology.org/D18-1404/). *EMNLP*, 3687-3697.
 - **SMS messages for evaluation:** the NUS SMS Corpus (CC BY 4.0). Details are in [SOURCE.md](experiments/phase4/sms/SOURCE.md). The messages are not in this repository.
 - **This project's code:** no licence has been chosen yet, so all rights are reserved.
