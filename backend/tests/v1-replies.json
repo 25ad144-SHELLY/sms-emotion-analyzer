@@ -1,0 +1,548 @@
+{
+ "newJob": {
+  "emotion": "joy",
+  "runner_up": "sadness",
+  "status": "uncertain",
+  "uncertainty_reasons": [
+   "low_margin"
+  ],
+  "warnings": [],
+  "confidence": {
+   "margin": 0.4531857420219909,
+   "threshold": 0.648,
+   "is_probability": false
+  },
+  "scores": {
+   "sadness": -0.4056712885353714,
+   "joy": 0.047514453486619534,
+   "love": -0.9454909310771709,
+   "anger": -1.2291250160794949,
+   "fear": -0.885573106710402,
+   "surprise": -1.4252187359132058
+  },
+  "model_input": "I am so happy about my new job",
+  "message_parts": [
+   {
+    "text": "I am so ",
+    "terms": []
+   },
+   {
+    "text": "happy",
+    "terms": [
+     "happy"
+    ]
+   },
+   {
+    "text": " about my ",
+    "terms": []
+   },
+   {
+    "text": "new",
+    "terms": [
+     "new",
+     "new job"
+    ]
+   },
+   {
+    "text": " ",
+    "terms": []
+   },
+   {
+    "text": "job",
+    "terms": [
+     "new job",
+     "job"
+    ]
+   }
+  ],
+  "intercepts": {
+   "sadness": -0.5789236884674456,
+   "joy": -0.38085429590854186,
+   "love": -1.0226513127059842,
+   "anger": -0.62539656783164,
+   "fear": -0.7347282937063998,
+   "surprise": -1.2117978345756002
+  },
+  "terms": [
+   {
+    "term": "happy",
+    "tfidf": 0.39297046842817307,
+    "contributions": {
+     "sadness": -0.2239770049020361,
+     "joy": 0.42005996739474144,
+     "love": -0.13606664827237774,
+     "anger": -0.10049560164354249,
+     "fear": -0.31366618042399685,
+     "surprise": -0.09068060756902417
+    }
+   },
+   {
+    "term": "new job",
+    "tfidf": 0.6830490309193678,
+    "contributions": {
+     "sadness": 0.2546472381164545,
+     "joy": -0.05159380854582254,
+     "love": -0.08252338975947002,
+     "anger": -0.2449032091225953,
+     "fear": 0.27002524260193433,
+     "surprise": -0.15730741523675373
+    }
+   },
+   {
+    "term": "new",
+    "tfidf": 0.4078049939620193,
+    "contributions": {
+     "sadness": 0.10550661299544334,
+     "joy": -0.10812241488725989,
+     "love": 0.16906249953269348,
+     "anger": -0.18672769802103195,
+     "fear": 0.09165205779720552,
+     "surprise": 0.0912762362490521
+    }
+   },
+   {
+    "term": "job",
+    "tfidf": 0.4612085419884287,
+    "contributions": {
+     "sadness": 0.037075553722212475,
+     "joy": 0.1680250054335024,
+     "love": 0.12668792012796765,
+     "anger": -0.07160193946068508,
+     "fear": -0.19885593297914514,
+     "surprise": -0.056709114780879734
+    }
+   }
+  ],
+  "omitted_terms": 0,
+  "omitted_contributions": {
+   "sadness": 0.0,
+   "joy": 0.0,
+   "love": 0.0,
+   "anger": 0.0,
+   "fear": 0.0,
+   "surprise": 0.0
+  },
+  "unknown_tokens": []
+ },
+ "nervous": {
+  "emotion": "fear",
+  "runner_up": "love",
+  "status": "confident",
+  "uncertainty_reasons": [],
+  "warnings": [],
+  "confidence": {
+   "margin": 2.7588760854832115,
+   "threshold": 0.648,
+   "is_probability": false
+  },
+  "scores": {
+   "sadness": -1.7073077130075183,
+   "joy": -1.4858024603628526,
+   "love": -1.1983135490341492,
+   "anger": -1.4724534621051433,
+   "fear": 1.560562536449062,
+   "surprise": -1.507622348572055
+  },
+  "model_input": "I feel nervous but excited about tomorrow",
+  "message_parts": [
+   {
+    "text": "I ",
+    "terms": []
+   },
+   {
+    "text": "feel",
+    "terms": [
+     "feel",
+     "feel nervous"
+    ]
+   },
+   {
+    "text": " ",
+    "terms": []
+   },
+   {
+    "text": "nervous",
+    "terms": [
+     "feel nervous",
+     "nervous"
+    ]
+   },
+   {
+    "text": " but ",
+    "terms": []
+   },
+   {
+    "text": "excited",
+    "terms": [
+     "excited"
+    ]
+   },
+   {
+    "text": " about ",
+    "terms": []
+   },
+   {
+    "text": "tomorrow",
+    "terms": [
+     "tomorrow"
+    ]
+   }
+  ],
+  "intercepts": {
+   "sadness": -0.5789236884674456,
+   "joy": -0.38085429590854186,
+   "love": -1.0226513127059842,
+   "anger": -0.62539656783164,
+   "fear": -0.7347282937063998,
+   "surprise": -1.2117978345756002
+  },
+  "terms": [
+   {
+    "term": "nervous",
+    "tfidf": 0.455844411534547,
+    "contributions": {
+     "sadness": -0.4330459245096696,
+     "joy": -0.6357056806229364,
+     "love": -0.5010591757893526,
+     "anger": -0.24800077405383247,
+     "fear": 1.4274482541493307,
+     "surprise": -0.15288440933298186
+    }
+   },
+   {
+    "term": "feel nervous",
+    "tfidf": 0.5553850719673786,
+    "contributions": {
+     "sadness": -0.33825110678593456,
+     "joy": -0.7556092851495372,
+     "love": -0.0017197478795963092,
+     "anger": -0.08179331180104947,
+     "fear": 1.2236052345556307,
+     "surprise": -0.05129623988953619
+    }
+   },
+   {
+    "term": "tomorrow",
+    "tfidf": 0.5340742711885506,
+    "contributions": {
+     "sadness": 0.001343816797249895,
+     "joy": -0.2353696328322041,
+     "love": 0.335482836702072,
+     "anger": 0.02251419292707792,
+     "fear": 0.01818241348144703,
+     "surprise": 0.20654360131117547
+    }
+   },
+   {
+    "term": "excited",
+    "tfidf": 0.4331377598193955,
+    "contributions": {
+     "sadness": -0.4365614399212903,
+     "joy": 0.5137037576155078,
+     "love": 0.1155096675462665,
+     "anger": -0.23762291373898023,
+     "fear": -0.07922168803137115,
+     "surprise": -0.12105514105511173
+    }
+   },
+   {
+    "term": "feel",
+    "tfidf": 0.10444926127822252,
+    "contributions": {
+     "sadness": 0.07813062987957181,
+     "joy": 0.008032676534859177,
+     "love": -0.12387581690755468,
+     "anger": -0.3021540876067191,
+     "fear": -0.2947233839995759,
+     "surprise": -0.1771323250300004
+    }
+   }
+  ],
+  "omitted_terms": 0,
+  "omitted_contributions": {
+   "sadness": 0.0,
+   "joy": 0.0,
+   "love": 0.0,
+   "anger": 0.0,
+   "fear": 0.0,
+   "surprise": 0.0
+  },
+  "unknown_tokens": []
+ },
+ "negatedReply": {
+  "emotion": "joy",
+  "runner_up": "anger",
+  "status": "uncertain",
+  "uncertainty_reasons": [
+   "possible_negation"
+  ],
+  "warnings": [
+   "possible_negation"
+  ],
+  "confidence": {
+   "margin": 1.569210690698772,
+   "threshold": 0.648,
+   "is_probability": false
+  },
+  "scores": {
+   "sadness": -1.1488825604353896,
+   "joy": 0.6880809069705003,
+   "love": -1.3689028995405503,
+   "anger": -0.8811297837282717,
+   "fear": -1.5329210476775001,
+   "surprise": -1.4425546340158582
+  },
+  "model_input": "I am not happy about this",
+  "message_parts": [
+   {
+    "text": "I'm not ",
+    "terms": []
+   },
+   {
+    "text": "happy",
+    "terms": [
+     "happy"
+    ]
+   },
+   {
+    "text": " about this",
+    "terms": []
+   }
+  ],
+  "intercepts": {
+   "sadness": -0.5789236884674456,
+   "joy": -0.38085429590854186,
+   "love": -1.0226513127059842,
+   "anger": -0.62539656783164,
+   "fear": -0.7347282937063998,
+   "surprise": -1.2117978345756002
+  },
+  "terms": [
+   {
+    "term": "happy",
+    "tfidf": 1.0,
+    "contributions": {
+     "sadness": -0.569958871967944,
+     "joy": 1.0689352028790422,
+     "love": -0.34625158683456625,
+     "anger": -0.2557332158966317,
+     "fear": -0.7981927539711005,
+     "surprise": -0.230756799440258
+    }
+   }
+  ],
+  "omitted_terms": 0,
+  "omitted_contributions": {
+   "sadness": 0.0,
+   "joy": 0.0,
+   "love": 0.0,
+   "anger": 0.0,
+   "fear": 0.0,
+   "surprise": 0.0
+  },
+  "unknown_tokens": []
+ },
+ "unknownReply": {
+  "emotion": "joy",
+  "runner_up": "sadness",
+  "status": "uncertain",
+  "uncertainty_reasons": [
+   "no_known_words",
+   "low_margin"
+  ],
+  "warnings": [],
+  "confidence": {
+   "margin": 0.1980693925589037,
+   "threshold": 0.648,
+   "is_probability": false
+  },
+  "scores": {
+   "sadness": -0.5789236884674456,
+   "joy": -0.38085429590854186,
+   "love": -1.0226513127059842,
+   "anger": -0.62539656783164,
+   "fear": -0.7347282937063998,
+   "surprise": -1.2117978345756002
+  },
+  "model_input": "asdfgh qwerty",
+  "message_parts": [
+   {
+    "text": "asdfgh qwerty",
+    "terms": []
+   }
+  ],
+  "intercepts": {
+   "sadness": -0.5789236884674456,
+   "joy": -0.38085429590854186,
+   "love": -1.0226513127059842,
+   "anger": -0.62539656783164,
+   "fear": -0.7347282937063998,
+   "surprise": -1.2117978345756002
+  },
+  "terms": [],
+  "omitted_terms": 0,
+  "omitted_contributions": {
+   "sadness": 0.0,
+   "joy": 0.0,
+   "love": 0.0,
+   "anger": 0.0,
+   "fear": 0.0,
+   "surprise": 0.0
+  },
+  "unknown_tokens": [
+   "asdfgh",
+   "qwerty"
+  ]
+ },
+ "mixed": {
+  "emotion": "sadness",
+  "runner_up": "anger",
+  "status": "confident",
+  "uncertainty_reasons": [],
+  "warnings": [],
+  "confidence": {
+   "margin": 1.9216659244422958,
+   "threshold": 0.648,
+   "is_probability": false
+  },
+  "scores": {
+   "sadness": 0.8597905503601451,
+   "joy": -1.253676163636158,
+   "love": -1.1606770233400863,
+   "anger": -1.0618753740821507,
+   "fear": -1.545915764998122,
+   "surprise": -1.1999178852313037
+  },
+  "model_input": "I miss you so much and I feel lonely tonight blorptastic",
+  "message_parts": [
+   {
+    "text": "I ",
+    "terms": []
+   },
+   {
+    "text": "miss",
+    "terms": [
+     "miss"
+    ]
+   },
+   {
+    "text": " you so much and I ",
+    "terms": []
+   },
+   {
+    "text": "feel",
+    "terms": [
+     "feel",
+     "feel lonely"
+    ]
+   },
+   {
+    "text": " ",
+    "terms": []
+   },
+   {
+    "text": "lonely",
+    "terms": [
+     "feel lonely",
+     "lonely"
+    ]
+   },
+   {
+    "text": " ",
+    "terms": []
+   },
+   {
+    "text": "tonight",
+    "terms": [
+     "tonight"
+    ]
+   },
+   {
+    "text": " blorptastic",
+    "terms": []
+   }
+  ],
+  "intercepts": {
+   "sadness": -0.5789236884674456,
+   "joy": -0.38085429590854186,
+   "love": -1.0226513127059842,
+   "anger": -0.62539656783164,
+   "fear": -0.7347282937063998,
+   "surprise": -1.2117978345756002
+  },
+  "terms": [
+   {
+    "term": "feel lonely",
+    "tfidf": 0.5592308839560238,
+    "contributions": {
+     "sadness": 0.7181454247220364,
+     "joy": -0.23073580474640468,
+     "love": -0.11032652078657487,
+     "anger": -0.15233232834176536,
+     "fear": -0.14249968222931558,
+     "surprise": -0.0298961374836819
+    }
+   },
+   {
+    "term": "lonely",
+    "tfidf": 0.45957024005885677,
+    "contributions": {
+     "sadness": 0.5550760393907644,
+     "joy": -0.47403365128803643,
+     "love": -0.012198843570140179,
+     "anger": -0.04658378294350362,
+     "fear": -0.4353075631992259,
+     "surprise": -0.13114028199489763
+    }
+   },
+   {
+    "term": "feel",
+    "tfidf": 0.10396593876067634,
+    "contributions": {
+     "sadness": 0.0777690926865966,
+     "joy": 0.007995506588437815,
+     "love": -0.12330260106133278,
+     "anger": -0.30075591712162636,
+     "fear": -0.29335959792592464,
+     "surprise": -0.176312673074356
+    }
+   },
+   {
+    "term": "miss",
+    "tfidf": 0.4793506392220573,
+    "contributions": {
+     "sadness": 0.15025553445410406,
+     "joy": -0.09844565518077619,
+     "love": -0.10430087586499992,
+     "anger": 0.04727853076367761,
+     "fear": 0.050818181583047566,
+     "surprise": 0.043878278222297
+    }
+   },
+   {
+    "term": "tonight",
+    "tfidf": 0.48525257458052234,
+    "contributions": {
+     "sadness": -0.06253185242591089,
+     "joy": -0.07760226310083658,
+     "love": 0.21210313064894568,
+     "anger": 0.015914691392706938,
+     "fear": 0.00916119047969618,
+     "surprise": 0.3053507636749351
+    }
+   }
+  ],
+  "omitted_terms": 0,
+  "omitted_contributions": {
+   "sadness": 0.0,
+   "joy": 0.0,
+   "love": 0.0,
+   "anger": 0.0,
+   "fear": 0.0,
+   "surprise": 0.0
+  },
+  "unknown_tokens": [
+   "blorptastic"
+  ]
+ }
+}

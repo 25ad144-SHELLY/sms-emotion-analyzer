@@ -12,6 +12,26 @@ frontend/dist/
 # Local settings
 .env
 .env.*
+!.env.example
 
 # Annotators' sheets hold real SMS texts. The CSV versions are ignored by the file in that folder.
 experiments/phase4/sms/*.xlsx
+
+# V2 datasets, files with dataset messages, and models already copied to models/v2
+experiments/v2/raw/
+experiments/v2/sampled/
+experiments/v2/**/*.joblib
+experiments/v2/comparison/shared_predictions.csv
+experiments/v2/final_evaluation/common_error_examples.csv
+experiments/v2/conflict_audit_report.txt
+
+# Archives, database dumps and local notes
+*.zip
+*.dump
+*.sql
+*.backup
+*test-accounts*
+
+# Editor and app settings for one computer
+.claude/
+.vscode/

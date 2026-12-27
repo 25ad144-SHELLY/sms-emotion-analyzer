@@ -1,0 +1,36 @@
+EMOTIS V2 approved sample execution report
+===========================================
+Source: experiments\v2\raw\text.csv
+Source SHA-256 before: 5f2254945d620f7013d8b516c1bde76791af54cc6c94984404c136886285b430
+Source SHA-256 after:  5f2254945d620f7013d8b516c1bde76791af54cc6c94984404c136886285b430
+Random seed: 42
+Source rows read: 416,809
+Conflicting normalized groups excluded: 22,295
+V1 normalized message keys excluded: 19,948
+Eligible unique candidates: 353,654
+Selected rows: 100,000
+
+Class distribution by output split:
+emotion          train   validation      test     total
+sadness         24,991        3,124     3,124    31,239
+joy             27,855        3,482     3,482    34,819
+love             5,253          657       656     6,566
+anger           11,277        1,409     1,410    14,096
+fear             8,511        1,064     1,064    10,639
+surprise         2,113          264       264     2,641
+
+Verification:
+  Train rows: 80,000
+  Validation rows: 10,000
+  Test rows: 10,000
+  No normalized message occurs in more than one V2 split: PASS
+  No normalized message overlaps any V1 raw split: PASS
+  Source SHA-256 unchanged during creation: PASS
+  V1 data and application files were not written by this script.
+
+Output files:
+  experiments\v2\sampled\train.csv
+  experiments\v2\sampled\validation.csv
+  experiments\v2\sampled\test.csv
+
+No model was trained.

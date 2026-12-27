@@ -1,4 +1,4 @@
-import type { Health, Prediction } from '../src/api/types'
+import type { Account, Health, Prediction } from '../src/api/types'
 
 export const happy: Prediction = {
   emotion: 'joy', runner_up: 'anger', status: 'confident', uncertainty_reasons: [], warnings: [],
@@ -14,6 +14,9 @@ export const close: Prediction = {
 export const unknown: Prediction = {
   ...close, uncertainty_reasons: ['no_known_words', 'low_margin'], confidence: { ...happy.confidence, margin: 0.198 },
 }
-export const healthy: Health = { status: 'ok', model_loaded: true, model: 'Linear SVM', features: 8218 }
+export const healthy: Health = { status: 'ok', model_loaded: true, model: 'Linear SVM v2', features: 256319 }
+
+export const ana: Account = { id: 'a1', full_name: 'Ana Example', email: 'ana@example.com', save_history: true }
+export const ben: Account = { id: 'b2', full_name: 'Ben Example', email: 'ben@example.com', save_history: true }
 
 export const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status })

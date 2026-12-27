@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import uuid
+from datetime import UTC, datetime
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+from email_validator import EmailNotValidError, validate_email
+from pydantic import AfterValidator, AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from backend.app.config import MAX_BATCH, MAX_TEXT_CHARS
 
@@ -39,6 +42,130 @@ class ExplainRequest(PredictRequest):
     top_n: int | None = Field(
         default=10, ge=1, strict=True, description="How many terms to return, strongest first. null returns all."
     )
+
+
+def _check_email(value: str) -> str:
+    try:
+        return validate_email(value.strip(), check_deliverability=False).normalized.lower()
+    except EmailNotValidError:
+        raise ValueError("must be a valid email address") from None  # the original text can repeat the input
+
+
+def _check_name(value: str) -> str:
+    value = " ".join(value.split())
+    if not value or not value.isprintable():
+        raise ValueError("must be a name without special control characters")
+    return value
+
+
+# Longer than any valid address, so that the length is checked before the more costly validation.
+Email = Annotated[str, Field(max_length=320, examples=["sam@example.com"]), AfterValidator(_check_email)]
+
+
+class SignupRequest(_Request):
+    full_name: Annotated[str, Field(max_length=100), AfterValidator(_check_name)]
+    email: Email
+    password: str = Field(min_length=10, max_length=128, repr=False)
+
+
+class LoginRequest(_Request):
+    email: Email
+    password: str = Field(min_length=1, max_length=128, repr=False)
+
+
+class Account(BaseModel):
+    """What the website may know about the person who is logged in. Never includes the password hash."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    full_name: str
+    email: str
+    save_history: bool
+
+
+class AccountChange(_Request):
+    save_history: bool = Field(strict=True, description="Whether new results are saved.")
+
+
+class EmotionTotal(_Request):
+    count: int = Field(ge=0, le=1_000_000, strict=True)
+    sure: int = Field(ge=0, strict=True, description="How many of them were confident.")
+
+    @model_validator(mode="after")
+    def _sure_is_part_of_count(self) -> EmotionTotal:
+        if self.sure > self.count:
+            raise ValueError("sure must not be larger than count")
+        return self
+
+
+class EmotionTotals(_Request):
+    sadness: EmotionTotal
+    joy: EmotionTotal
+    love: EmotionTotal
+    anger: EmotionTotal
+    fear: EmotionTotal
+    surprise: EmotionTotal
+
+
+class FileTotals(_Request):
+    name: str = Field(min_length=1, max_length=255)
+    skipped: int = Field(ge=0, le=1_000_000, strict=True)
+    emotions: EmotionTotals
+
+    def totals(self) -> dict[str, dict[str, int]]:
+        return self.emotions.model_dump()
+
+
+Past = Annotated[AwareDatetime, Field(ge=datetime(2000, 1, 1, tzinfo=UTC))]
+
+
+class OldMessage(_Request):
+    text: MessageText
+    created_at: Past
+
+
+class OldFile(FileTotals):
+    created_at: Past
+
+
+class HistoryImport(_Request):
+    messages: list[OldMessage] = Field(max_length=200)
+    files: list[OldFile] = Field(max_length=50)
+
+
+class Imported(BaseModel):
+    """How many entries were new and are now saved."""
+
+    messages: int
+    files: int
+
+
+class Saved(BaseModel):
+    saved: bool = Field(description="False when the user turned saving off.")
+
+
+class SavedMessage(BaseModel):
+    id: uuid.UUID
+    created_at: datetime
+    text: str
+    emotion: Emotion
+    trust: Literal["confident", "uncertain", "negated"]
+    margin: float
+
+
+class SavedFile(BaseModel):
+    id: uuid.UUID
+    created_at: datetime
+    name: str
+    skipped: int
+    emotions: EmotionTotals
+
+
+class SavedHistory(BaseModel):
+    saving: bool
+    messages: list[SavedMessage]
+    files: list[SavedFile]
 
 
 class Confidence(BaseModel):

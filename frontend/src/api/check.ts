@@ -1,5 +1,5 @@
 import { isCount, isRecord } from '../lib/guards'
-import { type BatchResponse, EMOTIONS, type Explanation, type Health, type Prediction } from './types'
+import { type Account, type BatchResponse, EMOTIONS, type Explanation, type Health, type Imported, type Prediction, type SavedHistory } from './types'
 
 // Checks replies before the pages use them, so a changed backend gives a clear message instead of a crash.
 // Fields the website does not know are ignored.
@@ -31,6 +31,29 @@ export function isExplanation(v: unknown): v is Explanation {
     && isList(e.message_parts, (p) => isRecord(p) && isString(p.text) && isList(p.terms, isString))
     && isList(e.terms, (t) => isRecord(t) && isString(t.term) && isNumber(t.tfidf) && hasScores(t.contributions))
 }
+
+export function isAccount(v: unknown): v is Account {
+  return isRecord(v) && isString(v.id) && isString(v.full_name) && isString(v.email) && typeof v.save_history === 'boolean'
+}
+
+const isDate = (v: unknown) => typeof v === 'string' && !Number.isNaN(Date.parse(v))
+
+export function isSavedHistory(v: unknown): v is SavedHistory {
+  return isRecord(v) && typeof v.saving === 'boolean'
+    && isList(v.messages, (m) => isRecord(m) && isString(m.id) && isDate(m.created_at) && isString(m.text) && isEmotion(m.emotion)
+      && isOneOf(['confident', 'uncertain', 'negated'])(m.trust) && isNumber(m.margin))
+    && isList(v.files, (f) => {
+      if (!isRecord(f) || !isString(f.id) || !isDate(f.created_at) || !isString(f.name) || !isCount(f.skipped)) return false
+      const { emotions } = f
+      return isRecord(emotions) && EMOTIONS.every((e) => {
+        const total = emotions[e]
+        return isRecord(total) && isCount(total.count) && isCount(total.sure)
+      })
+    })
+}
+
+export const isRecordOfSaving = (v: unknown): v is { saved: boolean } => isRecord(v) && typeof v.saved === 'boolean'
+export const isImported = (v: unknown): v is Imported => isRecord(v) && isCount(v.messages) && isCount(v.files)
 
 export function isHealth(v: unknown): v is Health {
   return isRecord(v) && isOneOf(['ok', 'unavailable'])(v.status) && typeof v.model_loaded === 'boolean'

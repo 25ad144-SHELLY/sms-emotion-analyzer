@@ -18,8 +18,8 @@ export function UnusedWords({ tokens, modelInput }: { tokens: string[]; modelInp
         )}
       </div>
       <p className="text-muted">
-        The model never learned the unknown words, so they have no effect. It also skips emoji and very common words, such
-        as “I”, “so” and “not”.
+        The model never learned the unknown words. Letters they share with other words can still have a small effect. It
+        ignores emoji.
       </p>
     </div>
   )

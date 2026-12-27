@@ -23,10 +23,12 @@ interface Props {
   /** Removes the result as well. */
   onClear: () => void
   hasResult: boolean
+  /** Whether the backend may keep the message. The note then says so. */
+  saved?: boolean
   note?: ReactNode
 }
 
-export function MessageForm({ initialText = '', action, busyAction, busy, onSubmit, onClear, hasResult, note }: Props) {
+export function MessageForm({ initialText = '', action, busyAction, busy, onSubmit, onClear, hasResult, saved, note }: Props) {
   const [text, setText] = useState(initialText)
   const box = useRef<HTMLTextAreaElement>(null)
   const count = charCount(text)
@@ -76,7 +78,7 @@ export function MessageForm({ initialText = '', action, busyAction, busy, onSubm
           </div>
         </div>
       </div>
-      <PrivacyNote className="mt-3" />
+      <PrivacyNote saved={saved} className="mt-3" />
       {note && <p className="mt-3 text-sm text-muted">{note}</p>}
       <p className="mt-6 text-sm text-muted">Try an example</p>
       <ul className="mt-3 flex flex-wrap gap-2">

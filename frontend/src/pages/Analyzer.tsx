@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { useCallback } from 'react'
 import { Link } from 'react-router'
 import { predict } from '../api/client'
 import { ScoreBars } from '../components/charts/ScoreBars'
@@ -11,28 +12,27 @@ import { ResultArea } from '../components/results/ResultArea'
 import { UncertaintyNotice } from '../components/results/UncertaintyNotice'
 import { Card } from '../components/ui/Card'
 import { useMessageRequest } from '../hooks/useMessageRequest'
-import { saveMessage, useHistory } from '../lib/history'
+import type { HistoryState } from '../hooks/useHistory'
 
-async function predictAndSave(text: string, signal: AbortSignal) {
-  const prediction = await predict(text, signal)
-  if (!signal.aborted) saveMessage(text, prediction)
-  return prediction
-}
-
-export function Analyzer({ onConnectionProblem }: { onConnectionProblem: () => void }) {
-  const { view, busy, run, clear } = useMessageRequest(predictAndSave, onConnectionProblem)
-  const { saving, stored } = useHistory()
+export function Analyzer({ history, onConnectionProblem }: { history: HistoryState; onConnectionProblem: () => void }) {
+  const { saved, refresh } = history
+  const send = useCallback(async (text: string, signal: AbortSignal) => {
+    const prediction = await predict(text, signal)
+    void refresh() // the backend saves the message itself
+    return prediction
+  }, [refresh])
+  const { view, busy, run, clear } = useMessageRequest(send, onConnectionProblem)
+  const isSaved = (text: string) => saved?.messages.some((m) => m.text.trim() === text.trim())
   return (
     <>
       <PageHeader title="Analyze a message">Find the main emotion in a short English message, and see how sure the model is.</PageHeader>
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <MessageForm
-          action="Analyze" busyAction="Analyzing" busy={busy} onSubmit={run} onClear={clear} hasResult={view.state !== 'empty'}
+          action="Analyze" busyAction="Analyzing" busy={busy} onSubmit={run} onClear={clear} hasResult={view.state !== 'empty'} saved
           note={
             <>
-              {!saving ? 'Saving is off, so messages are not kept.'
-                : stored ? 'Messages you analyze are saved in this browser only.' : 'This browser is blocking storage, so messages are not kept.'}{' '}
+              {saved?.saving === false ? 'Saving is off, so messages are not kept.' : 'Messages you analyze are saved in your account.'}{' '}
               <Link to="/history" className="inline-flex min-h-6 items-center text-soft underline underline-offset-4 hover:text-ink">Change this in History</Link>
             </>
           }
@@ -55,7 +55,7 @@ export function Analyzer({ onConnectionProblem }: { onConnectionProblem: () => v
                   <ExplainLink text={text} className="inline-flex min-h-6 items-center gap-1.5 font-medium text-soft underline-offset-4 hover:text-ink hover:underline">
                     See which words led to this <ArrowRight className="size-4" aria-hidden />
                   </ExplainLink>
-                  {saving && stored && (
+                  {isSaved(text) && (
                     <Link to="/history" className="inline-flex min-h-6 items-center text-muted underline-offset-4 hover:text-ink hover:underline">Saved in History</Link>
                   )}
                 </div>

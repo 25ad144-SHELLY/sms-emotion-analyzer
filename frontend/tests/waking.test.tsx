@@ -3,6 +3,8 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { happy, healthy, json } from './fixtures'
 
+vi.mock('../src/api/history', () => import('./noHistory'))
+
 type Reply = (url: string, init: RequestInit) => Response | Promise<Response>
 const loadingPage = () => new Response('<!doctype html><title>Loading</title>', { status: 503 })
 const refused = () => { throw new TypeError('Failed to fetch') } // what a browser reports when CORS headers are missing
@@ -101,7 +103,7 @@ test('on your own computer, a missing backend is reported at once', async () => 
 
 describe('the page', () => {
   const open = async () => {
-    const { App } = await import('../src/App')
+    const { App } = await import('./signedIn')
     render(<MemoryRouter initialEntries={['/analyze']}><App /></MemoryRouter>)
   }
   const notice = () => screen.queryByText('The backend is waking up')
@@ -146,5 +148,29 @@ describe('the page', () => {
     expect(notice()).toBeNull()
     await seconds(6)
     expect(screen.getByText('Backend offline')).toBeInTheDocument()
+  })
+})
+
+describe('on Render, where the website and the backend share one address', () => {
+  test('requests stay on that address, and a sleeping backend is waited for', async () => {
+    vi.stubEnv('MODE', 'hosted')
+    let calls = 0
+    const fetch = setUp('', () => (++calls < 3 ? loadingPage() : json(happy)))
+    const { predict } = await import('../src/api/client')
+    const result = predict('hi')
+    await vi.advanceTimersByTimeAsync(10_000)
+    expect(await result).toEqual(happy)
+    expect(new Set(fetch.mock.calls.map(([url]) => url))).toEqual(new Set(['/api/predict']))
+  })
+
+  test('the page says that messages go to a server, and never how to start one', async () => {
+    vi.stubEnv('MODE', 'hosted')
+    setUp('', refused)
+    const { App } = await import('./signedIn')
+    render(<MemoryRouter initialEntries={['/analyze']}><App /></MemoryRouter>)
+    expect(screen.getByText(/sent to an online server/)).toBeVisible()
+    await seconds(5)
+    expect(screen.getByText('The backend is waking up')).toBeVisible()
+    expect(document.body).not.toHaveTextContent('uvicorn')
   })
 })

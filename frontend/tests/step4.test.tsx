@@ -1,32 +1,35 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { afterEach, describe, expect, test, vi } from 'vitest'
-import { App } from '../src/App'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { App } from './signedIn'
 import type { Prediction } from '../src/api/types'
-import { countEmotions, type SavedFile, type SavedMessage } from '../src/lib/history'
+import type { SavedHistory } from '../src/lib/history'
 import { allTime, customRange, lastDays, steps, toField, unitFor, within as inRange } from '../src/lib/period'
 import { buildReport } from '../src/lib/report'
 import { activity } from '../src/lib/summary'
 import { formatShare, formatTime, searchable } from '../src/lib/text'
 import { close, happy, healthy, json, negated } from './fixtures'
+import { historyServer, message, savedFile as file } from './historyServer'
 
-const KEY = 'emotis.history'
 const DAY = 86_400_000
-const stored = () => JSON.parse(localStorage.getItem(KEY) ?? 'null')
-const message = (i: number, extra: Partial<SavedMessage> = {}): SavedMessage =>
-  ({ id: `m${i}`, at: Date.now() - i * 1000, text: `message ${i}`, emotion: 'joy', trust: 'confident', margin: 1.5, ...extra })
-const file = (extra: Partial<SavedFile> = {}): SavedFile =>
-  ({ id: 'f1', at: Date.now(), name: 'week.csv', skipped: 1, emotions: { ...countEmotions([]), fear: { count: 10, sure: 9 } }, ...extra })
-const put = (data: object) => localStorage.setItem(KEY, JSON.stringify({ saving: true, messages: [], files: [], ...data }))
+let server = historyServer()
+const put = (data: Partial<SavedHistory>) => { server = historyServer(data) }
+beforeEach(() => put({}))
 
-function open(path: string, reply: (text: string) => Prediction = () => happy) {
+async function open(path: string, reply: (text: string) => Prediction = () => happy) {
   vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
     if (url === '/api/health') return json(healthy)
+    const history = await server.answer(url, init)
+    if (history) return history
     const { text, texts } = JSON.parse(init!.body as string)
-    return json(texts ? { count: texts.length, results: texts.map((t: string, index: number) => ({ ...reply(t), index })) } : reply(text))
+    if (texts) return json({ count: texts.length, results: texts.map((t: string, index: number) => ({ ...reply(t), index })) })
+    server.remember(text, reply(text))
+    return json(reply(text))
   }))
   render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>)
+  await waitFor(() => expect(server.sent).not.toEqual([]))
+  await waitFor(() => expect(screen.queryByText('Loading your history')).toBeNull())
   return userEvent.setup()
 }
 type User = ReturnType<typeof userEvent.setup>
@@ -68,7 +71,7 @@ describe('batch', () => {
   const CSV = 'text\nfine 1\nclose 1\nnot 1\nfine 2\n" "\n'
 
   test('each status has its own filter, and they can be combined', async () => {
-    const user = open('/batch', pick)
+    const user = await open('/batch', pick)
     await runFile(user, CSV)
     const all = ['fine 1', 'close 1', 'not 1', 'fine 2']
     const pressed = () => within(screen.getByRole('group', { name: 'Status' })).getAllByRole('button', { pressed: true }).map((b) => b.textContent)
@@ -86,7 +89,7 @@ describe('batch', () => {
   })
 
   test.each([['/batch'], ['/analyze']])('the backend status on %s recovers as soon as an answer arrives', async (path) => {
-    const user = open(path)
+    const user = await open(path)
     const working = globalThis.fetch
     vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('no connection') }))
     if (path === '/batch') {
@@ -104,7 +107,7 @@ describe('batch', () => {
   })
 
   test('filters with no matches can be cleared, and focus is kept', async () => {
-    const user = open('/batch', pick)
+    const user = await open('/batch', pick)
     await runFile(user, CSV)
     await user.selectOptions(screen.getByLabelText('Emotion'), 'Fear')
     expect(screen.getByText('No messages match these filters.')).toBeVisible()
@@ -115,7 +118,7 @@ describe('batch', () => {
   })
 
   test('the preview numbers rows, explains skipped ones and can grow', async () => {
-    const user = open('/batch')
+    const user = await open('/batch')
     await user.upload(screen.getByLabelText('CSV file'), new File([`id,text\n${Array.from({ length: 40 }, (_, i) => `${i},${i === 1 ? '' : `line ${i}`}`).join('\n')}`], 'a.csv'))
     const list = await screen.findByRole('list', { name: 'First rows' })
     expect(within(list).getAllByRole('listitem').map((l) => l.textContent)).toEqual(
@@ -131,7 +134,7 @@ describe('batch', () => {
     vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: save, revokeObjectURL: () => {} }))
     let name = ''
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) { name = this.download })
-    const user = open('/batch', pick)
+    const user = await open('/batch', pick)
     await runFile(user, 'text\nfine secret\nclose secret\nnot secret\nfine secret two\n" "\n', 'week 1.csv')
     await user.click(button('Download summary'))
     const blob = save.mock.calls[0]![0]
@@ -165,7 +168,7 @@ describe('batch', () => {
 describe('history', () => {
   test('search, status and sorting work together', async () => {
     put({ messages: [message(1, { text: 'I\u2019m late' }), message(2, { text: "I'M here", trust: 'uncertain' }), message(3, { text: 'other', trust: 'negated' })] })
-    const user = open('/history')
+    const user = await open('/history')
     await user.type(screen.getByLabelText('Search messages'), "i'm")
     expect(rows()).toEqual(['I\u2019m late', "I'M here"])
     expect(button('May be reversed 0')).toBeVisible()
@@ -174,41 +177,41 @@ describe('history', () => {
     await user.click(button('Uncertain 1'))
     expect(rows()).toEqual(["I'M here"])
     await user.click(button("Remove: I'M here"))
-    expect(stored().messages.map((m: SavedMessage) => m.id)).toEqual(['m1', 'm3'])
+    expect(await screen.findByText('No messages match these filters.')).toBeVisible()
+    expect(server.messages.map((m) => m.id)).toEqual(['m1', 'm3'])
     await user.click(button('Clear filters'))
     expect(rows()).toEqual(['other', 'I\u2019m late'])
   })
 
-  test('what is searched for is not stored', async () => {
+  test('what is searched for is not stored or sent', async () => {
     put({ messages: [message(1)] })
-    const before = localStorage.getItem(KEY)
-    const user = open('/history')
+    const user = await open('/history')
     await user.type(screen.getByLabelText('Search messages'), 'private words')
-    expect(localStorage.getItem(KEY)).toBe(before)
-    expect(sessionStorage).toHaveLength(0)
+    expect(server.sent.every((r) => r.method === 'GET')).toBe(true)
+    expect([localStorage.length, sessionStorage.length]).toEqual([0, 0])
   })
 
   test('analyzing a message again updates its entry instead of adding one', async () => {
     put({ messages: [message(1, { text: 'other' }), message(2, { text: 'again', emotion: 'fear' })] })
-    const user = open('/analyze')
+    const user = await open('/analyze')
     await analyze(user, 'again')
     await analyze(user, 'again')
     await analyze(user, 'Again')
-    expect(stored().messages.map((m: SavedMessage) => [m.text, m.emotion])).toEqual([['Again', 'joy'], ['again', 'joy'], ['other', 'joy']])
+    expect(server.messages.map((m) => [m.text, m.emotion])).toEqual([['Again', 'joy'], ['again', 'joy'], ['other', 'joy']])
   })
 
   test('the same file is kept once, but a changed one with the same name is new', async () => {
-    const user = open('/batch', (t) => (t === 'c' ? close : happy))
+    const user = await open('/batch', (t) => (t === 'c' ? close : happy))
     for (const content of ['text\na\nb', 'text\na\nb', 'text\na\nc']) {
       await runFile(user, content)
       await user.click(button('Change file'))
     }
-    expect(stored().files.map((f: SavedFile) => f.emotions.joy)).toEqual([{ count: 2, sure: 1 }, { count: 2, sure: 2 }])
+    expect(server.files.map((f) => f.emotions.joy)).toEqual([{ count: 2, sure: 1 }, { count: 2, sure: 2 }])
   })
 
   test('files sort by date', async () => {
     put({ files: [file({ id: 'a', name: 'new.csv' }), file({ id: 'b', name: 'old.csv', at: Date.now() - DAY })] })
-    const user = open('/history')
+    const user = await open('/history')
     const names = () => screen.getAllByRole('button', { name: /^Remove/ }).map((b) => b.getAttribute('aria-label'))
     expect(names()).toEqual(['Remove: new.csv', 'Remove: old.csv'])
     await user.selectOptions(screen.getByLabelText('Sort files'), 'Oldest first')
@@ -246,7 +249,7 @@ describe('dashboard', () => {
 
   test('the period changes totals, shares, chart and lists together', async () => {
     put({ messages: [message(1), message(2, { emotion: 'fear', trust: 'negated', at: old, text: 'older one' })], files: [file({ at: old })] })
-    const user = open('/dashboard')
+    const user = await open('/dashboard')
     await screen.findByRole('table', { name: /^Messages analyzed each/ }, { timeout: 4000 }) // the chart loads separately
     expect([...all(), chartTotal()]).toEqual(['12', '10', '2', 12])
     expect(screen.getByRole('list', { name: 'Where they came from' })).toHaveTextContent('2 typed in the Analyzer10 from 1 batch file')
@@ -266,7 +269,7 @@ describe('dashboard', () => {
 
   test('an empty period says so and offers the way back', async () => {
     put({ messages: [message(1, { at: old })] })
-    const user = open('/dashboard')
+    const user = await open('/dashboard')
     await user.selectOptions(screen.getByLabelText('Period'), 'Last 7 days')
     expect(screen.getByText('Nothing was analyzed in this period.')).toBeVisible()
     expect(screen.queryByText('Sample data')).toBeNull()
@@ -277,7 +280,7 @@ describe('dashboard', () => {
 
   test('custom dates filter, and dates in the wrong order are explained', async () => {
     put({ messages: [message(1), message(2, { at: old })] })
-    const user = open('/dashboard')
+    const user = await open('/dashboard')
     await user.selectOptions(screen.getByLabelText('Period'), 'Custom dates')
     expect(fact('Messages analyzed')).toBe('2')
     fireEvent.change(screen.getByLabelText('To'), { target: { value: toField(new Date(old)) } })
@@ -288,12 +291,12 @@ describe('dashboard', () => {
   })
 
   test('sample data stays labelled while it is filtered', async () => {
-    const user = open('/dashboard')
+    const user = await open('/dashboard')
     for (const period of ['Last 7 days', 'Last 90 days']) {
       await user.selectOptions(screen.getByLabelText('Period'), period)
       expect(screen.getByText('Sample data')).toBeVisible()
       expect(Number(fact('Messages analyzed'))).toBeGreaterThan(10)
     }
-    expect(stored()).toBeNull()
+    expect(server.sent.every((r) => r.method === 'GET')).toBe(true)
   })
 })

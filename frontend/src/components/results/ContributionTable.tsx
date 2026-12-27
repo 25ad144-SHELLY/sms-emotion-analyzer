@@ -39,10 +39,10 @@ function Group({ title, empty, swatch, items }: { title: string; empty: string; 
 export function ContributionTable({ parts, emotion }: { parts: Breakdown; emotion: string }) {
   return (
     <table className="w-full text-sm">
-      <caption className="sr-only">Contribution of each word or phrase to the {emotion} score</caption>
+      <caption className="sr-only">Contribution of each word to the {emotion} score</caption>
       <thead>
         <tr className="text-muted">
-          <th scope="col" className="w-1/2 text-left font-normal">Word or phrase</th>
+          <th scope="col" className="w-1/2 text-left font-normal">Word</th>
           <th scope="col" className="px-3 text-right font-normal">TF-IDF weight</th>
           <th scope="col" className="pl-3 text-right font-normal">Contribution</th>
         </tr>

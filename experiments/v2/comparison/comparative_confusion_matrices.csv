@@ -1,0 +1,13 @@
+model,true_emotion,sadness,joy,love,anger,fear,surprise
+V1,sadness,2975,72,17,30,24,6
+V1,joy,48,3360,23,15,28,8
+V1,love,5,3,644,2,1,1
+V1,anger,31,36,8,1322,9,4
+V1,fear,13,18,2,9,1013,9
+V1,surprise,3,4,2,0,3,252
+V2,sadness,3026,36,10,32,16,4
+V2,joy,27,3404,17,17,13,4
+V2,love,5,5,644,1,0,1
+V2,anger,22,19,5,1353,8,3
+V2,fear,16,14,2,7,1021,4
+V2,surprise,1,2,2,1,5,253

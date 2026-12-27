@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApiError, predictBatch } from '../api/client'
 import { MAX_BATCH, type Prediction } from '../api/types'
 import { type BatchRow, CsvError, columnNames, guessColumn, prepareRows, readCsv } from '../lib/csv'
-import { saveFile } from '../lib/history'
+import { trustOf } from '../lib/emotions'
+import { countEmotions, type EmotionCounts } from '../lib/history'
 import { pause } from '../lib/pause'
 
 interface Source {
@@ -66,11 +67,15 @@ async function predictRows(rows: BatchRow[], send: Send, keep: Keep): Promise<vo
   keep(rows.map((r, i) => [r.row, predictions[i]!]))
 }
 
-export function useBatch(onConnectionProblem: () => void) {
+type SaveFile = (name: string, skipped: number, emotions: EmotionCounts) => Promise<void>
+
+export function useBatch(onConnectionProblem: () => void, saveFile: SaveFile) {
   const [source, setSource] = useState<Source | null>(null)
   const [fileError, setFileError] = useState<string | null>(null)
   const [reading, setReading] = useState(false)
   const [run, setRun] = useState<Run>(FRESH)
+  /** Set when the results are ready but could not be added to the history. */
+  const [unsaved, setUnsaved] = useState<{ error: ApiError; again: () => void } | null>(null)
   const request = useRef<AbortController | null>(null)
   const opening = useRef(0)
   useEffect(() => () => request.current?.abort(), [])
@@ -86,6 +91,7 @@ export function useBatch(onConnectionProblem: () => void) {
     setFileError(null)
     setReading(false)
     setRun(FRESH)
+    setUnsaved(null)
   }, [])
 
   const open = useCallback(async (file: File, sample = false) => {
@@ -106,6 +112,7 @@ export function useBatch(onConnectionProblem: () => void) {
     request.current?.abort()
     setSource((s) => s && { ...s, ...change })
     setRun(FRESH)
+    setUnsaved(null)
   }, [])
 
   /** Starts, or carries on with the rows that have no result yet. */
@@ -139,21 +146,33 @@ export function useBatch(onConnectionProblem: () => void) {
         if (i === 0 && run.error) onConnectionProblem() // it works again, so the status shown can be out of date
       }
       show('done')
-      if (!source.sample) saveFile(source.name, [...results.values()], rows.length - results.size)
+      if (!source.sample) {
+        const emotions = countEmotions([...results.values()].map((p) => ({ emotion: p.emotion, trust: trustOf(p) })))
+        const save = async () => {
+          setUnsaved(null)
+          try {
+            await saveFile(source.name, rows.length - results.size, emotions)
+          } catch (cause) {
+            if (controller.signal.aborted) return // another file is open by now
+            setUnsaved({ error: cause instanceof ApiError ? cause : new ApiError('unexpected', 'Something went wrong.'), again: () => void save() })
+          }
+        }
+        await save()
+      }
     } catch (cause) {
       if (controller.signal.aborted) return
       const error = cause instanceof ApiError ? cause : new ApiError('unexpected', 'Something went wrong.')
       show('failed', error)
       if (error.kind === 'offline' || error.kind === 'model_unavailable') onConnectionProblem()
     }
-  }, [source, rows, run, valid, onConnectionProblem])
+  }, [source, rows, run, valid, onConnectionProblem, saveFile])
 
   const cancel = useCallback(() => {
     request.current?.abort()
     setRun((r) => (r.state === 'running' ? { ...r, state: 'stopped', waiting: null } : r))
   }, [])
 
-  return { source, fileError, reading, names, rows, valid, run, open, reset, configure, start, cancel }
+  return { source, fileError, reading, names, rows, valid, run, unsaved, open, reset, configure, start, cancel }
 }
 
 export type BatchState = ReturnType<typeof useBatch>

@@ -1,11 +1,8 @@
-# Publishes the website, not the backend, to https://25ad144-shelly.github.io/sms-emotion-analyzer/
-# Needs Settings > Pages > Source: GitHub Actions. See "GitHub Pages" in README.md.
-name: Deploy website
+# Publishes the page that sends visitors of the old address to the new one. Run it by hand, once the new address works:
+# see docs/deployment.md. It needs Settings > Pages > Source: GitHub Actions.
+name: Publish the moved page
 
 on:
-  push:
-    branches: [development]
-    paths: ["frontend/**", ".github/workflows/deploy-pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -16,37 +13,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build:pages
-        env:
-          VITE_API_URL: ${{ vars.EMOTIS_API_URL }} # empty until a backend is hosted
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: frontend/dist
-
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+      - run: cp docs/moved/index.html docs/moved/404.html # old links such as /history show the page too
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/moved
       - id: deployment
         uses: actions/deploy-pages@v5

@@ -1,5 +1,14 @@
-# Runs the backend on Render's free plan. The website stays on GitHub Pages. See "Hosting on Render" in backend/README.md.
+# Runs EMOTIS on Render: a database, the backend and the website. The steps are in docs/deployment.md.
 # yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+databases:
+  - name: emotis-db
+    # Free databases stop working 30 days after they are made, and are deleted 14 days later. They have no backups.
+    # Choose a paid plan before real people rely on their accounts.
+    plan: free
+    region: singapore # the backend can only reach it in the same region
+    postgresMajorVersion: "18"
+    ipAllowList: [] # only the backend can connect, nobody on the internet
+
 services:
   - type: web
     name: emotis-api
@@ -11,22 +20,66 @@ services:
     buildFilter:
       paths:
         - backend/app/**
+        - backend/migrations/**
+        - backend/alembic.ini
         - backend/requirements.txt
         - ml/**/*.py
         - models/**
         - requirements.txt
         - render.yaml
     buildCommand: python -m pip install -r backend/requirements.txt
-    # Render fills in RENDER_EXTERNAL_HOSTNAME and PORT. Two parts matter for the rate limit: one worker, because the
-    # counts are kept in its memory, and --no-proxy-headers, because clients could otherwise make up their address.
+    # The database is updated first, because the free plan has no separate step for that. If it fails, the server does
+    # not start and the version before stays online. Render fills in RENDER_EXTERNAL_HOSTNAME and PORT. Two parts matter
+    # for the rate limit: one worker, because the counts are kept in its memory, and --no-proxy-headers, because clients
+    # could otherwise make up their address.
     startCommand: >-
+      python -m alembic -c backend/alembic.ini upgrade head &&
       EMOTIS_ALLOWED_HOSTS="$RENDER_EXTERNAL_HOSTNAME"
       python -m uvicorn backend.app.main:app --host 0.0.0.0 --port "$PORT" --workers 1 --no-proxy-headers
     healthCheckPath: /api/health
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8 # the version the backend was tested with; Render's default is newer
+      - key: DATABASE_URL
+        fromDatabase:
+          name: emotis-db
+          property: connectionString
+      - key: EMOTIS_JWT_SECRET
+        generateValue: true # made once by Render and kept
       - key: EMOTIS_ALLOWED_ORIGINS
-        value: https://25ad144-shelly.github.io
+        value: https://emotis-web.onrender.com # the website below; must match its real address exactly
+      - key: EMOTIS_COOKIE_SECURE
+        value: "true"
       - key: EMOTIS_TRUSTED_PROXIES
-        value: "0" # change only after the two checks under "Rate limit" in backend/README.md
+        value: "0" # see "Rate limit" in backend/README.md before changing this
+
+  # The website and the backend must share one address, or browsers may refuse the login cookie. So the website passes
+  # everything under /api/ on to the backend.
+  - type: web
+    name: emotis-web
+    runtime: static
+    branch: development
+    autoDeployTrigger: checksPass
+    rootDir: frontend
+    buildCommand: npm ci --include=dev && npm run build:hosted
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+    routes: # the first match counts
+      - type: rewrite
+        source: /api/*
+        destination: https://emotis-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer

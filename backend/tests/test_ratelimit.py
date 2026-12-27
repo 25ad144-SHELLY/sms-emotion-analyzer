@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from backend.app.config import Settings
 from backend.app.main import create_app
 from backend.app.ratelimit import WINDOW_SECONDS, RateLimiter, client_key, parse_ip
+from helpers import without_accounts
 
 LOCAL = "http://127.0.0.1"
 ORIGIN = "https://site.test"
@@ -30,7 +31,7 @@ def clock(monkeypatch):
 
 def serve(ip="203.0.113.1", **settings):
     settings = {"rate_limit": 3, "batch_rate_limit": 2} | settings
-    return TestClient(create_app(Settings(**settings)), base_url=LOCAL, client=(ip, 5000))
+    return TestClient(without_accounts(create_app(Settings(**settings))), base_url=LOCAL, client=(ip, 5000))
 
 
 def predict(client, **headers):

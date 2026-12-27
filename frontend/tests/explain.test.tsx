@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, test, vi } from 'vitest'
-import { App } from '../src/App'
+import { App } from './signedIn'
 import { EMOTIONS, type Explanation } from '../src/api/types'
 import { ContributionTooltip } from '../src/components/charts/ContributionChart'
 import { breakdown, strongest } from '../src/lib/contributions'
@@ -10,6 +10,8 @@ import { formatContribution } from '../src/lib/text'
 // Unedited replies from the real /api/explain endpoint, for made-up messages.
 import replies from './explain-replies.json'
 import { happy, healthy, json } from './fixtures'
+
+vi.mock('../src/api/history', () => import('./noHistory'))
 
 const real = replies as unknown as Record<keyof typeof replies, Explanation>
 
@@ -50,7 +52,7 @@ describe('breakdown', () => {
 
   test('the chart takes the strongest terms in either direction', () => {
     const items = strongest(breakdown(real.nervous, 'fear'), 3)
-    expect(items.map((i) => i.term)).toEqual(['nervous', 'feel nervous', 'feel'])
+    expect(items.map((i) => i.term)).toEqual(['nervous', 'but', 'tomorrow'])
   })
 })
 
@@ -65,11 +67,11 @@ test('shows the real contributions, intercept and final score', async () => {
   const term = (name: string) => real.nervous.terms.find((t) => t.term === name)!
   const row = (name: string) => [name, term(name).tfidf.toFixed(4), formatContribution(term(name).contributions.fear)]
   expect(table()).toEqual({
-    'Raise the fear score': [row('nervous'), row('feel nervous'), row('tomorrow')],
-    'Lower the fear score': [row('feel'), row('excited')],
+    'Raise the fear score': [row('nervous'), row('but')],
+    'Lower the fear score': [row('tomorrow'), row('excited'), row('feel'), row('i'), row('about')],
   })
-  expect(sumRow('Starting score')).toBe('−0.7347')
-  expect(sumRow('Final model score')).toBe('+1.5606')
+  expect(sumRow('Starting score')).toBe('−0.9200')
+  expect(sumRow('Final model score')).toBe('+0.8156')
 })
 
 test('switches to another emotion', async () => {
@@ -82,26 +84,33 @@ test('switches to another emotion', async () => {
 })
 
 test('says so when no word lowers the score, and keeps the negation warning', async () => {
-  await explainMessage(real.negatedReply)
+  const terms = real.negatedReply.terms.filter((t) => t.contributions.joy > 0)
+  await explainMessage({ ...real.negatedReply, terms })
   expect(table()['Lower the joy score']).toEqual([['No words lower the joy score.']])
   expect(screen.getByText('May be reversed')).toBeVisible()
   expect(screen.getByText('A key word may be negated')).toBeVisible()
 })
 
 test('an uncertain result is marked as a guess', async () => {
-  await explainMessage(real.newJob)
+  await explainMessage(real.thanks)
   expect(screen.getByText('Uncertain')).toBeVisible()
   expect(screen.getByText('Too close to call')).toBeVisible()
 })
 
-test('unknown words are listed, with no invented contributions', async () => {
-  await explainMessage(real.unknownReply)
+test('without anything the model can use, no contributions are invented', async () => {
+  await explainMessage(real.emojiReply)
   expect(screen.getByText('No familiar words')).toBeVisible()
   expect(screen.queryByRole('table')).toBeNull()
   expect(screen.getByText(/no contributions to show/)).toBeVisible()
+  expect(sumRow('Final model score')).toBe(sumRow('Starting score'))
+})
+
+test('unknown words are listed, and the small effect of their letters is shown', async () => {
+  await explainMessage(real.unknownReply)
+  expect(screen.getByText('No familiar words')).toBeVisible()
+  expect(screen.getByRole('table')).toHaveTextContent('qwerty')
   expect(screen.getByText('asdfgh', { selector: 'li' })).toBeVisible()
   expect(screen.getByText('qwerty', { selector: 'li' })).toBeVisible()
-  expect(sumRow('Final model score')).toBe(sumRow('Starting score'))
 })
 
 test('explains how to read the numbers', async () => {

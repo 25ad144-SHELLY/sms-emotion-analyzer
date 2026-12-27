@@ -2,13 +2,15 @@ import { ArrowRight, FileSpreadsheet, FlaskConical, MessageSquareText } from 'lu
 import { lazy, Suspense, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { EmotionBars } from '../components/charts/EmotionBars'
+import { HistoryStatus } from '../components/history/HistoryStatus'
 import { type Dates, PeriodPicker } from '../components/dashboard/PeriodPicker'
 import { PageHeader } from '../components/layout/PageHeader'
 import { EmotionTag } from '../components/results/ResultTable'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { Notice } from '../components/ui/Notice'
-import { useHistory } from '../lib/history'
+import type { HistoryState } from '../hooks/useHistory'
+import { readOldHistory } from '../lib/oldHistory'
 import { allTime, customRange, lastDays, type Period, toField, within } from '../lib/period'
 import { sampleHistory } from '../lib/sampleHistory'
 import { activity, emotionMix, type Scope, totals } from '../lib/summary'
@@ -21,12 +23,21 @@ const SCOPES: { value: Scope; label: string }[] = [
 const ActivityChart = lazy(() => import('../components/charts/ActivityChart').then((m) => ({ default: m.ActivityChart })))
 const LINK = 'inline-flex min-h-6 items-center gap-1.5 text-sm font-medium text-soft underline-offset-4 hover:text-ink hover:underline'
 
-export function Dashboard() {
-  const saved = useHistory()
+export function Dashboard({ history: state }: { history: HistoryState }) {
+  const { saved } = state
+  const [hasOld] = useState(() => readOldHistory() !== null)
   const [scope, setScope] = useState<Scope>('all')
   const [period, setPeriod] = useState<Period>('all')
   const [dates, setDates] = useState<Dates>(() => ({ from: toField(lastDays(30).from), to: toField(new Date()) }))
   const periodBox = useRef<HTMLSelectElement>(null)
+  if (!saved) { // no sample data here: it would look as if the history were empty
+    return (
+      <>
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-5"><PageHeader title="Dashboard">Based on what is saved in your history.</PageHeader></div>
+        <div className="mt-6"><HistoryStatus history={state} /></div>
+      </>
+    )
+  }
   const isSample = saved.messages.length + saved.files.length === 0
   const everything = isSample ? sampleHistory() : saved
   const range = period === 'all' ? allTime(everything) : period === 'custom' ? customRange(dates.from, dates.to) : lastDays(Number(period))
@@ -65,6 +76,7 @@ export function Dashboard() {
       <div className="mt-6"><PeriodPicker ref={periodBox} period={period} dates={dates} onPeriod={setPeriod} onDates={setDates} /></div>
 
       <div className="mt-6 space-y-6">
+        <HistoryStatus history={state} />
         {isSample && (
           <section aria-label="Sample data" className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-warm bg-warm/15 p-5">
             <FlaskConical className="size-5 shrink-0 text-accent" aria-hidden />
@@ -73,6 +85,11 @@ export function Dashboard() {
               <p className="mt-0.5 text-sm text-soft">
                 These numbers are made up. {saved.saving ? 'Your own replace them after your first analysis.' : 'Turn on saving in History to see your own.'}
               </p>
+              {hasOld && (
+                <p className="mt-2 text-sm text-soft">
+                  This browser still has results from before there were accounts. <Link to="/history" className="font-medium underline underline-offset-4 hover:text-ink">Add them in History</Link>
+                </p>
+              )}
             </div>
             <Link to={saved.saving ? '/analyze' : '/history'} className={LINK}>
               {saved.saving ? 'Analyze a message' : 'Open History'} <ArrowRight className="size-4" aria-hidden />

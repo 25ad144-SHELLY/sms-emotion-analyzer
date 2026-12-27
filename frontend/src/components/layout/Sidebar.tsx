@@ -1,6 +1,8 @@
 import { AudioWaveform, FileSpreadsheet, History, House, LayoutDashboard, type LucideIcon, MessageSquareText, Network } from 'lucide-react'
 import { NavLink } from 'react-router'
+import type { Account } from '../../api/types'
 import type { HealthState } from '../../hooks/useHealth'
+import { AccountBox } from './AccountBox'
 import { StatusBadge } from './StatusBadge'
 
 const ITEMS: { label: string; icon: LucideIcon; to: string }[] = [
@@ -24,9 +26,16 @@ export function Logo() {
   )
 }
 
-export function Sidebar({ health, onNavigate }: { health: HealthState & { recheck: () => void }; onNavigate: () => void }) {
+interface Props {
+  health: HealthState & { recheck: () => void }
+  account: Account
+  onLogOut: () => Promise<void>
+  onNavigate: () => void
+}
+
+export function Sidebar({ health, account, onLogOut, onNavigate }: Props) {
   return (
-    <div className="flex h-full flex-col px-4 py-6">
+    <div className="flex h-full flex-col overflow-y-auto px-4 py-6">
       <div className="px-2"><Logo /></div>
       <nav aria-label="Main" className="mt-9">
         <ul className="space-y-1">
@@ -44,7 +53,10 @@ export function Sidebar({ health, onNavigate }: { health: HealthState & { rechec
           ))}
         </ul>
       </nav>
-      <div className="mt-auto pt-6"><StatusBadge {...health} /></div>
+      <div className="mt-auto space-y-3 pt-6">
+        <AccountBox account={account} onLogOut={onLogOut} />
+        <StatusBadge {...health} />
+      </div>
     </div>
   )
 }

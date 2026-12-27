@@ -11,11 +11,11 @@ export function Calculation({ parts, emotion }: { parts: Breakdown; emotion: str
       <dl className="space-y-4">
         <div>
           <dt className="font-medium text-ink">TF-IDF weight</dt>
-          <dd className="mt-1">How much a word stands out in this message. Words that are rare in the training messages weigh more.</dd>
+          <dd className="mt-1">How much a word stands out in this message, counting its letters and the pairs it forms with its neighbours. What is rare in the training messages weighs more.</dd>
         </div>
         <div>
           <dt className="font-medium text-ink">Coefficient</dt>
-          <dd className="mt-1">What the model learned about the word for one emotion. It stays the same for every message.</dd>
+          <dd className="mt-1">What the model learned about those parts for one emotion, as an average. A word’s neighbours can change it a little.</dd>
         </div>
       </dl>
       {example ? (

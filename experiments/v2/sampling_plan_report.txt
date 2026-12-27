@@ -1,0 +1,85 @@
+EMOTIS V2 100K sampling feasibility and plan
+==============================================
+Source data: experiments\v2\raw\text.csv (416,809 rows)
+This report is an audit and proposal only. It does not create or modify a sampled dataset.
+
+1. Label-map verification
+--------------------------
+The Hugging Face dataset card for dair-ai/emotion states that the data contains six English Twitter emotion classes and gives these label IDs:
+https://huggingface.co/datasets/dair-ai/emotion
+  0 sadness; 1 joy; 2 love; 3 anger; 4 fear; 5 surprise.
+This agrees with the local V1 LABEL_MAP in ml/preprocessing/preprocess.py. The card says the unsplit configuration contains 416,809 examples and limits use to educational and research purposes; check applicable terms before redistribution.
+
+2. Candidate-pool rules and counts
+----------------------------------
+Original rows: 416,809
+Normalized message groups: 393,822
+Conflicting groups excluded in full: 22,295
+Rows belonging to those conflicting groups: 44,650
+Unique, non-conflicting normalized messages before V1 overlap removal: 371,527
+This retains exactly one candidate per normalized message and its single observed label. Empty messages or unknown labels, if any, are not eligible.
+
+3. V1 overlap audit (raw split files)
+------------------------------------
+V1 training: 16,000 rows; 15,969 distinct non-empty exact texts; 15,969 distinct normalized texts.
+  V2 clean candidates matching this V1 split after normalization: 14,307 unique messages.
+  V1 label distribution: sadness 4,666, joy 5,362, love 1,304, anger 2,159, fear 1,937, surprise 572
+V1 validation: 2,000 rows; 1,998 distinct non-empty exact texts; 1,998 distinct normalized texts.
+  V2 clean candidates matching this V1 split after normalization: 1,795 unique messages.
+  V1 label distribution: sadness 550, joy 704, love 178, anger 275, fear 212, surprise 81
+V1 test: 2,000 rows; 2,000 distinct non-empty exact texts; 2,000 distinct normalized texts.
+  V2 clean candidates matching this V1 split after normalization: 1,771 unique messages.
+  V1 label distribution: sadness 581, joy 695, love 159, anger 275, fear 224, surprise 66
+Combined V1 raw rows: 20,000.
+V2 clean candidate messages with exact-text overlap in any V1 split: 17,873.
+V2 clean candidate messages with normalized overlap in any V1 split: 17,873.
+Per-split overlap counts can include the same V2 candidate more than once if it appears in multiple V1 splits; the combined count is unique.
+V1 split-to-split normalized overlap:
+  training vs validation: 5 normalized shared messages
+  training vs test: 11 normalized shared messages
+  validation vs test: 3 normalized shared messages
+
+4. Class capacity after conflict and V1-overlap exclusion
+---------------------------------------------------------
+Unique candidates remaining after excluding all normalized V1 overlap: 353,654.
+Candidate counts by verified emotion:
+  sadness: 110,479 available; 31,239 proposed for 100K.
+  joy: 123,138 available; 34,819 proposed for 100K.
+  love: 23,221 available; 6,566 proposed for 100K.
+  anger: 49,851 available; 14,096 proposed for 100K.
+  fear: 37,625 available; 10,639 proposed for 100K.
+  surprise: 9,340 available; 2,641 proposed for 100K.
+Feasibility: YES — each proposed class allocation is within the available non-overlapping candidate count.
+
+5. Proposed 80K/10K/10K split allocation
+---------------------------------------
+Recommend proportional stratification on the non-overlapping candidate pool (preserves its natural class proportions), largest-remainder rounding to exactly 100,000, then stratified selection without replacement.
+Counts by class for a proportional 100K sample and each split:
+  emotion           100K     train   validation      test
+  sadness         31,239    24,991        3,124     3,124
+  joy             34,819    27,855        3,482     3,482
+  love             6,566     5,253          657       656
+  anger           14,096    11,277        1,409     1,410
+  fear            10,639     8,511        1,064     1,064
+  surprise         2,641     2,113          264       264
+The 10K validation and test rows are separate and are not used to fit the model. Split rows must be selected from distinct canonical message keys.
+
+6. Recommended creation procedure (pending approval)
+-------------------------------------------------
+1. Read the source without changing it; validate text/label fields and the expected six label IDs.
+2. Canonicalize messages only for grouping (casefold and collapse whitespace); preserve original message text in the eventual output.
+3. Exclude every canonical group containing more than one distinct label, including all its source rows.
+4. Exclude groups with missing/unknown labels or empty canonical text.
+5. Keep one record per remaining canonical key.
+6. Exclude all candidates matching any V1 raw training, validation, or test text under the same canonicalization. This conservative choice protects comparisons against every V1 split.
+7. Randomly select 100,000 candidates without replacement, stratified proportionally by label, using a recorded fixed seed (for example, 42); use largest-remainder rounding for exact row totals.
+8. Assign the selected unique keys to train/validation/test in an 80,000/10,000/10,000 stratified allocation; verify no key overlap across splits and report actual class counts.
+9. Keep the eventual V2 outputs and audit artifacts under experiments/v2/; do not alter V1 files.
+
+7. Limitations and interpretation
+-----------------------------------
+The supplied 416,809-row source is the unsplit dair-ai/emotion corpus, not a separate SMS collection. The dataset card describes English Twitter messages, so results may not transfer to SMS language or deployment data.
+A label conflict exists even for identical text in this corpus. Dropping all conflicting groups removes ambiguous supervision but also removes potentially useful or minority-class examples.
+Excluding normalized overlap with every V1 split improves the independence of comparisons, but removes known examples and may slightly change class proportions. Recheck feasibility after every approved filtering rule.
+Proportional stratification preserves source prevalence; it does not balance Love or Surprise. Oversampling duplicate texts is not recommended for the dataset files because it creates leakage. Training-time class weighting can be considered later, separately.
+This file records the proposal. The approved sample creation and its validation are documented separately in experiments/v2/sampling_execution_report.txt.
