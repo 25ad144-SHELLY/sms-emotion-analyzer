@@ -2,14 +2,17 @@
 
 A web app for exploring the emotion in short English messages. It shows the answers of the EMOTIS backend; it makes no predictions of its own.
 
+Everything except the welcome, login and signup pages needs an account.
+
 | Page | What it does |
 |---|---|
+| Welcome, Log in, Create an account | What visitors see. There is no way to reset a forgotten password yet. |
 | Home | A quick, playful start: type a message or tap an emotion, and a face reacts. Nothing tried here is saved. |
-| Dashboard | Totals, each emotion's share and activity from your history, for any period, from single messages, batch files or both. Shows labelled sample data until you have some. |
+| Dashboard | Totals, each emotion's share and activity from your saved history, for any period, from single messages, batch files or both. Shows labelled sample data until you have some. |
 | Analyzer | The main emotion in one message, how clear the result is, and all six scores |
 | Explain | How much each word raised or lowered a score |
 | Batch | Analyzes a CSV file of up to 5,000 rows, with progress, cancel, status filters, and downloads of the results and a summary |
-| History | Earlier results, saved only in your browser, with search, filters and sorting |
+| History | Results saved in your account, with search, filters and sorting |
 
 ## Run it
 You need Node.js 24 and the backend's Python environment. Each command needs its own terminal.
@@ -17,7 +20,7 @@ You need Node.js 24 and the backend's Python environment. Each command needs its
 Start the backend from the repository root:
 
 ```powershell
-.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --env-file .env
 ```
 
 Start the frontend from this folder, then open http://127.0.0.1:5173:
@@ -34,10 +37,11 @@ Requests to `/api` are forwarded to the backend. Set `EMOTIS_API_URL` first if i
 | `npm test` | Tests, with made-up messages and no backend |
 | `npm run typecheck` and `npm run lint` | Type and code checks |
 | `npm run build` | Production build in `dist/` |
-| `npm run build:pages` | The same for GitHub Pages, under `/sms-emotion-analyzer/` |
+| `npm run build:hosted` | The build for Render. It waits for a sleeping backend and shows the privacy note. |
+| `npm run build:pages` | A build for GitHub Pages, under `/sms-emotion-analyzer/`. No longer published, because logging in cannot work there. |
 | `npm run preview` | Serves that build at http://127.0.0.1:4173 |
 
-To host the build elsewhere, the server must forward `/api` to the backend and return `index.html` for unknown paths.
+To host it elsewhere, use `build:hosted`. The server must forward `/api` to the backend and return `index.html` for unknown paths.
 
 ## CSV files
 - Save the file as UTF-8. In Excel, choose "CSV UTF-8".
@@ -49,18 +53,23 @@ To host the build elsewhere, the server must forward `/api` to the backend and r
 ## Privacy
 - When the backend is hosted online, every page where messages are entered says that they are sent to a server and asks people to leave out private details.
 - Messages go only to the backend, never into the page address or the browser's navigation history. After a reload, the Explain page therefore starts empty.
-- History is readable text in this browser's `localStorage`: the latest 200 Analyzer messages, and names and totals for the latest 50 files. Messages from files are never saved.
+- The session is in a cookie that the page's code cannot read. Passwords are never stored in the browser.
+- History is kept in your account on the backend, not in the browser: the latest 200 Analyzer messages, and names and totals for the latest 50 files. Messages from files are never saved. Other users cannot see it, but whoever runs the backend can.
+- A message counts as sent once you choose Analyze. Choosing Clear before the answer arrives may not stop it from being saved.
+- Older versions kept results in this browser's `localStorage`. If some are left, the History page offers to add them to your account or to delete them. It does neither by itself.
 - A message is kept once. Analyzing it again replaces its older entry. A file is replaced only if its name and totals are the same.
-- Saving is on by default. It can be turned off or cleared on the History page.
+- Saving is on by default. It can be turned off, and the history cleared, on the History page.
 
 ## Limits of the model
 - It always picks one of six emotions, because it has no neutral option.
-- It ignores emoji and words like "not", so "not happy" scores the same as "happy". The app marks such results "May be reversed".
+- It ignores emoji and often misreads words like "not", so "not happy" can still give joy. The app marks such results "May be reversed".
 - Scores and margins are not probabilities.
 
 ## If something goes wrong
 | You see | Try |
 |---|---|
+| "Accounts aren’t available right now" | Start PostgreSQL and check the settings in `.env` |
+| "This address isn’t allowed" | Add the website's address to `EMOTIS_ALLOWED_ORIGINS` |
 | "Backend offline" | Start the backend, then choose "Check again" |
 | "Model not loaded" | Check the backend log, then restart it |
 | "The backend’s answer wasn’t understood" | Update the website and the backend to the same version, then restart both |
@@ -73,7 +82,7 @@ React, TypeScript, Vite, Tailwind CSS and Recharts.
 |---|---|
 | `src/api` | Backend calls, checks of the replies, and types that mirror `backend/app/schemas.py` |
 | `src/lib` | CSV, history, totals and formatting, without any interface code |
-| `src/hooks` | Requests, batch runs, backend status and focus |
+| `src/hooks` | Login state, requests, batch runs, backend status and focus |
 | `src/components`, `src/pages` | The interface |
 | `tests` | Tests. `explain-replies.json` holds real backend replies to made-up messages. |
 

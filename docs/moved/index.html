@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Shown at the old GitHub Pages address. Results saved there can only be reached from that address. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EMOTIS has moved</title>
+    <style>
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #f1f5f1; color: #14211b; font: 1rem/1.6 system-ui, sans-serif; }
+      main { max-width: 34rem; padding: 2rem 1.25rem; }
+      h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
+      a.go { display: inline-block; margin: 1rem 0; padding: .75rem 1.25rem; border-radius: .75rem; background: #0f6b54; color: #fff; font-weight: 600; text-decoration: none; }
+      section { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #ccd8d0; }
+      h2 { font-size: 1.1rem; margin: 0; }
+      button { margin: 0 .5rem .5rem 0; padding: .6rem 1rem; border: 1px solid #7d8f85; border-radius: .6rem; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>EMOTIS has moved</h1>
+      <p>It now has accounts, and your results are saved in yours.</p>
+      <a class="go" href="https://emotis-web.onrender.com/">Open the new EMOTIS</a>
+      <section id="old" hidden>
+        <h2>Your older results are still in this browser</h2>
+        <p id="status" role="status">The new website can’t reach them. You can keep a copy as a file, and delete them here.</p>
+        <button id="save" type="button">Download them</button>
+        <button id="delete" type="button">Delete them</button>
+      </section>
+    </main>
+    <script>
+      const KEY = 'emotis.history'
+      const status = document.getElementById('status')
+      let old = null
+      try {
+        old = JSON.parse(localStorage.getItem(KEY))
+      } catch { /* damaged or blocked: nothing to offer */ }
+      const messages = Array.isArray(old?.messages) ? old.messages : []
+      const files = Array.isArray(old?.files) ? old.files : []
+      document.getElementById('old').hidden = messages.length + files.length === 0
+
+      document.getElementById('save').onclick = () => {
+        // A spreadsheet could run text that starts like a formula, so that gets an apostrophe in front.
+        const cell = (v) => `"${String(v ?? '').replace(/^(?=[\s]*[=+\-@])/, "'").replaceAll('"', '""')}"`
+        const day = (at) => (Number.isFinite(at) && Math.abs(at) < 8e15 ? new Date(at).toISOString() : '')
+        const rows = [['saved', 'text', 'emotion', 'status'], ...messages.map((m) => [day(m?.at), m?.text, m?.emotion, m?.trust])]
+        for (const f of files) {
+          const totals = Object.entries(f?.emotions ?? {}).map(([emotion, t]) => `${emotion} ${t?.count}`).join(', ')
+          rows.push([day(f?.at), `File: ${f?.name}`, totals, ''])
+        }
+        const link = document.createElement('a')
+        link.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }))
+        link.download = 'emotis-results.csv'
+        link.click()
+        setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
+      }
+      document.getElementById('delete').onclick = () => {
+        if (!confirm('Delete your older results from this browser? This can’t be undone.')) return
+        localStorage.removeItem(KEY)
+        status.textContent = 'Deleted.'
+        for (const button of document.querySelectorAll('#old button')) button.remove()
+      }
+    </script>
+  </body>
+</html>

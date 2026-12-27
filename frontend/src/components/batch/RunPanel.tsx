@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { API_URL } from '../../api/address'
+import { HOSTED } from '../../api/address'
 import { type ApiError, duration } from '../../api/client'
 import { useFocusFallback } from '../../hooks/useFocusFallback'
 import type { BatchState } from '../../hooks/useBatch'
@@ -9,7 +9,7 @@ import { ErrorNotice } from '../ui/ErrorNotice'
 const n = (value: number) => value.toLocaleString('en')
 
 function helpFor(error: ApiError): string | undefined {
-  if (error.kind === 'offline') return `${API_URL ? 'Wait a minute' : 'Start it from the project folder'}, then continue. Finished results are kept.`
+  if (error.kind === 'offline') return `${HOSTED ? 'Wait a minute' : 'Start it from the project folder'}, then continue. Finished results are kept.`
   if (error.kind === 'rate_limited') return `The backend is still too busy. Wait ${duration(error.retryAfter)}, then continue. Finished results are kept.`
 }
 

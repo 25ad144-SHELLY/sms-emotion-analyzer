@@ -128,8 +128,8 @@ def emoji_results(runs) -> dict:
 
 
 def probe_results() -> tuple[dict, list]:
-    service = EmotionService(Settings())
-    known = Known(service.vectorizer)
+    service = EmotionService(Settings(model="v1"))
+    known = Known(service.model.vectorizer)
     say = lambda p: p["emotion"] if p["status"] == "confident" else "unsure"  # noqa: E731
 
     def ask(rule: str, text: str) -> str:
@@ -181,8 +181,8 @@ def decide(table, gains, nat, emoji, probes) -> dict:
 
 def validation(chosen: list[str]) -> dict:
     """The saved model on validation rows, once, for qualified rules only."""
-    service = EmotionService(Settings())
-    vec, clf = service.vectorizer, service.classifier
+    service = EmotionService(Settings(model="v1"))
+    vec, clf = service.model.vectorizer, service.model.classifier
     texts, y = load_split("validation")
     known = Known(vec)
     out = {}

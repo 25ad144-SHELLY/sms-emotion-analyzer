@@ -7,6 +7,7 @@ import { PageHeader } from '../components/layout/PageHeader'
 import { ResultTable } from '../components/results/ResultTable'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
+import { Notice } from '../components/ui/Notice'
 import { PrivacyNote } from '../components/ui/PrivacyNote'
 import { useFocusFallback } from '../hooks/useFocusFallback'
 import type { BatchState } from '../hooks/useBatch'
@@ -15,7 +16,7 @@ import { trustOf } from '../lib/emotions'
 import { buildReport } from '../lib/report'
 
 export function Batch({ batch }: { batch: BatchState }) {
-  const { source, names, rows, run } = batch
+  const { source, names, rows, run, unsaved } = batch
   useFocusFallback(source, () => document.getElementById(source ? 'file-name' : 'page-title'))
   const skipped = rows.flatMap((r) => {
     const reason = r.problem ?? run.rejected.get(r.row)
@@ -50,6 +51,12 @@ export function Batch({ batch }: { batch: BatchState }) {
           <>
             <FileSetup key={source.name} batch={batch} />
             <RunPanel batch={batch} />
+            {unsaved && (
+              <Notice title="This file is not in your history">
+                <p className="mt-1 text-sm text-soft">The results below are complete, but saving the totals failed. {unsaved.error.message}</p>
+                <Button className="mt-3" onClick={unsaved.again}>Save again</Button>
+              </Notice>
+            )}
             {run.results.size > 0 && (
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                 <Button kind={run.state === 'done' ? 'primary' : 'secondary'} disabled={run.state === 'running'} onClick={save}><Download className="size-4" aria-hidden /> Download results</Button>

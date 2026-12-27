@@ -11,10 +11,14 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import OperationalError, TimeoutError as PoolTimeout
 from starlette.exceptions import HTTPException
 
+from backend.app.accounts import Accounts
+from backend.app.auth_routes import router as auth_router
 from backend.app.config import Settings
 from backend.app.guard import RequestGuard
+from backend.app.history_routes import router as history_router
 from backend.app.ratelimit import RateLimit, RateLimiter
 from backend.app.routes import router
 from backend.app.service import EmotionService
@@ -40,7 +44,8 @@ def describe(err: dict[str, Any]) -> str:
         return "The body contains an unknown field."
     where = ""
     for part in err["loc"][1:]:
-        where += f"[{part}]" if isinstance(part, int) else str(part)
+        where += f"[{part}]" if isinstance(part, int) else f".{part}"
+    where = where.removeprefix(".")
     message = "contains invalid Unicode" if err["type"] == "string_unicode" else err["msg"].removeprefix("Value error, ")
     return f"{where or 'body'}: {message}"
 
@@ -50,15 +55,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        if settings.accounts_required or settings.database_url:
+            app.state.accounts = Accounts(settings)
         try:
             app.state.service = EmotionService(settings)
         except Exception as exc:  # stay up, so that /api/health can report the problem
             logger.error("Model not loaded: %s: %s", type(exc).__name__, exc)
         yield
+        if app.state.accounts is not None:
+            app.state.accounts.engine.dispose()
 
     app = FastAPI(title="EMOTIS API", version="0.1.0", description=DESCRIPTION, lifespan=lifespan)
-    app.state.service = None
+    app.state.settings = settings
+    app.state.service = app.state.accounts = None
     app.include_router(router)
+    app.include_router(auth_router)
+    app.include_router(history_router)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_input(_: Request, exc: RequestValidationError) -> JSONResponse:
@@ -66,23 +78,37 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(HTTPException)
     async def http_error(_: Request, exc: HTTPException) -> JSONResponse:
-        return error(exc.status_code, CODES.get(exc.status_code, "http_error"), str(exc.detail), exc.headers)
+        return error(exc.status_code, getattr(exc, "code", None) or CODES.get(exc.status_code, "http_error"),
+                     str(exc.detail), exc.headers)
+
+    @app.exception_handler(OperationalError)
+    @app.exception_handler(PoolTimeout)
+    async def database_down(request: Request, exc: Exception) -> JSONResponse:
+        logger.error("Database not reachable: %s in %s", type(exc).__name__, request.url.path)
+        return error(503, "database_unavailable", "The database is not reachable. Try again in a moment.")
 
     @app.middleware("http")
-    async def hide_unexpected_errors(request: Request, call_next: Any) -> Any:
+    async def finish_reply(request: Request, call_next: Any) -> Any:
         # Only the error type is logged, because its text could contain the message.
         try:
-            return await call_next(request)
+            response = await call_next(request)
         except Exception as exc:
             logger.error("%s in %s", type(exc).__name__, request.url.path)
-            return error(500, "internal_error", "Something went wrong.")
+            response = error(500, "internal_error", "Something went wrong.")
+        # The website's host passes replies on. A copy kept there or in the browser could reach another user.
+        response.headers["Cache-Control"] = "no-store"
+        return response
 
     app.add_middleware(RequestGuard, allowed_hosts=settings.allowed_hosts, error=error)
     limiters = {}
     if settings.rate_limit:
         limiters["/api/predict"] = limiters["/api/explain"] = RateLimiter(settings.rate_limit)
     if settings.batch_rate_limit:
-        limiters["/api/batch-predict"] = RateLimiter(settings.batch_rate_limit)
+        limiters["/api/batch-predict"] = limiters["/api/history/import"] = RateLimiter(settings.batch_rate_limit)
+    if settings.signup_rate_limit:
+        limiters["/api/auth/signup"] = RateLimiter(settings.signup_rate_limit)
+    if settings.login_rate_limit:
+        limiters["/api/auth/login"] = RateLimiter(settings.login_rate_limit)
     app.add_middleware(RateLimit, limiters=limiters, trusted_proxies=settings.trusted_proxies, error=error)
     # Added last, so it runs first: it answers OPTIONS itself and adds its headers to every refusal below it.
     if settings.allowed_origins:

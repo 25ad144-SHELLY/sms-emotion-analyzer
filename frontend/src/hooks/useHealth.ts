@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { API_URL } from '../api/address'
+import { HOSTED } from '../api/address'
 import { ApiError, getHealth } from '../api/client'
 import type { Health } from '../api/types'
 
@@ -23,7 +23,7 @@ export function useHealth(): HealthState & { recheck: () => void } {
     let gaveUp = false // once it is known to be offline, later checks do not claim it is waking up
     const check = async () => {
       slow = setTimeout(() => {
-        if (API_URL && !gaveUp) setValue({ state: 'waking', health: null })
+        if (HOSTED && !gaveUp) setValue({ state: 'waking', health: null })
       }, SLOW_MS)
       try {
         const health = await getHealth(controller.signal)

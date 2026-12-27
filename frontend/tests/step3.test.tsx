@@ -2,11 +2,12 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { expect, test, vi } from 'vitest'
-import { App } from '../src/App'
+import { App } from './signedIn'
 import type { Explanation } from '../src/api/types'
-import { setSaving } from '../src/lib/history'
 import replies from './explain-replies.json'
 import { happy, healthy, json } from './fixtures'
+
+vi.mock('../src/api/history', () => import('./noHistory'))
 
 const real = replies as unknown as Record<keyof typeof replies, Explanation>
 const box = () => screen.getByLabelText('Message')
@@ -33,7 +34,7 @@ test.each([
   expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull()
 })
 
-test('Clear cancels a message that is still being analyzed, and nothing is saved', async () => {
+test('Clear cancels a message that is still being analyzed, and its answer is not shown', async () => {
   let finish: (r: Response) => void = () => {}
   const user = open('/analyze', real.nervous, () => new Promise((resolve) => { finish = resolve }))
   await user.type(box(), 'hello')
@@ -42,15 +43,6 @@ test('Clear cancels a message that is still being analyzed, and nothing is saved
   finish(json(happy))
   await new Promise((r) => setTimeout(r, 20))
   expect(screen.getByText('Your result will appear here')).toBeVisible()
-  expect(localStorage.getItem('emotis.history') ?? '').not.toContain('hello')
-})
-
-test('the Analyzer says that messages are saved before anything is sent', async () => {
-  open('/analyze')
-  expect(screen.getByText(/saved in this browser only/)).toBeVisible()
-  setSaving(false)
-  expect(await screen.findByText(/Saving is off/)).toBeVisible()
-  setSaving(true)
 })
 
 /** The highlighted words as [text, effect]. */
@@ -66,16 +58,18 @@ async function explain(data: Explanation) {
 
 test('highlights words by their effect on the chosen emotion', async () => {
   const user = await explain(real.nervous)
-  expect(marks()).toEqual([['feel', 'raises'], ['nervous', 'raises'], ['excited', 'lowers'], ['tomorrow', 'raises']])
-  expect(document.querySelectorAll('mark')[1]).toHaveAttribute('title', expect.stringContaining('nervous: +1.4274'))
-  // "tomorrow" adds only 0.02, so it is underlined but not filled.
-  expect([...document.querySelectorAll('mark')].map((m) => !m.className.includes('bg-transparent'))).toEqual([true, true, false, false])
+  expect(marks()).toEqual([
+    ['I', 'lowers'], ['feel', 'lowers'], ['nervous', 'raises'], ['but', 'raises'], ['excited', 'lowers'], ['about', 'lowers'], ['tomorrow', 'lowers'],
+  ])
+  expect(document.querySelectorAll('mark')[2]).toHaveAttribute('title', expect.stringContaining('nervous: +2.0109'))
+  // "feel" changes only 0.02, so it is underlined but not filled.
+  expect([...document.querySelectorAll('mark')].map((m) => !m.className.includes('bg-transparent'))).toEqual([false, false, true, true, false, false, true])
   await user.click(screen.getByRole('button', { name: 'Joy' }))
   expect(marks().find(([word]) => word === 'excited')).toEqual(['excited', 'raises'])
 })
 
 test('highlights nothing when the model knows no words', async () => {
-  await explain(real.unknownReply)
+  await explain(real.emojiReply)
   expect(marks()).toEqual([])
   expect(screen.getByText('No word in this message moves the joy score.')).toBeVisible()
   expect(screen.getByText(/nothing to multiply or add/)).toBeVisible()
@@ -85,6 +79,6 @@ test('the worked example uses the real numbers', async () => {
   await explain(real.nervous)
   const nervous = real.nervous.terms.find((t) => t.term === 'nervous')!
   const coefficient = nervous.contributions.fear / nervous.tfidf
-  expect(screen.getByText(`${nervous.tfidf.toFixed(4)} × +${coefficient.toFixed(4)} = +1.4274`)).toBeVisible()
-  expect(screen.getByText(/^\(−0\.7347\) \+ .* = \+1\.5606$/)).toBeVisible()
+  expect(screen.getByText(`${nervous.tfidf.toFixed(4)} × +${coefficient.toFixed(4)} = +2.0109`)).toBeVisible()
+  expect(screen.getByText(/^\(−0\.9200\) \+ .* = \+0\.8156$/)).toBeVisible()
 })

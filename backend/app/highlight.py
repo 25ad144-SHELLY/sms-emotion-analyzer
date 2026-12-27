@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Collection
+from collections.abc import Callable, Collection
 from difflib import SequenceMatcher
 from functools import lru_cache
 from typing import Any
@@ -17,7 +17,12 @@ _PIECE = re.compile(
     r"</?[a-zA-Z][^>]*>|(?:https?://|www\.)\S+|&#?\w+;|\w+(?:(?:['\u2019\u2018\u02BC\uFF07]|&\#?\w+;)\w+)*", re.IGNORECASE)
 
 
-def message_parts(text: str, model_input: str, terms: Collection[str], vectorizer: Any) -> list[dict[str, Any]]:
+def _clean(piece: str) -> str:
+    return clean_text(plain_apostrophes(piece))[0]
+
+
+def message_parts(text: str, model_input: str, terms: Collection[str], vectorizer: Any,
+                  clean: Callable[[str], str] = _clean) -> list[dict[str, Any]]:
     """Split ``text`` into parts that join back into it exactly, each with the terms it belongs to.
 
     A word that cannot be traced with certainty gets no terms, so nothing is highlighted by guesswork.
@@ -28,7 +33,7 @@ def message_parts(text: str, model_input: str, terms: Collection[str], vectorize
 
     @lru_cache(maxsize=None)
     def words_in(piece: str) -> tuple[str, ...]:
-        return tuple(split(lower(clean_text(plain_apostrophes(piece))[0])))
+        return tuple(split(lower(clean(piece))))
 
     pieces = list(_PIECE.finditer(text))
     typed = [(word, i) for i, piece in enumerate(pieces) for word in words_in(piece.group())]

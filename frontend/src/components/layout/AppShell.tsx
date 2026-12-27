@@ -1,11 +1,19 @@
 import { Menu, X } from 'lucide-react'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
+import type { Account } from '../../api/types'
 import type { HealthState } from '../../hooks/useHealth'
 import { focusPageTitle } from './PageHeader'
 import { Logo, Sidebar } from './Sidebar'
 import { WakingNotice } from './WakingNotice'
 
-export function AppShell({ health, children }: { health: HealthState & { recheck: () => void }; children: ReactNode }) {
+interface Props {
+  health: HealthState & { recheck: () => void }
+  account: Account
+  onLogOut: () => Promise<void>
+  children: ReactNode
+}
+
+export function AppShell({ health, account, onLogOut, children }: Props) {
   const [open, setOpen] = useState(false)
   const openButton = useRef<HTMLButtonElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
@@ -37,7 +45,7 @@ export function AppShell({ health, children }: { health: HealthState & { recheck
         Skip to content
       </button>
       <aside className="sticky top-0 hidden h-dvh border-r border-line/70 lg:block">
-        <Sidebar health={health} onNavigate={() => {}} />
+        <Sidebar health={health} account={account} onLogOut={onLogOut} onNavigate={() => {}} />
       </aside>
 
       {open && (
@@ -48,7 +56,7 @@ export function AppShell({ health, children }: { health: HealthState & { recheck
               className="absolute top-5 right-3 z-10 grid size-10 place-items-center rounded-lg text-soft hover:bg-raised">
               <X className="size-5" aria-hidden />
             </button>
-            <Sidebar health={health} onNavigate={() => setOpen(false)} />
+            <Sidebar health={health} account={account} onLogOut={onLogOut} onNavigate={() => setOpen(false)} />
           </div>
         </div>
       )}

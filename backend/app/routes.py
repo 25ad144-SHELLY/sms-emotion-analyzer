@@ -1,4 +1,4 @@
-"""The four API endpoints."""
+"""Predictions and the health check."""
 
 from __future__ import annotations
 
@@ -7,9 +7,12 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 
+from backend.app.accounts import current_user
+from backend.app.history import UserHistory
 from backend.app.schemas import (
     BatchRequest, BatchResponse, ErrorResponse, Explanation, ExplainRequest, Health, Prediction, PredictRequest,
 )
+from backend.app.security import refuse_forged
 from backend.app.service import EmotionService
 
 logger = logging.getLogger("emotis")
@@ -23,31 +26,36 @@ def get_service(request: Request) -> EmotionService:
 
 Service = Annotated[EmotionService, Depends(get_service)]
 ERRORS: dict[int | str, dict[str, Any]] = {
+    401: {"model": ErrorResponse, "description": "Not logged in"},
+    403: {"model": ErrorResponse, "description": "The Origin is not allowed or the X-EMOTIS-Request header is missing"},
     413: {"model": ErrorResponse, "description": "The body is too large"},
     422: {"model": ErrorResponse, "description": "Invalid input"},
     429: {"model": ErrorResponse, "description": "Too many requests; Retry-After says how many seconds to wait"},
     500: {"model": ErrorResponse, "description": "Unexpected error"},
-    503: {"model": ErrorResponse, "description": "The model is not loaded"},
+    503: {"model": ErrorResponse, "description": "The model or the accounts are not available"},
 }
 router = APIRouter(prefix="/api")
+LOGGED_IN = [Depends(refuse_forged), Depends(current_user)]
 
 
-@router.post("/predict", response_model=Prediction, responses=ERRORS, tags=["prediction"])
-def predict(body: PredictRequest, service: Service) -> Any:
-    """Predict the main emotion of one message."""
-    return service.predict(body.text)
+@router.post("/predict", response_model=Prediction, responses=ERRORS, tags=["prediction"], dependencies=LOGGED_IN)
+def predict(body: PredictRequest, service: Service, history: UserHistory) -> Any:
+    """Predict the main emotion of one message, and save it in the user's history unless saving is off."""
+    prediction = service.predict(body.text)
+    history.add_message(body.text, prediction)
+    return prediction
 
 
-@router.post("/batch-predict", response_model=BatchResponse, responses=ERRORS, tags=["prediction"])
+@router.post("/batch-predict", response_model=BatchResponse, responses=ERRORS, tags=["prediction"], dependencies=LOGGED_IN)
 def batch_predict(body: BatchRequest, service: Service) -> Any:
-    """Predict several messages. Results keep the request order."""
+    """Predict several messages. Results keep the request order. Nothing is saved."""
     results = [{"index": i, **service.predict(t)} for i, t in enumerate(body.texts)]
     return {"count": len(results), "results": results}
 
 
-@router.post("/explain", response_model=Explanation, responses=ERRORS, tags=["explanation"])
+@router.post("/explain", response_model=Explanation, responses=ERRORS, tags=["explanation"], dependencies=LOGGED_IN)
 def explain(body: ExplainRequest, service: Service) -> Any:
-    """Predict one message and show each term's exact contribution to every emotion's score."""
+    """Predict one message and show each term's exact contribution to every emotion's score. Nothing is saved."""
     return service.explain(body.text, body.top_n)
 
 

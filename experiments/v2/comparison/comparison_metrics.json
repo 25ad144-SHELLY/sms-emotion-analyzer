@@ -1,0 +1,248 @@
+{
+  "generated_at_utc": "2026-12-26T09:12:16.193819+00:00",
+  "evaluation_set": "V2 sampled/test.csv after eligibility exclusions",
+  "v1_preprocessing": "ml.preprocessing.preprocess.clean_text applied once to raw text; saved V1 TF-IDF vectorizer and classifier.",
+  "v2_preprocessing": "Raw text passed to saved combined word (1,2) and char (3,5) TF-IDF FeatureUnion; saved V2 LinearSVC C=1.0.",
+  "counts": {
+    "v2_test_rows_read": 10000,
+    "distinct_v2_test_messages": 10000,
+    "shared_evaluation_messages": 10000
+  },
+  "v1_raw_split_distinct_normalized_text_counts": {
+    "training.csv": 15969,
+    "validation.csv": 1998,
+    "test.csv": 2000
+  },
+  "v1_raw_split_normalized_key_union": 19948,
+  "metrics": {
+    "V1": {
+      "accuracy": 0.9566,
+      "macro_f1": 0.9494335796255643,
+      "weighted_f1": 0.9566304631899786,
+      "balanced_accuracy": 0.9571960826541354,
+      "per_class": {
+        "sadness": {
+          "precision": 0.967479674796748,
+          "recall": 0.9523047375160051,
+          "f1": 0.9598322310050008,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9619238476953907,
+          "recall": 0.9649626651349799,
+          "f1": 0.9634408602150538,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.9252873563218391,
+          "recall": 0.9817073170731707,
+          "f1": 0.9526627218934911,
+          "support": 656
+        },
+        "anger": {
+          "precision": 0.9593613933236574,
+          "recall": 0.9375886524822695,
+          "f1": 0.9483500717360115,
+          "support": 1410
+        },
+        "fear": {
+          "precision": 0.9397031539888683,
+          "recall": 0.9520676691729323,
+          "f1": 0.945845004668534,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.9,
+          "recall": 0.9545454545454546,
+          "f1": 0.9264705882352942,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          2975,
+          72,
+          17,
+          30,
+          24,
+          6
+        ],
+        [
+          48,
+          3360,
+          23,
+          15,
+          28,
+          8
+        ],
+        [
+          5,
+          3,
+          644,
+          2,
+          1,
+          1
+        ],
+        [
+          31,
+          36,
+          8,
+          1322,
+          9,
+          4
+        ],
+        [
+          13,
+          18,
+          2,
+          9,
+          1013,
+          9
+        ],
+        [
+          3,
+          4,
+          2,
+          0,
+          3,
+          252
+        ]
+      ]
+    },
+    "V2": {
+      "accuracy": 0.9701,
+      "macro_f1": 0.9639001651160748,
+      "weighted_f1": 0.9701169319262537,
+      "balanced_accuracy": 0.9675717712054449,
+      "per_class": {
+        "sadness": {
+          "precision": 0.9770745883112689,
+          "recall": 0.9686299615877081,
+          "f1": 0.9728339495257997,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9781609195402299,
+          "recall": 0.977599080987938,
+          "f1": 0.9778799195633439,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.9470588235294117,
+          "recall": 0.9817073170731707,
+          "f1": 0.9640718562874252,
+          "support": 656
+        },
+        "anger": {
+          "precision": 0.9588944011339475,
+          "recall": 0.9595744680851064,
+          "f1": 0.9592343140730237,
+          "support": 1410
+        },
+        "fear": {
+          "precision": 0.9604891815616181,
+          "recall": 0.9595864661654135,
+          "f1": 0.9600376116596144,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.9405204460966543,
+          "recall": 0.9583333333333334,
+          "f1": 0.949343339587242,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          3026,
+          36,
+          10,
+          32,
+          16,
+          4
+        ],
+        [
+          27,
+          3404,
+          17,
+          17,
+          13,
+          4
+        ],
+        [
+          5,
+          5,
+          644,
+          1,
+          0,
+          1
+        ],
+        [
+          22,
+          19,
+          5,
+          1353,
+          8,
+          3
+        ],
+        [
+          16,
+          14,
+          2,
+          7,
+          1021,
+          4
+        ],
+        [
+          1,
+          2,
+          2,
+          1,
+          5,
+          253
+        ]
+      ]
+    }
+  },
+  "v2_vs_v1": {
+    "accuracy": 0.013499999999999956,
+    "macro_f1": 0.014466585490510497,
+    "weighted_f1": 0.013486468736275126,
+    "balanced_accuracy": 0.010375688551309548
+  },
+  "v2_common_comparison_vs_phase4": {
+    "accuracy": {
+      "prior_phase4": 0.9701,
+      "common_set_comparison": 0.9701,
+      "matches_prior_phase4": true
+    },
+    "macro_f1": {
+      "prior_phase4": 0.9639001651160748,
+      "common_set_comparison": 0.9639001651160748,
+      "matches_prior_phase4": true
+    },
+    "weighted_f1": {
+      "prior_phase4": 0.9701169319262537,
+      "common_set_comparison": 0.9701169319262537,
+      "matches_prior_phase4": true
+    },
+    "balanced_accuracy": {
+      "prior_phase4": 0.9675717712054449,
+      "common_set_comparison": 0.9675717712054449,
+      "matches_prior_phase4": true
+    }
+  },
+  "frozen_artifact_sha256_before": {
+    "models\\baseline_best.joblib": "10f010c5662c9d46a888ac43112c0164b059516304cd1c8956cdf2f1fcd3d784",
+    "experiments\\v2\\optimization\\selected_linear_svm.joblib": "14c750ddd3b924c3d8775db8fc15c50d18842dce78768700eece9dab257ec6e0",
+    "experiments\\v2\\optimization\\selected_feature_extractor.joblib": "5274137347fbfd7177a9e5d64c80ab934077a97bcff0b7725bca9009fa26cc06"
+  },
+  "frozen_artifact_sha256_after": {
+    "models\\baseline_best.joblib": "10f010c5662c9d46a888ac43112c0164b059516304cd1c8956cdf2f1fcd3d784",
+    "experiments\\v2\\optimization\\selected_linear_svm.joblib": "14c750ddd3b924c3d8775db8fc15c50d18842dce78768700eece9dab257ec6e0",
+    "experiments\\v2\\optimization\\selected_feature_extractor.joblib": "5274137347fbfd7177a9e5d64c80ab934077a97bcff0b7725bca9009fa26cc06"
+  },
+  "all_artifacts_unchanged": true,
+  "models_retrained": false,
+  "models_tuned": false
+}

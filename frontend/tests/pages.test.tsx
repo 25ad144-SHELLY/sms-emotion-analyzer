@@ -5,13 +5,15 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import replies from './explain-replies.json'
 import { healthy, json } from './fixtures'
 
+vi.mock('../src/api/history', () => import('./noHistory'))
+
 // The address is read when the app is loaded, so each test loads it again with other settings.
 async function open(apiUrl: string) {
   vi.stubEnv('MODE', 'pages')
   vi.stubEnv('VITE_API_URL', apiUrl)
   const fetch = vi.fn(async (url: string, _init?: RequestInit) => json(url.endsWith('/api/health') ? healthy : replies.nervous))
   vi.stubGlobal('fetch', fetch)
-  const { App } = await import('../src/App')
+  const { App } = await import('./signedIn')
   render(<BrowserRouter basename="/sms-emotion-analyzer/"><App /></BrowserRouter>)
   return { user: userEvent.setup(), fetch }
 }

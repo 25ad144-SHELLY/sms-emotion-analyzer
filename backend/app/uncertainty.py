@@ -44,6 +44,17 @@ def hide_negated(text: str, scope: int = SCOPE_WORDS) -> str:
     return " ".join(out)
 
 
+def has_negation(text: str) -> bool:
+    return HIDDEN in hide_negated(text)
+
+
+def is_negated_everywhere(word: str, text: str) -> bool:
+    """True if ``word`` is in the cleaned ``text``, but only in the scope of a negation."""
+    def words(s: str) -> set[str]:
+        return {t.lower() for t in _TOKEN.findall(s)}
+    return word in words(text) and word not in words(hide_negated(text))
+
+
 def rests_on_negated_word(explanation: dict[str, Any], vectorizer: Any) -> bool:
     """True if the word that did most for the answer is negated everywhere it appears."""
     text = hide_negated(explanation["model_input"])

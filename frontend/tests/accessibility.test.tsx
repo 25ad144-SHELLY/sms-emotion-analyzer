@@ -1,15 +1,19 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { afterEach, expect, test, vi } from 'vitest'
-import { App } from '../src/App'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { App } from './signedIn'
 import { ErrorBoundary } from '../src/components/layout/ErrorBoundary'
-import { countEmotions } from '../src/lib/history'
 import { happy, healthy, json, negated } from './fixtures'
+import { historyServer, message, savedFile } from './historyServer'
+
+let server = historyServer()
 
 function open(path: string) {
   vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
     if (url === '/api/health') return json(healthy)
+    const history = await server.answer(url, init)
+    if (history) return history
     const { text, texts } = JSON.parse(init!.body as string)
     if (texts) return json({ count: texts.length, results: texts.map((_: string, index: number) => ({ ...happy, index })) })
     return json(text === 'not good' ? negated : happy)
@@ -17,11 +21,7 @@ function open(path: string) {
   render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>)
   return userEvent.setup()
 }
-const saved = (n: number) => localStorage.setItem('emotis.history', JSON.stringify({
-  saving: true,
-  messages: Array.from({ length: n }, (_, i) => ({ id: `${i}`, at: Date.now(), text: `message ${i}`, emotion: 'joy', trust: 'confident', margin: 1 })),
-  files: [{ id: 'f', at: Date.now(), name: 'a.csv', skipped: 0, emotions: countEmotions([]) }],
-}))
+beforeEach(() => { server = historyServer() })
 afterEach(() => vi.restoreAllMocks())
 
 test.each([
@@ -57,13 +57,14 @@ test('a result is announced in one short sentence', async () => {
 })
 
 test('removing entries keeps the keyboard in place', async () => {
-  saved(3)
+  server = historyServer({ messages: [0, 1, 2].map((i) => message(i)), files: [savedFile()] })
   const user = open('/history')
-  await user.click(screen.getByRole('button', { name: 'Remove: message 1' }))
-  expect(screen.getByRole('button', { name: 'Remove: message 2' })).toHaveFocus()
+  await user.click(await screen.findByRole('button', { name: 'Remove: message 1' }))
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Remove: message 2' })).toHaveFocus())
   await user.keyboard('{Enter}')
-  expect(screen.getByRole('button', { name: 'Remove: message 0' })).toHaveFocus()
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Remove: message 0' })).toHaveFocus())
   await user.keyboard('{Enter}')
+  await waitFor(() => expect(screen.queryByRole('button', { name: 'Remove: message 0' })).toBeNull())
   expect(document.body).not.toHaveFocus()
 })
 

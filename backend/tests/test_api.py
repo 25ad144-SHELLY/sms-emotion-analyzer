@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 from backend.app.config import MAX_BATCH, MAX_TEXT_CHARS, Settings
 from backend.app.main import create_app
+from helpers import without_accounts
 from ml.evaluation.metrics import EMOTION_ORDER
 
 LOCAL = "http://127.0.0.1"
@@ -31,7 +32,7 @@ def test_predict(client):
     assert set(data) == {
         "emotion", "runner_up", "status", "uncertainty_reasons", "warnings", "confidence", "scores"}
     assert (data["emotion"], data["runner_up"], data["status"]) == ("joy", "anger", "confident")
-    assert data["confidence"] == {"margin": pytest.approx(1.5692, abs=1e-4), "threshold": 0.648, "is_probability": False}
+    assert data["confidence"] == {"margin": pytest.approx(3.3133, abs=1e-4), "threshold": 0.648, "is_probability": False}
     assert set(data["scores"]) == set(EMOTION_ORDER)
 
 
@@ -46,7 +47,7 @@ def test_batch_matches_single_predictions_in_order(client):
 def test_explain(client):
     text = "I am so happy about my new job"
     data = client.post("/api/explain", json={"text": text, "top_n": 1}).json()
-    assert len(data["terms"]) == 1 and data["omitted_terms"] == 3
+    assert len(data["terms"]) == 1 and data["omitted_terms"] == 7
     for e in EMOTION_ORDER:
         total = data["intercepts"][e] + data["terms"][0]["contributions"][e] + data["omitted_contributions"][e]
         assert total == pytest.approx(data["scores"][e], abs=1e-12)
@@ -57,7 +58,15 @@ def test_explain(client):
 def test_health(client):
     r = client.get("/api/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "model_loaded": True, "model": "Linear SVM", "features": 8218}
+    assert r.json() == {"status": "ok", "model_loaded": True, "model": "Linear SVM v2", "features": 256319}
+
+
+def test_going_back_to_v1():
+    with TestClient(without_accounts(create_app(Settings(model="v1"))), base_url=LOCAL) as c:
+        assert c.get("/api/health").json() == {"status": "ok", "model_loaded": True, "model": "Linear SVM", "features": 8218}
+        for path in POSTS:
+            assert c.post(path, json=body_for(path, "I'm happy")).status_code == 200
+        assert c.post("/api/predict", json={"text": "I'm happy"}).json()["confidence"]["margin"] == pytest.approx(1.5692, abs=1e-4)
 
 
 def test_limits_are_inclusive(client):
@@ -116,7 +125,7 @@ def test_unknown_path_and_method(client):
 
 
 def test_model_not_loaded(tmp_path):
-    with TestClient(create_app(Settings(model_path=tmp_path / "none.joblib")), base_url=LOCAL) as c:
+    with TestClient(without_accounts(create_app(Settings(models_dir=tmp_path))), base_url=LOCAL) as c:
         r = c.get("/api/health")
         assert r.status_code == 503 and r.json()["status"] == "unavailable" and not r.json()["model_loaded"]
         for path in POSTS:
@@ -124,7 +133,7 @@ def test_model_not_loaded(tmp_path):
 
 
 def test_unexpected_error_is_hidden(monkeypatch, caplog):
-    with TestClient(create_app(Settings()), base_url=LOCAL) as c:
+    with TestClient(without_accounts(create_app(Settings())), base_url=LOCAL) as c:
         def fail(text):
             raise RuntimeError(f"secret detail: {text}")
         monkeypatch.setattr(c.app.state.service, "predict", fail)
@@ -157,7 +166,10 @@ def test_settings_from_environment(monkeypatch):
 def test_documentation(client):
     assert client.get("/docs").status_code == 200
     spec = client.get("/openapi.json").json()
-    assert set(spec["paths"]) == {"/api/predict", "/api/batch-predict", "/api/explain", "/api/health"}
+    assert set(spec["paths"]) == {"/api/predict", "/api/batch-predict", "/api/explain", "/api/health",
+                                  "/api/auth/signup", "/api/auth/login", "/api/auth/logout", "/api/auth/me",
+                                  "/api/history", "/api/history/files", "/api/history/import",
+                                  "/api/history/messages/{item_id}", "/api/history/files/{item_id}"}
     for path in POSTS:
         schema = spec["paths"][path]["post"]["responses"]["422"]["content"]["application/json"]["schema"]
         assert schema["$ref"].endswith("/ErrorResponse")

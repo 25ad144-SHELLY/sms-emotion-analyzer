@@ -1,9 +1,9 @@
-import { API_URL, NO_BACKEND } from './address'
+import { API_URL, HOSTED, NO_BACKEND } from './address'
 import { isBatchResponse, isExplanation, isHealth, isPrediction } from './check'
 import { pause } from '../lib/pause'
 import type { Explanation, Health, Prediction } from './types'
 
-export type ApiErrorKind = 'offline' | 'no_backend' | 'model_unavailable' | 'invalid_input' | 'rate_limited' | 'incompatible' | 'unexpected'
+export type ApiErrorKind = 'offline' | 'no_backend' | 'model_unavailable' | 'accounts_unavailable' | 'logged_out' | 'refused' | 'forbidden' | 'invalid_input' | 'rate_limited' | 'incompatible' | 'unexpected'
 
 export class ApiError extends Error {
   readonly kind: ApiErrorKind
@@ -19,7 +19,7 @@ export class ApiError extends Error {
 }
 
 /** A hosted backend may be asleep. Render says waking takes about a minute, and then the model still has to load. */
-const TIMEOUT_MS = API_URL ? 120_000 : 15_000
+const TIMEOUT_MS = HOSTED ? 120_000 : 15_000
 const RETRY_MS = 5_000
 
 /** Retry-After is a number of seconds or a date. Without a usable one, a full minute is safe. */
@@ -44,7 +44,7 @@ async function send(path: string, init: RequestInit = {}): Promise<Reply> {
       return await attempt(path, { ...init, signal })
     } catch (cause) {
       if (init.signal?.aborted) throw cause // cancelled on purpose; callers ignore it
-      const mayBeWaking = API_URL !== '' && navigator.onLine && cause instanceof ApiError && cause.kind === 'offline'
+      const mayBeWaking = HOSTED && navigator.onLine && cause instanceof ApiError && cause.kind === 'offline'
       if (!mayBeWaking || timeout.aborted) throw cause
       await pause(RETRY_MS, signal).catch(() => { throw init.signal?.aborted ? init.signal.reason : cause })
     }
@@ -64,6 +64,7 @@ async function attempt(path: string, init: RequestInit): Promise<Reply> {
     const seconds = secondsToWait(response.headers.get('Retry-After'))
     throw new ApiError('rate_limited', `Too many requests were sent in a short time. Try again in ${duration(seconds)}.`, seconds)
   }
+  if (response.status === 204) return { status: 204, body: null }
   try {
     return { status: response.status, body: JSON.parse(text) }
   } catch {
@@ -72,27 +73,51 @@ async function attempt(path: string, init: RequestInit): Promise<Reply> {
   }
 }
 
-function errorMessage(body: unknown): string | undefined {
-  const message = (body as { error?: { message?: unknown } } | null)?.error?.message
-  return typeof message === 'string' ? message : undefined
+function errorPart(body: unknown, part: 'code' | 'message'): string | undefined {
+  const value = (body as { error?: Record<string, unknown> } | null)?.error?.[part]
+  return typeof value === 'string' ? value : undefined
 }
 
-function checked<T>(body: unknown, isValid: (body: unknown) => body is T): T {
+const loggedOutListeners = new Set<() => void>()
+
+/** Calls the listener when the backend says that the session is over. Returns a function that stops it. */
+export function onLoggedOut(listener: () => void): () => void {
+  loggedOutListeners.add(listener)
+  return () => void loggedOutListeners.delete(listener)
+}
+
+/** Turns an answer that is not a success into an error. */
+export function fail(status: number, body: unknown): never {
+  const code = errorPart(body, 'code')
+  const message = errorPart(body, 'message')
+  if (code === 'not_authenticated') {
+    loggedOutListeners.forEach((listener) => listener())
+    throw new ApiError('logged_out', 'Please log in again.')
+  }
+  if ((code === 'wrong_credentials' || code === 'email_taken') && message) throw new ApiError('refused', message)
+  if (code === 'forbidden_origin') throw new ApiError('forbidden', 'The backend does not accept requests from this address.')
+  if (code === 'accounts_unavailable' || code === 'database_unavailable') throw new ApiError('accounts_unavailable', 'The accounts are not available.')
+  if (status === 503) throw new ApiError('model_unavailable', 'The model is not loaded.')
+  if (status === 422) throw new ApiError('invalid_input', message ?? 'The message was not accepted.')
+  throw new ApiError('unexpected', 'Something went wrong in the backend.')
+}
+
+export function checked<T>(body: unknown, isValid: (body: unknown) => body is T): T {
   if (!isValid(body)) throw new ApiError('incompatible', 'The backend sent an answer this website does not understand.')
   return body
 }
 
+/** The extra header proves that a request comes from this website, because other websites are not allowed to add it. */
+export function request(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: string, payload?: unknown, signal?: AbortSignal): Promise<Reply> {
+  if (method === 'GET') return send(path, { signal })
+  const headers: Record<string, string> = { 'X-EMOTIS-Request': '1' }
+  if (payload === undefined) return send(path, { method, headers, signal })
+  return send(path, { method, headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal })
+}
+
 async function post<T>(path: string, payload: unknown, isValid: (body: unknown) => body is T, signal?: AbortSignal): Promise<T> {
-  const { status, body } = await send(path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-    signal,
-  })
-  if (status === 200) return checked(body, isValid)
-  if (status === 503) throw new ApiError('model_unavailable', 'The model is not loaded.')
-  if (status === 422) throw new ApiError('invalid_input', errorMessage(body) ?? 'The message was not accepted.')
-  throw new ApiError('unexpected', 'Something went wrong in the backend.')
+  const { status, body } = await request('POST', path, payload, signal)
+  return status === 200 ? checked(body, isValid) : fail(status, body)
 }
 
 export function predict(text: string, signal?: AbortSignal): Promise<Prediction> {

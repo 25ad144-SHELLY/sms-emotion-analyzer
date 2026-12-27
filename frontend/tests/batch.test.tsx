@@ -3,11 +3,13 @@ import userEvent from '@testing-library/user-event'
 import Papa from 'papaparse'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { App } from '../src/App'
+import { App } from './signedIn'
 import type { Prediction } from '../src/api/types'
 import * as csv from '../src/lib/csv'
 import { SAMPLE_CSV } from '../src/lib/sampleBatch'
 import { close, happy, healthy, json, negated } from './fixtures'
+
+vi.mock('../src/api/history', () => import('./noHistory'))
 
 const file = (content: string | Uint8Array<ArrayBuffer>, name = 'my.csv') => new File([content], name, { type: 'text/csv' })
 const rowsOf = (content: string, header = true, column = 0) => csv.prepareRows(csv.parseCsv(content), header, column)

@@ -1,0 +1,373 @@
+{
+  "evaluated_at_utc": "2026-12-26T09:08:58.385555+00:00",
+  "test_file": "sampled/test.csv",
+  "test_evaluation_passes": 1,
+  "test_predictions_generated": 1,
+  "test_rows": 10000,
+  "selected_model": {
+    "feature": "combined_word_1_2_char_3_5",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "validation_macro_f1": 0.9635160050538629
+  },
+  "artifact_integrity": {
+    "model_sha256_before": "14c750ddd3b924c3d8775db8fc15c50d18842dce78768700eece9dab257ec6e0",
+    "model_sha256_after": "14c750ddd3b924c3d8775db8fc15c50d18842dce78768700eece9dab257ec6e0",
+    "model_unchanged": true,
+    "extractor_sha256_before": "5274137347fbfd7177a9e5d64c80ab934077a97bcff0b7725bca9009fa26cc06",
+    "extractor_sha256_after": "5274137347fbfd7177a9e5d64c80ab934077a97bcff0b7725bca9009fa26cc06",
+    "extractor_unchanged": true
+  },
+  "evaluation_seconds": 2.884732799999256,
+  "validation_metrics": {
+    "accuracy": 0.9698,
+    "macro_f1": 0.9635160050538629,
+    "balanced_accuracy": 0.9649450578038583,
+    "per_class": {
+      "sadness": {
+        "precision": 0.9741048593350383,
+        "recall": 0.9753521126760564,
+        "f1": 0.9747280870121561,
+        "support": 3124
+      },
+      "joy": {
+        "precision": 0.9772465437788018,
+        "recall": 0.9744399770246984,
+        "f1": 0.9758412424503883,
+        "support": 3482
+      },
+      "love": {
+        "precision": 0.9412628487518355,
+        "recall": 0.9756468797564688,
+        "f1": 0.9581464872944694,
+        "support": 657
+      },
+      "anger": {
+        "precision": 0.964924838940587,
+        "recall": 0.9567068843151171,
+        "f1": 0.9607982893799002,
+        "support": 1409
+      },
+      "fear": {
+        "precision": 0.9612842304060434,
+        "recall": 0.956766917293233,
+        "f1": 0.959020254357042,
+        "support": 1064
+      },
+      "surprise": {
+        "precision": 0.9543726235741445,
+        "recall": 0.9507575757575758,
+        "f1": 0.952561669829222,
+        "support": 264
+      }
+    },
+    "weighted_f1": 0.969807061339778
+  },
+  "test_metrics": {
+    "accuracy": 0.9701,
+    "macro_f1": 0.9639001651160748,
+    "weighted_f1": 0.9701169319262537,
+    "balanced_accuracy": 0.9675717712054449,
+    "per_class": {
+      "sadness": {
+        "precision": 0.9770745883112689,
+        "recall": 0.9686299615877081,
+        "f1": 0.9728339495257997,
+        "support": 3124
+      },
+      "joy": {
+        "precision": 0.9781609195402299,
+        "recall": 0.977599080987938,
+        "f1": 0.9778799195633439,
+        "support": 3482
+      },
+      "love": {
+        "precision": 0.9470588235294117,
+        "recall": 0.9817073170731707,
+        "f1": 0.9640718562874252,
+        "support": 656
+      },
+      "anger": {
+        "precision": 0.9588944011339475,
+        "recall": 0.9595744680851064,
+        "f1": 0.9592343140730237,
+        "support": 1410
+      },
+      "fear": {
+        "precision": 0.9604891815616181,
+        "recall": 0.9595864661654135,
+        "f1": 0.9600376116596144,
+        "support": 1064
+      },
+      "surprise": {
+        "precision": 0.9405204460966543,
+        "recall": 0.9583333333333334,
+        "f1": 0.949343339587242,
+        "support": 264
+      }
+    },
+    "confusion_matrix": [
+      [
+        3026,
+        36,
+        10,
+        32,
+        16,
+        4
+      ],
+      [
+        27,
+        3404,
+        17,
+        17,
+        13,
+        4
+      ],
+      [
+        5,
+        5,
+        644,
+        1,
+        0,
+        1
+      ],
+      [
+        22,
+        19,
+        5,
+        1353,
+        8,
+        3
+      ],
+      [
+        16,
+        14,
+        2,
+        7,
+        1021,
+        4
+      ],
+      [
+        1,
+        2,
+        2,
+        1,
+        5,
+        253
+      ]
+    ]
+  },
+  "generalization_gaps": {
+    "accuracy": 0.00029999999999996696,
+    "macro_f1": 0.00038416006221186905,
+    "weighted_f1": 0.0003098705864756912,
+    "balanced_accuracy": 0.0026267134015866
+  },
+  "common_error_pairs": [
+    {
+      "true_label": "0",
+      "true_emotion": "sadness",
+      "predicted_label": "1",
+      "predicted_emotion": "joy",
+      "count": 36
+    },
+    {
+      "true_label": "0",
+      "true_emotion": "sadness",
+      "predicted_label": "3",
+      "predicted_emotion": "anger",
+      "count": 32
+    },
+    {
+      "true_label": "1",
+      "true_emotion": "joy",
+      "predicted_label": "0",
+      "predicted_emotion": "sadness",
+      "count": 27
+    },
+    {
+      "true_label": "3",
+      "true_emotion": "anger",
+      "predicted_label": "0",
+      "predicted_emotion": "sadness",
+      "count": 22
+    },
+    {
+      "true_label": "3",
+      "true_emotion": "anger",
+      "predicted_label": "1",
+      "predicted_emotion": "joy",
+      "count": 19
+    },
+    {
+      "true_label": "1",
+      "true_emotion": "joy",
+      "predicted_label": "3",
+      "predicted_emotion": "anger",
+      "count": 17
+    },
+    {
+      "true_label": "1",
+      "true_emotion": "joy",
+      "predicted_label": "2",
+      "predicted_emotion": "love",
+      "count": 17
+    },
+    {
+      "true_label": "4",
+      "true_emotion": "fear",
+      "predicted_label": "0",
+      "predicted_emotion": "sadness",
+      "count": 16
+    },
+    {
+      "true_label": "0",
+      "true_emotion": "sadness",
+      "predicted_label": "4",
+      "predicted_emotion": "fear",
+      "count": 16
+    },
+    {
+      "true_label": "4",
+      "true_emotion": "fear",
+      "predicted_label": "1",
+      "predicted_emotion": "joy",
+      "count": 14
+    },
+    {
+      "true_label": "1",
+      "true_emotion": "joy",
+      "predicted_label": "4",
+      "predicted_emotion": "fear",
+      "count": 13
+    },
+    {
+      "true_label": "0",
+      "true_emotion": "sadness",
+      "predicted_label": "2",
+      "predicted_emotion": "love",
+      "count": 10
+    },
+    {
+      "true_label": "3",
+      "true_emotion": "anger",
+      "predicted_label": "4",
+      "predicted_emotion": "fear",
+      "count": 8
+    },
+    {
+      "true_label": "4",
+      "true_emotion": "fear",
+      "predicted_label": "3",
+      "predicted_emotion": "anger",
+      "count": 7
+    },
+    {
+      "true_label": "3",
+      "true_emotion": "anger",
+      "predicted_label": "2",
+      "predicted_emotion": "love",
+      "count": 5
+    },
+    {
+      "true_label": "2",
+      "true_emotion": "love",
+      "predicted_label": "1",
+      "predicted_emotion": "joy",
+      "count": 5
+    },
+    {
+      "true_label": "2",
+      "true_emotion": "love",
+      "predicted_label": "0",
+      "predicted_emotion": "sadness",
+      "count": 5
+    },
+    {
+      "true_label": "5",
+      "true_emotion": "surprise",
+      "predicted_label": "4",
+      "predicted_emotion": "fear",
+      "count": 5
+    },
+    {
+      "true_label": "4",
+      "true_emotion": "fear",
+      "predicted_label": "5",
+      "predicted_emotion": "surprise",
+      "count": 4
+    },
+    {
+      "true_label": "1",
+      "true_emotion": "joy",
+      "predicted_label": "5",
+      "predicted_emotion": "surprise",
+      "count": 4
+    },
+    {
+      "true_label": "0",
+      "true_emotion": "sadness",
+      "predicted_label": "5",
+      "predicted_emotion": "surprise",
+      "count": 4
+    },
+    {
+      "true_label": "3",
+      "true_emotion": "anger",
+      "predicted_label": "5",
+      "predicted_emotion": "surprise",
+      "count": 3
+    },
+    {
+      "true_label": "4",
+      "true_emotion": "fear",
+      "predicted_label": "2",
+      "predicted_emotion": "love",
+      "count": 2
+    },
+    {
+      "true_label": "5",
+      "true_emotion": "surprise",
+      "predicted_label": "1",
+      "predicted_emotion": "joy",
+      "count": 2
+    },
+    {
+      "true_label": "5",
+      "true_emotion": "surprise",
+      "predicted_label": "2",
+      "predicted_emotion": "love",
+      "count": 2
+    },
+    {
+      "true_label": "2",
+      "true_emotion": "love",
+      "predicted_label": "3",
+      "predicted_emotion": "anger",
+      "count": 1
+    },
+    {
+      "true_label": "2",
+      "true_emotion": "love",
+      "predicted_label": "5",
+      "predicted_emotion": "surprise",
+      "count": 1
+    },
+    {
+      "true_label": "5",
+      "true_emotion": "surprise",
+      "predicted_label": "3",
+      "predicted_emotion": "anger",
+      "count": 1
+    },
+    {
+      "true_label": "5",
+      "true_emotion": "surprise",
+      "predicted_label": "0",
+      "predicted_emotion": "sadness",
+      "count": 1
+    }
+  ],
+  "generalization_interpretation": "Test Macro F1 is 0.04 percentage points higher than validation; there is no observed validation-to-test Macro-F1 drop.",
+  "test_used_for_training_or_selection": false
+}

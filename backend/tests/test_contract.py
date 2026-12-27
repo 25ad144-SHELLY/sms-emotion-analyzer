@@ -7,13 +7,15 @@ import re
 
 import pytest
 
-from backend.app import schemas
+from backend.app import history, schemas
 from backend.app.config import MAX_BATCH, MAX_TEXT_CHARS, REPO_ROOT
 from ml.evaluation.metrics import EMOTION_ORDER
 
 FRONTEND = REPO_ROOT / "frontend"
 TYPES = (FRONTEND / "src" / "api" / "types.ts").read_text(encoding="utf-8")
 REPLIES = json.loads((FRONTEND / "tests" / "explain-replies.json").read_text(encoding="utf-8"))
+
+V1_REPLIES = json.loads((REPO_ROOT / "backend" / "tests" / "v1-replies.json").read_text(encoding="utf-8"))
 
 
 def ts_type(schema: dict, defs: dict) -> str:
@@ -51,7 +53,8 @@ def interface(name: str) -> dict[str, str]:
     return (interface(parent) if parent else {}) | own
 
 
-@pytest.mark.parametrize("name", ["Prediction", "BatchResponse", "Explanation", "Term", "MessagePart", "Health"])
+@pytest.mark.parametrize("name", ["Prediction", "BatchResponse", "Explanation", "Term", "MessagePart", "Health", "Account", "SavedMessage",
+                                  "SavedFile", "SavedHistory", "EmotionTotal", "EmotionTotals", "Imported"])
 def test_website_types_match_the_api(name):
     schema = getattr(schemas, name).model_json_schema(mode="serialization")
     assert interface(name) == fields(schema, schema.get("$defs", {}))
@@ -75,6 +78,13 @@ def test_stored_website_replies_are_still_what_the_api_returns(client, name):
     assert approximately(now) == approximately(stored)
 
 
+@pytest.mark.parametrize("name", V1_REPLIES)
+def test_v1_still_gives_the_answers_it_gave_before_v2(service_v1, name):
+    """V1's real replies, saved before V2 was added."""
+    text = "".join(part["text"] for part in V1_REPLIES[name]["message_parts"])
+    assert approximately(service_v1.explain(text, None)) == approximately(V1_REPLIES[name])
+
+
 def approximately(value):
     """Round floats, which can differ in the last digits between computers."""
     if isinstance(value, dict):
@@ -86,7 +96,7 @@ def approximately(value):
 
 @pytest.mark.parametrize(("text", "reasons"), [
     ("I'm happy", []),
-    ("I am so happy about my new job", ["low_margin"]),
+    ("Thank you.", ["low_margin"]),
     ("I can\u2019t be happy", ["possible_negation"]),
     ("asdfgh qwerty", ["no_known_words", "low_margin"]),
 ])
@@ -110,3 +120,17 @@ def test_home_page_examples_show_the_emotion_they_promise(service):
         assert (result["emotion"], result["status"]) == (emotion, "confident"), text
     tricky = re.search(r'TRICKY_EXAMPLE = "(.*)"', source).group(1)
     assert service.predict(tricky)["uncertainty_reasons"] == ["possible_negation"]
+
+
+def test_website_uses_the_same_account_limits():
+    source = (FRONTEND / "src" / "lib" / "account.ts").read_text(encoding="utf-8")
+    fields = schemas.SignupRequest.model_json_schema()["properties"]
+    assert f"MIN_PASSWORD = {fields['password']['minLength']}\n" in source
+    assert f"MAX_PASSWORD = {fields['password']['maxLength']}\n" in source
+    assert f"MAX_NAME = {fields['full_name']['maxLength']}\n" in source
+
+
+def test_website_names_the_same_history_limits():
+    source = (FRONTEND / "src" / "lib" / "history.ts").read_text(encoding="utf-8")
+    assert f"MAX_MESSAGES = {history.MAX_MESSAGES}\n" in source
+    assert f"MAX_FILES = {history.MAX_FILES}\n" in source

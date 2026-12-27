@@ -40,7 +40,7 @@ export function HighlightedMessage({ messageParts, parts, emotion }: { messagePa
           <>
             <span className={`${SWATCH} ${STYLE.raises.line} ${STYLE.raises.fill}`}>Raises</span> or{' '}
             <span className={`${SWATCH} ${STYLE.lowers.line} ${STYLE.lowers.fill}`}>lowers</span> the{' '}
-            {emotion} score. An underline without colour means a small effect. Phrases count for each of their words, so use the table below for exact values.
+            {emotion} score. An underline without colour means a small effect. A repeated word shows its total effect each time. The table below has the exact values.
           </>
         )}
       </p>

@@ -1,0 +1,1655 @@
+{
+  "generated_at_utc": "2026-12-26T08:58:17.245411+00:00",
+  "random_seed": 42,
+  "train_file": "sampled/train.csv",
+  "validation_file": "sampled/validation.csv",
+  "test_file_loaded_or_evaluated": false,
+  "baseline_retrained": false,
+  "selection_rule": "highest validation Macro F1, then Balanced Accuracy, then Accuracy",
+  "feature_comparison_method": "Compare the saved Phase 2 word (1,2), C=1 result with new single-space features at C=1. Select the best word and character configurations by validation Macro F1 (Balanced Accuracy tie-break) to construct the combined representation.",
+  "c_sweep_method": "Tune C on the two highest-scoring feature representations from the C=1 comparison; reuse existing C=1 results and evaluate C=0.1, 0.5, and 2.0 without accessing the test set.",
+  "rows": {
+    "train": 80000,
+    "validation": 10000
+  },
+  "feature_comparison": [
+    {
+      "feature": "word_1_2",
+      "feature_spec": {
+        "name": "word_1_2",
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "C": 1.0,
+      "accuracy": 0.9698,
+      "macro_f1": 0.9616014003559618,
+      "balanced_accuracy": 0.9647633460346992,
+      "per_class": {
+        "sadness": {
+          "precision": 0.9796905222437138,
+          "recall": 0.9727912932138284,
+          "f1": 0.9762287182781882,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9769982748706153,
+          "recall": 0.9758759333716255,
+          "f1": 0.9764367816091954,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.934876989869754,
+          "recall": 0.9832572298325722,
+          "f1": 0.9584569732937686,
+          "support": 657
+        },
+        "anger": {
+          "precision": 0.9594306049822064,
+          "recall": 0.9567068843151171,
+          "f1": 0.9580668088130775,
+          "support": 1409
+        },
+        "fear": {
+          "precision": 0.9612842304060434,
+          "recall": 0.956766917293233,
+          "f1": 0.959020254357042,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.939622641509434,
+          "recall": 0.9431818181818182,
+          "f1": 0.941398865784499,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          3039,
+          30,
+          13,
+          23,
+          12,
+          7
+        ],
+        [
+          27,
+          3398,
+          21,
+          19,
+          11,
+          6
+        ],
+        [
+          2,
+          6,
+          646,
+          2,
+          0,
+          1
+        ],
+        [
+          23,
+          23,
+          4,
+          1348,
+          11,
+          0
+        ],
+        [
+          10,
+          18,
+          4,
+          12,
+          1018,
+          2
+        ],
+        [
+          1,
+          3,
+          3,
+          1,
+          7,
+          249
+        ]
+      ],
+      "fit_seconds": 4.18694559999949,
+      "prediction_seconds": 0.051022999999986496,
+      "vectorization_seconds": 4.119781100000182,
+      "sparse_matrices_mb": 19.493087768554688,
+      "memory_mb": {
+        "working_set_mb": 228.2265625,
+        "peak_working_set_mb": null
+      },
+      "metrics_source": "saved Phase 2 baseline; not retrained"
+    },
+    {
+      "feature": "word_1_3",
+      "feature_spec": {
+        "name": "word_1_3",
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          3
+        ]
+      },
+      "C": 1.0,
+      "accuracy": 0.9691,
+      "macro_f1": 0.9611148281698308,
+      "balanced_accuracy": 0.9646090588304549,
+      "per_class": {
+        "sadness": {
+          "precision": 0.9787234042553191,
+          "recall": 0.971830985915493,
+          "f1": 0.9752650176678446,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9761151079136691,
+          "recall": 0.974152785755313,
+          "f1": 0.9751329596090269,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.9375,
+          "recall": 0.9817351598173516,
+          "f1": 0.9591078066914498,
+          "support": 657
+        },
+        "anger": {
+          "precision": 0.9614285714285714,
+          "recall": 0.9552874378992193,
+          "f1": 0.9583481666073336,
+          "support": 1409
+        },
+        "fear": {
+          "precision": 0.9569691300280636,
+          "recall": 0.9614661654135338,
+          "f1": 0.9592123769338959,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.9360902255639098,
+          "recall": 0.9431818181818182,
+          "f1": 0.939622641509434,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          3036,
+          34,
+          12,
+          22,
+          13,
+          7
+        ],
+        [
+          30,
+          3392,
+          23,
+          19,
+          12,
+          6
+        ],
+        [
+          3,
+          6,
+          645,
+          2,
+          0,
+          1
+        ],
+        [
+          22,
+          24,
+          3,
+          1346,
+          13,
+          1
+        ],
+        [
+          10,
+          17,
+          2,
+          10,
+          1023,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          1,
+          8,
+          249
+        ]
+      ],
+      "fit_seconds": 5.100499199999831,
+      "prediction_seconds": 0.04392869999992399,
+      "vectorization_seconds": 6.672720300000037,
+      "sparse_matrices_mb": 23.461692810058594,
+      "memory_mb": {
+        "working_set_mb": 335.734375,
+        "peak_working_set_mb": 461.3125
+      },
+      "metrics_source": "trained in Phase 3; total feature stage 11.82s"
+    },
+    {
+      "feature": "char_2_5",
+      "feature_spec": {
+        "name": "char_2_5",
+        "analyzer": "char",
+        "ngram_range": [
+          2,
+          5
+        ]
+      },
+      "C": 1.0,
+      "accuracy": 0.9561,
+      "macro_f1": 0.9483649696359834,
+      "balanced_accuracy": 0.9556121647319067,
+      "per_class": {
+        "sadness": {
+          "precision": 0.9665379665379665,
+          "recall": 0.9615877080665813,
+          "f1": 0.9640564826700898,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9661066048667439,
+          "recall": 0.9577828834003447,
+          "f1": 0.9619267378136718,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.9121037463976945,
+          "recall": 0.9634703196347032,
+          "f1": 0.9370836417468542,
+          "support": 657
+        },
+        "anger": {
+          "precision": 0.949964260185847,
+          "recall": 0.943222143364088,
+          "f1": 0.9465811965811965,
+          "support": 1409
+        },
+        "fear": {
+          "precision": 0.941066417212348,
+          "recall": 0.9454887218045113,
+          "f1": 0.943272386310361,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.9136690647482014,
+          "recall": 0.9621212121212122,
+          "f1": 0.9372693726937269,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          3004,
+          45,
+          21,
+          27,
+          17,
+          10
+        ],
+        [
+          51,
+          3335,
+          30,
+          28,
+          29,
+          9
+        ],
+        [
+          5,
+          12,
+          633,
+          3,
+          2,
+          2
+        ],
+        [
+          29,
+          37,
+          5,
+          1329,
+          9,
+          0
+        ],
+        [
+          19,
+          21,
+          4,
+          11,
+          1006,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          1,
+          6,
+          254
+        ]
+      ],
+      "fit_seconds": 15.089864300000045,
+      "prediction_seconds": 0.0869155000000319,
+      "vectorization_seconds": 22.33499370000027,
+      "sparse_matrices_mb": 224.15008544921875,
+      "memory_mb": {
+        "working_set_mb": 421.328125,
+        "peak_working_set_mb": 1140.34375
+      },
+      "metrics_source": "trained in Phase 3; total feature stage 37.51s"
+    },
+    {
+      "feature": "char_3_5",
+      "feature_spec": {
+        "name": "char_3_5",
+        "analyzer": "char",
+        "ngram_range": [
+          3,
+          5
+        ]
+      },
+      "C": 1.0,
+      "accuracy": 0.9575,
+      "macro_f1": 0.9500102979214896,
+      "balanced_accuracy": 0.9564039902947495,
+      "per_class": {
+        "sadness": {
+          "precision": 0.9653957065043255,
+          "recall": 0.9644686299615877,
+          "f1": 0.9649319455564451,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9683782999709892,
+          "recall": 0.9586444572085009,
+          "f1": 0.96348679463126,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.9204052098408104,
+          "recall": 0.9680365296803652,
+          "f1": 0.9436201780415431,
+          "support": 657
+        },
+        "anger": {
+          "precision": 0.9519713261648746,
+          "recall": 0.9425124201561391,
+          "f1": 0.9472182596291013,
+          "support": 1409
+        },
+        "fear": {
+          "precision": 0.9411214953271028,
+          "recall": 0.9464285714285714,
+          "f1": 0.943767572633552,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.9166666666666666,
+          "recall": 0.9583333333333334,
+          "f1": 0.937037037037037,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          3013,
+          42,
+          19,
+          24,
+          17,
+          9
+        ],
+        [
+          51,
+          3338,
+          28,
+          29,
+          27,
+          9
+        ],
+        [
+          5,
+          10,
+          636,
+          2,
+          2,
+          2
+        ],
+        [
+          30,
+          37,
+          4,
+          1328,
+          10,
+          0
+        ],
+        [
+          21,
+          19,
+          3,
+          11,
+          1007,
+          3
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          7,
+          253
+        ]
+      ],
+      "fit_seconds": 12.676647600000251,
+      "prediction_seconds": 0.06868269999995391,
+      "vectorization_seconds": 18.918481599999723,
+      "sparse_matrices_mb": 179.88665771484375,
+      "memory_mb": {
+        "working_set_mb": 377.45703125,
+        "peak_working_set_mb": 1140.34375
+      },
+      "metrics_source": "trained in Phase 3; total feature stage 31.66s"
+    },
+    {
+      "feature": "combined_word_1_2_char_3_5",
+      "feature_spec": {
+        "name": "combined_word_1_2_char_3_5",
+        "analyzer": "word+char",
+        "word_config": "word_1_2",
+        "char_config": "char_3_5"
+      },
+      "C": 1.0,
+      "accuracy": 0.9698,
+      "macro_f1": 0.9635160050538629,
+      "balanced_accuracy": 0.9649450578038583,
+      "per_class": {
+        "sadness": {
+          "precision": 0.9741048593350383,
+          "recall": 0.9753521126760564,
+          "f1": 0.9747280870121561,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9772465437788018,
+          "recall": 0.9744399770246984,
+          "f1": 0.9758412424503883,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.9412628487518355,
+          "recall": 0.9756468797564688,
+          "f1": 0.9581464872944694,
+          "support": 657
+        },
+        "anger": {
+          "precision": 0.964924838940587,
+          "recall": 0.9567068843151171,
+          "f1": 0.9607982893799002,
+          "support": 1409
+        },
+        "fear": {
+          "precision": 0.9612842304060434,
+          "recall": 0.956766917293233,
+          "f1": 0.959020254357042,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.9543726235741445,
+          "recall": 0.9507575757575758,
+          "f1": 0.952561669829222,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          3047,
+          25,
+          13,
+          19,
+          14,
+          6
+        ],
+        [
+          34,
+          3393,
+          21,
+          16,
+          13,
+          5
+        ],
+        [
+          3,
+          10,
+          641,
+          1,
+          1,
+          1
+        ],
+        [
+          26,
+          26,
+          3,
+          1348,
+          6,
+          0
+        ],
+        [
+          17,
+          16,
+          1,
+          12,
+          1018,
+          0
+        ],
+        [
+          1,
+          2,
+          2,
+          1,
+          7,
+          251
+        ]
+      ],
+      "fit_seconds": 14.547603300000446,
+      "prediction_seconds": 0.07428429999981745,
+      "vectorization_seconds": 20.953805499999362,
+      "sparse_matrices_mb": 199.03641510009766,
+      "memory_mb": {
+        "working_set_mb": 434.078125,
+        "peak_working_set_mb": 1140.34375
+      },
+      "metrics_source": "trained in Phase 3; components selected on validation; total feature stage 35.58s"
+    }
+  ],
+  "c_sweep": [
+    {
+      "feature": "combined_word_1_2_char_3_5",
+      "feature_spec": {
+        "name": "combined_word_1_2_char_3_5",
+        "analyzer": "word+char",
+        "word_config": "word_1_2",
+        "char_config": "char_3_5"
+      },
+      "C": 0.1,
+      "accuracy": 0.9632,
+      "macro_f1": 0.956276930626002,
+      "balanced_accuracy": 0.9665554234444579,
+      "per_class": {
+        "sadness": {
+          "precision": 0.9769704832954914,
+          "recall": 0.9641485275288092,
+          "f1": 0.9705171580473658,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9750145264381174,
+          "recall": 0.9638139000574383,
+          "f1": 0.9693818601964183,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.9139633286318759,
+          "recall": 0.9863013698630136,
+          "f1": 0.9487554904831625,
+          "support": 657
+        },
+        "anger": {
+          "precision": 0.9523809523809523,
+          "recall": 0.9510290986515259,
+          "f1": 0.9517045454545454,
+          "support": 1409
+        },
+        "fear": {
+          "precision": 0.9443413729128015,
+          "recall": 0.956766917293233,
+          "f1": 0.9505135387488328,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.9181494661921709,
+          "recall": 0.9772727272727273,
+          "f1": 0.9467889908256881,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          3012,
+          34,
+          20,
+          31,
+          18,
+          9
+        ],
+        [
+          35,
+          3356,
+          31,
+          23,
+          28,
+          9
+        ],
+        [
+          2,
+          4,
+          648,
+          1,
+          1,
+          1
+        ],
+        [
+          22,
+          31,
+          6,
+          1340,
+          9,
+          1
+        ],
+        [
+          12,
+          17,
+          3,
+          11,
+          1018,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          4,
+          258
+        ]
+      ],
+      "fit_seconds": 8.649016400000619,
+      "prediction_seconds": 0.0687857000002623,
+      "vectorization_seconds": 20.953805499999362,
+      "sparse_matrices_mb": 199.03641510009766,
+      "memory_mb": {
+        "working_set_mb": 433.94140625,
+        "peak_working_set_mb": 1140.34375
+      },
+      "metrics_source": "trained in Phase 3"
+    },
+    {
+      "feature": "combined_word_1_2_char_3_5",
+      "feature_spec": {
+        "name": "combined_word_1_2_char_3_5",
+        "analyzer": "word+char",
+        "word_config": "word_1_2",
+        "char_config": "char_3_5"
+      },
+      "C": 0.5,
+      "accuracy": 0.9688,
+      "macro_f1": 0.9621747549208238,
+      "balanced_accuracy": 0.9658847714622443,
+      "per_class": {
+        "sadness": {
+          "precision": 0.9759152215799615,
+          "recall": 0.9727912932138284,
+          "f1": 0.9743507534466175,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9777456647398844,
+          "recall": 0.9715680643308443,
+          "f1": 0.9746470757706712,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.9359534206695779,
+          "recall": 0.9786910197869102,
+          "f1": 0.9568452380952381,
+          "support": 657
+        },
+        "anger": {
+          "precision": 0.9588068181818182,
+          "recall": 0.9581263307310149,
+          "f1": 0.9584664536741214,
+          "support": 1409
+        },
+        "fear": {
+          "precision": 0.9595864661654135,
+          "recall": 0.9595864661654135,
+          "f1": 0.9595864661654135,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.9438202247191011,
+          "recall": 0.9545454545454546,
+          "f1": 0.9491525423728814,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          3039,
+          29,
+          14,
+          22,
+          14,
+          6
+        ],
+        [
+          33,
+          3383,
+          23,
+          22,
+          15,
+          6
+        ],
+        [
+          3,
+          8,
+          643,
+          1,
+          1,
+          1
+        ],
+        [
+          25,
+          25,
+          3,
+          1350,
+          6,
+          0
+        ],
+        [
+          13,
+          14,
+          2,
+          12,
+          1021,
+          2
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          7,
+          252
+        ]
+      ],
+      "fit_seconds": 17.752219799999693,
+      "prediction_seconds": 0.06949899999926856,
+      "vectorization_seconds": 20.953805499999362,
+      "sparse_matrices_mb": 199.03641510009766,
+      "memory_mb": {
+        "working_set_mb": 433.9453125,
+        "peak_working_set_mb": 1140.34375
+      },
+      "metrics_source": "trained in Phase 3"
+    },
+    {
+      "feature": "combined_word_1_2_char_3_5",
+      "feature_spec": {
+        "name": "combined_word_1_2_char_3_5",
+        "analyzer": "word+char",
+        "word_config": "word_1_2",
+        "char_config": "char_3_5"
+      },
+      "C": 1.0,
+      "accuracy": 0.9698,
+      "macro_f1": 0.9635160050538629,
+      "balanced_accuracy": 0.9649450578038583,
+      "per_class": {
+        "sadness": {
+          "precision": 0.9741048593350383,
+          "recall": 0.9753521126760564,
+          "f1": 0.9747280870121561,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9772465437788018,
+          "recall": 0.9744399770246984,
+          "f1": 0.9758412424503883,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.9412628487518355,
+          "recall": 0.9756468797564688,
+          "f1": 0.9581464872944694,
+          "support": 657
+        },
+        "anger": {
+          "precision": 0.964924838940587,
+          "recall": 0.9567068843151171,
+          "f1": 0.9607982893799002,
+          "support": 1409
+        },
+        "fear": {
+          "precision": 0.9612842304060434,
+          "recall": 0.956766917293233,
+          "f1": 0.959020254357042,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.9543726235741445,
+          "recall": 0.9507575757575758,
+          "f1": 0.952561669829222,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          3047,
+          25,
+          13,
+          19,
+          14,
+          6
+        ],
+        [
+          34,
+          3393,
+          21,
+          16,
+          13,
+          5
+        ],
+        [
+          3,
+          10,
+          641,
+          1,
+          1,
+          1
+        ],
+        [
+          26,
+          26,
+          3,
+          1348,
+          6,
+          0
+        ],
+        [
+          17,
+          16,
+          1,
+          12,
+          1018,
+          0
+        ],
+        [
+          1,
+          2,
+          2,
+          1,
+          7,
+          251
+        ]
+      ],
+      "fit_seconds": 14.547603300000446,
+      "prediction_seconds": 0.07428429999981745,
+      "vectorization_seconds": 20.953805499999362,
+      "sparse_matrices_mb": 199.03641510009766,
+      "memory_mb": {
+        "working_set_mb": 434.078125,
+        "peak_working_set_mb": 1140.34375
+      },
+      "metrics_source": "reused feature-comparison C=1 result"
+    },
+    {
+      "feature": "combined_word_1_2_char_3_5",
+      "feature_spec": {
+        "name": "combined_word_1_2_char_3_5",
+        "analyzer": "word+char",
+        "word_config": "word_1_2",
+        "char_config": "char_3_5"
+      },
+      "C": 2.0,
+      "accuracy": 0.9694,
+      "macro_f1": 0.9622509573932566,
+      "balanced_accuracy": 0.9617465079804536,
+      "per_class": {
+        "sadness": {
+          "precision": 0.973827002872646,
+          "recall": 0.9766325224071702,
+          "f1": 0.9752277449256832,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9753015508328546,
+          "recall": 0.9753015508328546,
+          "f1": 0.9753015508328546,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.9436201780415431,
+          "recall": 0.9680365296803652,
+          "f1": 0.9556724267468069,
+          "support": 657
+        },
+        "anger": {
+          "precision": 0.9655667144906743,
+          "recall": 0.9552874378992193,
+          "f1": 0.9603995718872637,
+          "support": 1409
+        },
+        "fear": {
+          "precision": 0.9612476370510397,
+          "recall": 0.9558270676691729,
+          "f1": 0.9585296889726673,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.9575289575289575,
+          "recall": 0.9393939393939394,
+          "f1": 0.9483747609942639,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          3051,
+          23,
+          13,
+          18,
+          14,
+          5
+        ],
+        [
+          35,
+          3396,
+          19,
+          16,
+          11,
+          5
+        ],
+        [
+          4,
+          14,
+          636,
+          1,
+          1,
+          1
+        ],
+        [
+          26,
+          28,
+          3,
+          1346,
+          6,
+          0
+        ],
+        [
+          16,
+          18,
+          1,
+          12,
+          1017,
+          0
+        ],
+        [
+          1,
+          3,
+          2,
+          1,
+          9,
+          248
+        ]
+      ],
+      "fit_seconds": 20.0988926,
+      "prediction_seconds": 0.07235299999956624,
+      "vectorization_seconds": 20.953805499999362,
+      "sparse_matrices_mb": 199.03641510009766,
+      "memory_mb": {
+        "working_set_mb": 433.9453125,
+        "peak_working_set_mb": 1140.34375
+      },
+      "metrics_source": "trained in Phase 3"
+    },
+    {
+      "feature": "word_1_2",
+      "feature_spec": {
+        "name": "word_1_2",
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "C": 0.1,
+      "accuracy": 0.9626,
+      "macro_f1": 0.9556391976634696,
+      "balanced_accuracy": 0.9667950936473519,
+      "per_class": {
+        "sadness": {
+          "precision": 0.9775024453863711,
+          "recall": 0.9596670934699104,
+          "f1": 0.9685026651591019,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9738751814223512,
+          "recall": 0.9635267087880528,
+          "f1": 0.9686733073480583,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.9029126213592233,
+          "recall": 0.9908675799086758,
+          "f1": 0.9448476052249637,
+          "support": 657
+        },
+        "anger": {
+          "precision": 0.9545777146912704,
+          "recall": 0.9545777146912704,
+          "f1": 0.9545777146912704,
+          "support": 1409
+        },
+        "fear": {
+          "precision": 0.9461966604823747,
+          "recall": 0.9586466165413534,
+          "f1": 0.9523809523809523,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.9178571428571428,
+          "recall": 0.9734848484848485,
+          "f1": 0.9448529411764706,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          2998,
+          43,
+          25,
+          30,
+          20,
+          8
+        ],
+        [
+          37,
+          3355,
+          34,
+          22,
+          24,
+          10
+        ],
+        [
+          1,
+          3,
+          651,
+          1,
+          0,
+          1
+        ],
+        [
+          21,
+          26,
+          5,
+          1345,
+          11,
+          1
+        ],
+        [
+          10,
+          17,
+          4,
+          10,
+          1020,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          3,
+          257
+        ]
+      ],
+      "fit_seconds": 2.3189323999995395,
+      "prediction_seconds": 0.04025679999995191,
+      "vectorization_seconds": 4.119781100000182,
+      "sparse_matrices_mb": 19.493087768554688,
+      "memory_mb": {
+        "working_set_mb": 219.859375,
+        "peak_working_set_mb": 1140.34375
+      },
+      "metrics_source": "trained in Phase 3"
+    },
+    {
+      "feature": "word_1_2",
+      "feature_spec": {
+        "name": "word_1_2",
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "C": 0.5,
+      "accuracy": 0.9693,
+      "macro_f1": 0.9616080486802275,
+      "balanced_accuracy": 0.9670114755857563,
+      "per_class": {
+        "sadness": {
+          "precision": 0.9806013579049466,
+          "recall": 0.9708706786171575,
+          "f1": 0.9757117580826765,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9780727062896711,
+          "recall": 0.9735784032165422,
+          "f1": 0.9758203799654577,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.927038626609442,
+          "recall": 0.9863013698630136,
+          "f1": 0.9557522123893806,
+          "support": 657
+        },
+        "anger": {
+          "precision": 0.9581263307310149,
+          "recall": 0.9581263307310149,
+          "f1": 0.9581263307310149,
+          "support": 1409
+        },
+        "fear": {
+          "precision": 0.9586466165413534,
+          "recall": 0.9586466165413534,
+          "f1": 0.9586466165413534,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.9368029739776952,
+          "recall": 0.9545454545454546,
+          "f1": 0.9455909943714822,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          3033,
+          30,
+          15,
+          24,
+          15,
+          7
+        ],
+        [
+          28,
+          3390,
+          25,
+          21,
+          12,
+          6
+        ],
+        [
+          1,
+          5,
+          648,
+          2,
+          0,
+          1
+        ],
+        [
+          21,
+          22,
+          4,
+          1350,
+          11,
+          1
+        ],
+        [
+          10,
+          17,
+          4,
+          11,
+          1020,
+          2
+        ],
+        [
+          0,
+          2,
+          3,
+          1,
+          6,
+          252
+        ]
+      ],
+      "fit_seconds": 3.1229247000001124,
+      "prediction_seconds": 0.04135330000008253,
+      "vectorization_seconds": 4.119781100000182,
+      "sparse_matrices_mb": 19.493087768554688,
+      "memory_mb": {
+        "working_set_mb": 220.640625,
+        "peak_working_set_mb": 1140.34375
+      },
+      "metrics_source": "trained in Phase 3"
+    },
+    {
+      "feature": "word_1_2",
+      "feature_spec": {
+        "name": "word_1_2",
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "C": 1.0,
+      "accuracy": 0.9698,
+      "macro_f1": 0.9616014003559618,
+      "balanced_accuracy": 0.9647633460346992,
+      "per_class": {
+        "sadness": {
+          "precision": 0.9796905222437138,
+          "recall": 0.9727912932138284,
+          "f1": 0.9762287182781882,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9769982748706153,
+          "recall": 0.9758759333716255,
+          "f1": 0.9764367816091954,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.934876989869754,
+          "recall": 0.9832572298325722,
+          "f1": 0.9584569732937686,
+          "support": 657
+        },
+        "anger": {
+          "precision": 0.9594306049822064,
+          "recall": 0.9567068843151171,
+          "f1": 0.9580668088130775,
+          "support": 1409
+        },
+        "fear": {
+          "precision": 0.9612842304060434,
+          "recall": 0.956766917293233,
+          "f1": 0.959020254357042,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.939622641509434,
+          "recall": 0.9431818181818182,
+          "f1": 0.941398865784499,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          3039,
+          30,
+          13,
+          23,
+          12,
+          7
+        ],
+        [
+          27,
+          3398,
+          21,
+          19,
+          11,
+          6
+        ],
+        [
+          2,
+          6,
+          646,
+          2,
+          0,
+          1
+        ],
+        [
+          23,
+          23,
+          4,
+          1348,
+          11,
+          0
+        ],
+        [
+          10,
+          18,
+          4,
+          12,
+          1018,
+          2
+        ],
+        [
+          1,
+          3,
+          3,
+          1,
+          7,
+          249
+        ]
+      ],
+      "fit_seconds": 4.18694559999949,
+      "prediction_seconds": 0.051022999999986496,
+      "vectorization_seconds": 4.119781100000182,
+      "sparse_matrices_mb": 19.493087768554688,
+      "memory_mb": {
+        "working_set_mb": 152.46875,
+        "peak_working_set_mb": 152.46875
+      },
+      "metrics_source": "saved Phase 2 baseline; not retrained"
+    },
+    {
+      "feature": "word_1_2",
+      "feature_spec": {
+        "name": "word_1_2",
+        "analyzer": "word",
+        "ngram_range": [
+          1,
+          2
+        ]
+      },
+      "C": 2.0,
+      "accuracy": 0.9706,
+      "macro_f1": 0.9631378592658257,
+      "balanced_accuracy": 0.9636974148662919,
+      "per_class": {
+        "sadness": {
+          "precision": 0.978818998716303,
+          "recall": 0.9763124199743918,
+          "f1": 0.9775641025641025,
+          "support": 3124
+        },
+        "joy": {
+          "precision": 0.9756237453398336,
+          "recall": 0.9770246984491672,
+          "f1": 0.9763237193284546,
+          "support": 3482
+        },
+        "love": {
+          "precision": 0.9427312775330396,
+          "recall": 0.9771689497716894,
+          "f1": 0.9596412556053812,
+          "support": 657
+        },
+        "anger": {
+          "precision": 0.9620886981402003,
+          "recall": 0.9545777146912704,
+          "f1": 0.9583184894905593,
+          "support": 1409
+        },
+        "fear": {
+          "precision": 0.9631379962192816,
+          "recall": 0.9577067669172933,
+          "f1": 0.9604147031102733,
+          "support": 1064
+        },
+        "surprise": {
+          "precision": 0.9538461538461539,
+          "recall": 0.9393939393939394,
+          "f1": 0.9465648854961832,
+          "support": 264
+        }
+      },
+      "confusion_matrix": [
+        [
+          3050,
+          29,
+          9,
+          20,
+          11,
+          5
+        ],
+        [
+          29,
+          3402,
+          19,
+          18,
+          9,
+          5
+        ],
+        [
+          2,
+          10,
+          642,
+          2,
+          0,
+          1
+        ],
+        [
+          23,
+          25,
+          4,
+          1345,
+          12,
+          0
+        ],
+        [
+          11,
+          17,
+          4,
+          12,
+          1019,
+          1
+        ],
+        [
+          1,
+          4,
+          3,
+          1,
+          7,
+          248
+        ]
+      ],
+      "fit_seconds": 5.195733700000346,
+      "prediction_seconds": 0.03963519999979326,
+      "vectorization_seconds": 4.119781100000182,
+      "sparse_matrices_mb": 19.493087768554688,
+      "memory_mb": {
+        "working_set_mb": 219.87890625,
+        "peak_working_set_mb": 1140.34375
+      },
+      "metrics_source": "trained in Phase 3"
+    }
+  ],
+  "tuned_feature_names": [
+    "combined_word_1_2_char_3_5",
+    "word_1_2"
+  ],
+  "selected_model": {
+    "feature": "combined_word_1_2_char_3_5",
+    "feature_spec": {
+      "name": "combined_word_1_2_char_3_5",
+      "analyzer": "word+char",
+      "word_config": "word_1_2",
+      "char_config": "char_3_5"
+    },
+    "C": 1.0,
+    "accuracy": 0.9698,
+    "macro_f1": 0.9635160050538629,
+    "balanced_accuracy": 0.9649450578038583,
+    "per_class": {
+      "sadness": {
+        "precision": 0.9741048593350383,
+        "recall": 0.9753521126760564,
+        "f1": 0.9747280870121561,
+        "support": 3124
+      },
+      "joy": {
+        "precision": 0.9772465437788018,
+        "recall": 0.9744399770246984,
+        "f1": 0.9758412424503883,
+        "support": 3482
+      },
+      "love": {
+        "precision": 0.9412628487518355,
+        "recall": 0.9756468797564688,
+        "f1": 0.9581464872944694,
+        "support": 657
+      },
+      "anger": {
+        "precision": 0.964924838940587,
+        "recall": 0.9567068843151171,
+        "f1": 0.9607982893799002,
+        "support": 1409
+      },
+      "fear": {
+        "precision": 0.9612842304060434,
+        "recall": 0.956766917293233,
+        "f1": 0.959020254357042,
+        "support": 1064
+      },
+      "surprise": {
+        "precision": 0.9543726235741445,
+        "recall": 0.9507575757575758,
+        "f1": 0.952561669829222,
+        "support": 264
+      }
+    },
+    "confusion_matrix": [
+      [
+        3047,
+        25,
+        13,
+        19,
+        14,
+        6
+      ],
+      [
+        34,
+        3393,
+        21,
+        16,
+        13,
+        5
+      ],
+      [
+        3,
+        10,
+        641,
+        1,
+        1,
+        1
+      ],
+      [
+        26,
+        26,
+        3,
+        1348,
+        6,
+        0
+      ],
+      [
+        17,
+        16,
+        1,
+        12,
+        1018,
+        0
+      ],
+      [
+        1,
+        2,
+        2,
+        1,
+        7,
+        251
+      ]
+    ],
+    "fit_seconds": 14.547603300000446,
+    "prediction_seconds": 0.07428429999981745,
+    "vectorization_seconds": 20.953805499999362,
+    "sparse_matrices_mb": 199.03641510009766,
+    "memory_mb": {
+      "working_set_mb": 434.078125,
+      "peak_working_set_mb": 1140.34375
+    },
+    "metrics_source": "reused feature-comparison C=1 result"
+  },
+  "memory_checkpoints_mb": {
+    "process_start": {
+      "working_set_mb": 137.6328125,
+      "peak_working_set_mb": 137.6328125
+    },
+    "after_loading_train_and_validation": {
+      "working_set_mb": 152.46875,
+      "peak_working_set_mb": 152.46875
+    },
+    "after_word_1_3_vectorization": {
+      "working_set_mb": 326.0,
+      "peak_working_set_mb": 461.3125
+    },
+    "after_word_1_3_fit": {
+      "working_set_mb": 335.734375,
+      "peak_working_set_mb": 461.3125
+    },
+    "after_char_2_5_vectorization": {
+      "working_set_mb": 425.2421875,
+      "peak_working_set_mb": 699.0703125
+    },
+    "after_char_2_5_fit": {
+      "working_set_mb": 421.328125,
+      "peak_working_set_mb": 1140.34375
+    },
+    "after_char_3_5_vectorization": {
+      "working_set_mb": 377.1953125,
+      "peak_working_set_mb": 1140.34375
+    },
+    "after_char_3_5_fit": {
+      "working_set_mb": 377.45703125,
+      "peak_working_set_mb": 1140.34375
+    },
+    "after_combined_vectorization": {
+      "working_set_mb": 429.3984375,
+      "peak_working_set_mb": 1140.34375
+    },
+    "after_combined_fit": {
+      "working_set_mb": 434.078125,
+      "peak_working_set_mb": 1140.34375
+    },
+    "after_tuning_combined_word_1_2_char_3_5_vectorization": {
+      "working_set_mb": 422.83203125,
+      "peak_working_set_mb": 1140.34375
+    },
+    "after_combined_word_1_2_char_3_5_C_0.1": {
+      "working_set_mb": 433.94140625,
+      "peak_working_set_mb": 1140.34375
+    },
+    "after_combined_word_1_2_char_3_5_C_0.5": {
+      "working_set_mb": 433.9453125,
+      "peak_working_set_mb": 1140.34375
+    },
+    "after_combined_word_1_2_char_3_5_C_2.0": {
+      "working_set_mb": 433.9453125,
+      "peak_working_set_mb": 1140.34375
+    },
+    "after_tuning_word_1_2_vectorization": {
+      "working_set_mb": 226.25390625,
+      "peak_working_set_mb": 1140.34375
+    },
+    "after_word_1_2_C_0.1": {
+      "working_set_mb": 219.859375,
+      "peak_working_set_mb": 1140.34375
+    },
+    "after_word_1_2_C_0.5": {
+      "working_set_mb": 220.640625,
+      "peak_working_set_mb": 1140.34375
+    },
+    "after_word_1_2_C_2.0": {
+      "working_set_mb": 219.87890625,
+      "peak_working_set_mb": 1140.34375
+    }
+  },
+  "total_runtime_seconds": 237.16841139999997,
+  "memory_notes": "Sparse matrix sizes are calculated from CSR data/index buffers. Windows process working-set memory is sampled at phase checkpoints; it is not a continuous peak trace."
+}

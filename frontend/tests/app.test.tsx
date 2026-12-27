@@ -2,9 +2,11 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { expect, test, vi } from 'vitest'
-import { App } from '../src/App'
+import { App } from './signedIn'
 import type { Prediction } from '../src/api/types'
 import { close, happy, healthy, json, negated, unknown } from './fixtures'
+
+vi.mock('../src/api/history', () => import('./noHistory'))
 
 function open(reply: (text: string) => Response | Promise<Response>, health: () => Response = () => json(healthy)) {
   const fetch = vi.fn(async (url: string, init?: RequestInit) =>

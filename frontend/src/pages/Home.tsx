@@ -124,7 +124,7 @@ export function Home({ onConnectionProblem }: { onConnectionProblem: () => void 
           ))}
         </ul>
         <p className="mt-6 max-w-3xl text-sm text-muted">
-          Treat every answer as a guess. The model learned from Twitter messages, always picks one of six emotions, and ignores emoji and words like “not”.
+          Treat every answer as a guess. The model learned from Twitter messages, always picks one of six emotions, ignores emoji and often misreads words like “not”.
         </p>
       </section>
     </>

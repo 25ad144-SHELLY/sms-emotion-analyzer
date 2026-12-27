@@ -2,11 +2,13 @@ import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { BrowserRouter } from 'react-router'
 import { beforeEach, expect, test, vi } from 'vitest'
-import { App } from '../src/App'
+import { App } from './signedIn'
 import type { Explanation } from '../src/api/types'
-import { clearHistory } from '../src/lib/history'
+import { forgetPassedMessages } from '../src/lib/passedMessages'
 import replies from './explain-replies.json'
 import { happy, healthy, json } from './fixtures'
+
+vi.mock('../src/api/history', () => import('./noHistory'))
 
 const SECRET = 'a made-up private message'
 
@@ -39,7 +41,7 @@ test('going back to an explained message still shows it, until the history is cl
   const first = render(<BrowserRouter><App /></BrowserRouter>)
   expect(await screen.findByLabelText('Message')).toHaveValue(SECRET)
   first.unmount()
-  clearHistory()
+  forgetPassedMessages() // clearing the history does this
   render(<BrowserRouter><App /></BrowserRouter>)
   expect(screen.getByLabelText('Message')).toHaveValue('')
   expect(screen.getByText('Your explanation will appear here')).toBeVisible()
