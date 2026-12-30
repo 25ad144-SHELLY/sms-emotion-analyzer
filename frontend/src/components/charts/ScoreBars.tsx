@@ -1,10 +1,10 @@
-import { type Emotion, EMOTIONS } from '../../api/types'
-import { EMOTION_VIEW } from '../../lib/emotions'
+import type { Scores } from '../../api/types'
+import { EMOTION_VIEW, scoredEmotions } from '../../lib/emotions'
 import { formatScore } from '../../lib/text'
 
 /** SVM scores, highest first, as bars on either side of zero. */
-export function ScoreBars({ scores }: { scores: Record<Emotion, number> }) {
-  const rows = EMOTIONS.map((emotion) => ({ emotion, score: scores[emotion] })).sort((a, b) => b.score - a.score)
+export function ScoreBars({ scores }: { scores: Scores }) {
+  const rows = scoredEmotions(scores).map((emotion) => ({ emotion, score: scores[emotion]! })).sort((a, b) => b.score - a.score)
   const low = Math.min(-1, ...rows.map((r) => r.score))
   const high = Math.max(1, ...rows.map((r) => r.score))
   const at = (value: number) => ((value - low) / (high - low)) * 100

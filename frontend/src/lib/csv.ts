@@ -1,5 +1,6 @@
 import Papa from 'papaparse'
-import { EMOTIONS, MAX_TEXT_CHARS, type Prediction } from '../api/types'
+import { type Emotion, MAX_TEXT_CHARS, type Prediction } from '../api/types'
+import { listedEmotions } from './emotions'
 import { charCount, isBlank } from './text'
 
 export const MAX_ROWS = 5000
@@ -77,15 +78,17 @@ export function prepareRows(grid: string[][], hasHeader: boolean, column: number
     })
 }
 
-const RESULT_COLUMNS = [
+const resultColumns = (emotions: readonly Emotion[]) => [
   'emotion', 'runner_up', 'status', 'margin', 'threshold', 'uncertainty_reasons', 'warnings',
-  ...EMOTIONS.map((e) => `score_${e}`), 'note',
+  ...emotions.map((e) => `score_${e}`), 'note',
 ].map((name) => `emotis_${name}`)
 
 /** The original columns followed by the results. Every original row is kept, in order. */
 export function buildCsv(
   names: string[], rows: BatchRow[], results: ReadonlyMap<number, Prediction>, rejected: ReadonlyMap<number, string>,
 ): string {
+  const emotions = listedEmotions([...results.values()].some((p) => p.scores.neutral !== undefined))
+  const added = resultColumns(emotions)
   const width = Math.max(names.length, ...rows.map((r) => r.cells.length))
   const original = Array.from({ length: width }, (_, i) => names[i] ?? `Column ${i + 1}`)
   const data = rows.map((r) => {
@@ -93,16 +96,16 @@ export function buildCsv(
     const p = results.get(r.row)
     if (!p) {
       const reason = r.problem ?? rejected.get(r.row)
-      return [...cells, ...RESULT_COLUMNS.slice(1).map(() => ''), reason ? `Skipped: ${reason}` : 'Not analyzed']
+      return [...cells, ...added.slice(1).map(() => ''), reason ? `Skipped: ${reason}` : 'Not analyzed']
     }
     return [
       ...cells, p.emotion, p.runner_up, p.status, p.confidence.margin, p.confidence.threshold,
-      p.uncertainty_reasons.join(' '), p.warnings.join(' '), ...EMOTIONS.map((e) => p.scores[e]), '',
+      p.uncertainty_reasons.join(' '), p.warnings.join(' '), ...emotions.map((e) => p.scores[e] ?? ''), '',
     ]
   })
   // escapeFormulae puts an apostrophe before text such as "=1+1", so a spreadsheet can't run it. Numbers are untouched.
   // Our own pattern is needed: the library's default misses text with more than one line.
-  return '\uFEFF' + Papa.unparse({ fields: [...original, ...RESULT_COLUMNS], data }, { escapeFormulae: /^[=+\-@\t\r]/, newline: '\r\n' })
+  return '\uFEFF' + Papa.unparse({ fields: [...original, ...added], data }, { escapeFormulae: /^[=+\-@\t\r]/, newline: '\r\n' })
 }
 
 export function download(name: string, content: string, type = 'text/csv'): void {

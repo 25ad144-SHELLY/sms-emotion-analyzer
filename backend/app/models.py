@@ -35,7 +35,8 @@ class User(Base):
 class SavedPrediction(Base):
     __tablename__ = "predictions"
     __table_args__ = (
-        CheckConstraint("predicted_emotion IN ('sadness', 'joy', 'love', 'anger', 'fear', 'surprise')", name="known_emotion"),
+        CheckConstraint("predicted_emotion IN ('sadness', 'joy', 'love', 'anger', 'fear', 'surprise', 'neutral')",
+                        name="known_emotion"),
         CheckConstraint("confidence_status IN ('confident', 'uncertain', 'negated')", name="known_status"),
         Index("ix_predictions_user_id_created_at", "user_id", "created_at"),
     )
@@ -47,6 +48,8 @@ class SavedPrediction(Base):
     confidence_status: Mapped[str] = mapped_column(String(16))
     margin: Mapped[float] = mapped_column(Float)
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    received_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    analyzed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class BatchRecord(Base):

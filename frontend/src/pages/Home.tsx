@@ -12,7 +12,7 @@ import { ErrorNotice } from '../components/ui/ErrorNotice'
 import { PRIVACY_NOTE_ID, PrivacyNote } from '../components/ui/PrivacyNote'
 import { useMessageRequest } from '../hooks/useMessageRequest'
 import { breakdown } from '../lib/contributions'
-import { EMOTION_VIEW, TRUST_VIEW, trustOf } from '../lib/emotions'
+import { choiceNote, EMOTION_VIEW, TRUST_VIEW, trustOf } from '../lib/emotions'
 import { HOME_EXAMPLES, TRICKY_EXAMPLE } from '../lib/homeExamples'
 import { isBlank } from '../lib/text'
 
@@ -43,7 +43,7 @@ function Answer({ text, data }: { text: string; data: Explanation }) {
 }
 
 /** Where people start: one box, one tap, and a face that reacts. Nothing tried here is saved. */
-export function Home({ onConnectionProblem }: { onConnectionProblem: () => void }) {
+export function Home({ emotions, onConnectionProblem }: { emotions: readonly Emotion[]; onConnectionProblem: () => void }) {
   const { view, busy, run } = useMessageRequest<Explanation>(explain, onConnectionProblem)
   const [text, setText] = useState('')
   const canSubmit = !busy && !isBlank(text)
@@ -97,7 +97,7 @@ export function Home({ onConnectionProblem }: { onConnectionProblem: () => void 
             </button>
           </p>
         </div>
-        <div ref={face} className="scroll-mt-4 lg:row-span-2"><EmotionStage prediction={data} busy={busy} onPick={(e: Emotion) => tryExample(HOME_EXAMPLES[e])} /></div>
+        <div ref={face} className="scroll-mt-4 lg:row-span-2"><EmotionStage emotions={emotions} prediction={data} busy={busy} onPick={(e: Emotion) => tryExample(HOME_EXAMPLES[e])} /></div>
         <div ref={answer} aria-busy={busy} className={`scroll-mt-5 transition-opacity ${busy ? 'opacity-60' : ''}`}>
           <p role="status" className="sr-only">
             {!busy && data && `${TRUST_VIEW[trustOf(data)].lead}: ${EMOTION_VIEW[data.emotion].label}. ${TRUST_VIEW[trustOf(data)].badge}.`}
@@ -124,7 +124,7 @@ export function Home({ onConnectionProblem }: { onConnectionProblem: () => void 
           ))}
         </ul>
         <p className="mt-6 max-w-3xl text-sm text-muted">
-          Treat every answer as a guess. The model learned from Twitter messages, always picks one of six emotions, ignores emoji and often misreads words like “not”.
+          Treat every answer as a guess. The model learned from Twitter messages, {choiceNote(emotions)}. It ignores emoji and often misreads words like “not”.
         </p>
       </section>
     </>

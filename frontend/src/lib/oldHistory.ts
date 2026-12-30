@@ -1,9 +1,9 @@
-import { EMOTIONS, MAX_TEXT_CHARS } from '../api/types'
+import { MAX_TEXT_CHARS, SIX_EMOTIONS } from '../api/types'
 import { isCount, isRecord } from './guards'
-import { MAX_FILES, MAX_MESSAGES, type SavedFile, type SavedMessage } from './history'
+import { countEmotions, MAX_FILES, MAX_MESSAGES, type SavedFile, type SavedMessage } from './history'
 import { charCount, isBlank } from './text'
 
-/** Where EMOTIS kept the history before there were accounts. It is only read or deleted now, never written. */
+/** Where EMOTIS kept the history before there were accounts, and before neutral. It is only read or deleted now, never written. */
 const KEY = 'emotis.history'
 const MAX_COUNT = 1_000_000
 
@@ -22,7 +22,7 @@ function isMessage(v: unknown): v is SavedMessage {
 function isFile(v: unknown): v is SavedFile {
   if (!isRecord(v) || !isTime(v.at) || typeof v.name !== 'string' || v.name === '' || charCount(v.name) > 255 || !isAmount(v.skipped)) return false
   const { emotions } = v
-  return isRecord(emotions) && EMOTIONS.every((e) => {
+  return isRecord(emotions) && SIX_EMOTIONS.every((e) => {
     const c = emotions[e]
     return isRecord(c) && isAmount(c.count) && isCount(c.sure) && c.sure <= (c.count as number)
   })
@@ -42,7 +42,7 @@ export function readOldHistory(): OldHistory | null {
     messages: messages.map(({ text, at }) => ({ text, at })),
     files: files.map(({ name, at, skipped, emotions }) => ({
       name, at, skipped,
-      emotions: Object.fromEntries(EMOTIONS.map((e) => [e, { count: emotions[e].count, sure: emotions[e].sure }])) as SavedFile['emotions'],
+      emotions: { ...countEmotions([]), ...Object.fromEntries(SIX_EMOTIONS.map((e) => [e, { count: emotions[e].count, sure: emotions[e].sure }])) },
     })),
   }
 }

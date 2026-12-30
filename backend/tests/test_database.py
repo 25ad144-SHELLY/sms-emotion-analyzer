@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from alembic import command
@@ -17,6 +18,7 @@ from sqlalchemy.orm import Session
 from backend.app.config import REPO_ROOT
 from backend.app.db import database_url, make_engine
 from backend.app.models import Base, BatchRecord, SavedPrediction, User
+from backend.app.schemas import EMOTIONS
 
 TABLES = {"users", "predictions", "batch_history", "revoked_tokens"}
 
@@ -79,6 +81,22 @@ def test_defaults(session):
     assert user.save_history is True
     assert user.created_at.utcoffset() is not None and user.updated_at == user.created_at
     assert saved.created_at.utcoffset() is not None
+    assert saved.received_at is None
+    assert saved.analyzed_at is None
+
+
+def test_prediction_event_timestamps_are_optional_and_preserve_created_at(session):
+    user = add_user(session)
+    created = datetime(2025, 1, 1, 12, 0, tzinfo=UTC)
+    received = datetime(2025, 1, 1, 12, 0, 1, tzinfo=UTC)
+    analyzed = received + timedelta(milliseconds=250)
+    saved = prediction(user, created_at=created, received_at=received, analyzed_at=analyzed)
+    session.add(saved)
+    session.flush()
+    session.refresh(saved)
+    assert saved.created_at == created
+    assert saved.received_at == received and saved.received_at.utcoffset() is not None
+    assert saved.analyzed_at == analyzed and saved.analyzed_at.utcoffset() is not None
 
 
 @pytest.mark.parametrize("email", ["a@example.test", "B@example.test"])
@@ -86,6 +104,37 @@ def test_an_email_is_unique_and_lower_case(session, email):
     add_user(session)
     with pytest.raises(IntegrityError):
         add_user(session, email)
+
+
+@pytest.mark.parametrize("emotion", EMOTIONS)
+def test_every_emotion_can_be_saved(session, emotion):
+    session.add(prediction(add_user(session), predicted_emotion=emotion))
+    session.flush()
+
+
+def test_adding_neutral_keeps_what_is_saved_and_is_not_undone_while_it_is_used(empty_database):
+    config, engine = empty_database
+    command.upgrade(config, "0002")
+    with Session(engine) as s:
+        user = add_user(s)
+        s.add_all([prediction(user, predicted_emotion=e) for e in EMOTIONS if e != "neutral"] + [batch(user)])
+        s.commit()
+        s.add(prediction(user, predicted_emotion="neutral"))
+        with pytest.raises(IntegrityError):
+            s.flush()
+    command.upgrade(config, "0003")
+    command.downgrade(config, "0002")  # nothing neutral yet
+    command.upgrade(config, "head")
+    with Session(engine) as s:
+        s.add(prediction(s.scalars(select(User)).one(), predicted_emotion="neutral"))
+        s.commit()
+    with pytest.raises(IntegrityError):
+        command.downgrade(config, "0002")
+    with Session(engine) as s:  # the failed step changed nothing
+        assert sorted(s.scalars(select(SavedPrediction.predicted_emotion))) == sorted(EMOTIONS)
+        assert s.scalar(select(func.count()).select_from(BatchRecord)) == 1
+    with engine.connect() as connection:
+        assert MigrationContext.configure(connection).get_current_revision() == "0003"
 
 
 @pytest.mark.parametrize("make", [

@@ -60,10 +60,12 @@ class History:
             old = self._mine(select(model.id), model).order_by(model.created_at.desc(), model.id).offset(limit)
             self._database.execute(self._mine(delete(model), model).where(model.id.in_(old)))
 
-    def _message(self, text: str, prediction: dict[str, Any], at: Any) -> SavedPrediction:
+    def _message(self, text: str, prediction: dict[str, Any], at: Any,
+                 received_at: datetime | None = None, analyzed_at: datetime | None = None) -> SavedPrediction:
         return SavedPrediction(
             user_id=self._user_id, message=storable(text), predicted_emotion=prediction["emotion"],
-            confidence_status=trust_of(prediction), margin=prediction["confidence"]["margin"], created_at=at)
+            confidence_status=trust_of(prediction), margin=prediction["confidence"]["margin"], created_at=at,
+            received_at=received_at, analyzed_at=analyzed_at)
 
     def _file(self, name: str, skipped: int, emotions: dict[str, dict[str, int]], at: Any) -> BatchRecord:
         total = sum(e["count"] for e in emotions.values())
@@ -76,14 +78,16 @@ class History:
         return (list(self._database.scalars(self._newest(SavedPrediction))),
                 list(self._database.scalars(self._newest(BatchRecord))))
 
-    def add_message(self, text: str, prediction: dict[str, Any]) -> bool:
+    def add_message(self, text: str, prediction: dict[str, Any], *,
+                    received_at: datetime | None = None, analyzed_at: datetime | None = None) -> bool:
         """Save one result, unless the user turned saving off."""
         saving = self._lock()
         if saving:
             same = func.btrim(SavedPrediction.message, _SPACES) == storable(text).strip()
             self._database.execute(self._mine(delete(SavedPrediction), SavedPrediction).where(same))
             # The clock, not now(): that is when the transaction began, before waiting for the lock.
-            self._database.add(self._message(text, prediction, func.clock_timestamp()))
+            self._database.add(self._message(text, prediction, func.clock_timestamp(),
+                                             received_at=received_at, analyzed_at=analyzed_at))
             self._database.flush()
             self._forget_old()
         self._database.commit()

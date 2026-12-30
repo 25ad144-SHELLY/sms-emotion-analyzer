@@ -10,6 +10,7 @@ from typing import Any
 import joblib
 
 from backend.app.config import MODELS, REPO_ROOT, Settings
+from backend.app.schemas import EMOTIONS
 from backend.app.text import plain_apostrophes
 from backend.app.uncertainty import rests_on_negated_word
 
@@ -36,6 +37,7 @@ class WordModel:
         names.setflags(write=False)
         self.vectorizer.get_feature_names_out = lambda: names
         self.name: str = artifact["display_name"]
+        self.emotions = EMOTION_ORDER
         self.features = len(self.vectorizer.vocabulary_)
         if list(self.classifier.classes_) != LABEL_IDS or self.classifier.coef_.shape != (6, self.features):
             raise ValueError("The model does not have the expected emotions and features.")
@@ -61,7 +63,10 @@ def load_model(settings: Settings) -> WordModel | WordAndCharacterModel:
             raise ModelLoadError("The model file does not match its expected checksum.")
         artifacts.append(joblib.load(io.BytesIO(data)))
     try:
-        return WordModel(*artifacts) if settings.model == "v1" else WordAndCharacterModel(*artifacts)
+        if settings.model == "v1":
+            return WordModel(*artifacts)
+        emotions = EMOTION_ORDER if settings.model == "v2" else EMOTIONS
+        return WordAndCharacterModel(*artifacts, name=f"Linear SVM {settings.model}", emotions=emotions)
     except ValueError as exc:
         raise ModelLoadError(str(exc)) from exc
 
@@ -70,7 +75,7 @@ class EmotionService:
     def __init__(self, settings: Settings) -> None:
         self.threshold = settings.margin_threshold
         self.model = load_model(settings)
-        self.name, self.features = self.model.name, self.model.features
+        self.name, self.features, self.emotions = self.model.name, self.model.features, self.model.emotions
 
     def _analyse(self, text: str, every_word: bool) -> tuple[dict[str, Any], dict[str, Any]]:
         """Return ``(prediction, full explanation)``."""
@@ -110,7 +115,7 @@ class EmotionService:
             ],
             "omitted_terms": len(omitted),
             "omitted_contributions": {
-                k: float(sum(t["contribution"][k] for t in omitted)) for k in EMOTION_ORDER
+                k: float(sum(t["contribution"][k] for t in omitted)) for k in self.emotions
             },
             "unknown_tokens": e["unknown_tokens"],
         }

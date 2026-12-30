@@ -19,7 +19,7 @@ BEN = {"full_name": "Ben Example", "email": "ben@example.com", "password": "anot
 
 
 class NoHistory:
-    def add_message(self, text, prediction):
+    def add_message(self, text, prediction, *, received_at=None, analyzed_at=None):
         return False
 
 

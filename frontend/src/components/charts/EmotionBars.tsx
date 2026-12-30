@@ -1,11 +1,10 @@
-import { EMOTIONS } from '../../api/types'
-import { EMOTION_VIEW } from '../../lib/emotions'
+import { EMOTION_VIEW, listedEmotions } from '../../lib/emotions'
 import type { EmotionCounts } from '../../lib/history'
 import { formatShare } from '../../lib/text'
 
 /** Messages per emotion with their share of the total, most common first. The faded part of each bar needs a second look. */
 export function EmotionBars({ counts }: { counts: EmotionCounts }) {
-  const rows = EMOTIONS.map((emotion) => ({ emotion, ...counts[emotion] })).sort((a, b) => b.count - a.count)
+  const rows = listedEmotions(counts.neutral.count > 0).map((emotion) => ({ emotion, ...counts[emotion] })).sort((a, b) => b.count - a.count)
   const total = rows.reduce((sum, r) => sum + r.count, 0)
   const most = Math.max(1, ...rows.map((r) => r.count))
   return (

@@ -1,7 +1,7 @@
-import { Angry, CloudRain, Heart, type LucideIcon, ShieldAlert, Sparkles, Sun } from 'lucide-react'
-import type { Emotion, Prediction } from '../api/types'
+import { Angry, CircleMinus, CloudRain, Heart, type LucideIcon, ShieldAlert, Sparkles, Sun } from 'lucide-react'
+import { type Emotion, EMOTIONS, type Prediction, type Scores, SIX_EMOTIONS } from '../api/types'
 
-// Neighbouring colours were checked for colour-blind separation on the panel background, but six colours
+// Neighbouring colours were checked for colour-blind separation on the panel background, but seven colours
 // can never all be told apart, so always show the emotion's name beside its colour.
 export const EMOTION_VIEW: Record<Emotion, { label: string; color: string; icon: LucideIcon }> = {
   sadness: { label: 'Sadness', color: '#2a78d6', icon: CloudRain },
@@ -10,7 +10,22 @@ export const EMOTION_VIEW: Record<Emotion, { label: string; color: string; icon:
   anger: { label: 'Anger', color: '#c8321f', icon: Angry },
   fear: { label: 'Fear', color: '#7a63d8', icon: ShieldAlert },
   surprise: { label: 'Surprise', color: '#0f9384', icon: Sparkles },
+  neutral: { label: 'Neutral', color: '#66756d', icon: CircleMinus },
 }
+
+/** The emotions a model gave scores for, in the usual order. */
+export const scoredEmotions = (scores: Scores): Emotion[] => EMOTIONS.filter((e) => scores[e] !== undefined)
+
+/** Leaves neutral out where it has no messages, because the older models never choose it. */
+export const listedEmotions = (hasNeutral: boolean): readonly Emotion[] => (hasNeutral ? EMOTIONS : SIX_EMOTIONS)
+
+/** "sadness, joy and love" */
+export const listNames = (emotions: readonly Emotion[]) =>
+  `${emotions.slice(0, -1).join(', ')} and ${emotions.at(-1)}`
+
+/** The limit to mention for a model that chooses from these emotions. Unknown is treated like the older models. */
+export const choiceNote = (emotions: readonly Emotion[] | null | undefined) =>
+  emotions?.includes('neutral') ? 'always picks one of seven emotions, including neutral' : 'always picks one of six emotions and has no neutral option'
 
 export const TRUSTS = ['confident', 'uncertain', 'negated'] as const
 export type Trust = (typeof TRUSTS)[number]

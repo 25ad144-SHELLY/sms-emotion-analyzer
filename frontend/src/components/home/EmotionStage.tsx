@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { type Emotion, EMOTIONS, type Prediction } from '../../api/types'
-import { EMOTION_VIEW, trustOf } from '../../lib/emotions'
+import type { Emotion, Prediction } from '../../api/types'
+import { EMOTION_VIEW, scoredEmotions, trustOf } from '../../lib/emotions'
 import { formatScore } from '../../lib/text'
 import { Face } from './Face'
 
@@ -8,20 +8,23 @@ const FAR = 41 // distance from the centre, as a share of the stage
 const NEAR = 32
 
 /** The higher an emotion's score, the closer it moves to the face. */
-function distances(scores: Prediction['scores'] | undefined): Record<Emotion, number> {
-  const values = scores ? EMOTIONS.map((e) => scores[e]) : [0]
+function distances(emotions: readonly Emotion[], scores: Prediction['scores'] | undefined): Partial<Record<Emotion, number>> {
+  if (!scores) return Object.fromEntries(emotions.map((e) => [e, FAR - 2]))
+  const values = emotions.map((e) => scores[e]!)
   const low = Math.min(...values)
   const range = Math.max(...values) - low || 1
-  return Object.fromEntries(EMOTIONS.map((e) => [e, scores ? FAR - ((scores[e] - low) / range) * (FAR - NEAR) : FAR - 2])) as Record<Emotion, number>
+  return Object.fromEntries(emotions.map((e, i) => [e, FAR - ((values[i]! - low) / range) * (FAR - NEAR)]))
 }
 
 interface Props {
+  /** What the model in use chooses from. An answer on screen shows the emotions it has scores for. */
+  emotions: readonly Emotion[]
   prediction: Prediction | null
   busy: boolean
   onPick: (emotion: Emotion) => void
 }
 
-export function EmotionStage({ prediction, busy, onPick }: Props) {
+export function EmotionStage({ emotions, prediction, busy, onPick }: Props) {
   const stage = useRef<HTMLDivElement>(null)
 
   // The eyes follow the mouse. Set directly on the element, so that moving the mouse does not render the page again.
@@ -40,7 +43,10 @@ export function EmotionStage({ prediction, busy, onPick }: Props) {
     return () => window.removeEventListener('pointermove', follow)
   }, [])
 
-  const distance = distances(prediction?.scores)
+  const shown = prediction ? scoredEmotions(prediction.scores) : emotions
+  const distance = distances(shown, prediction?.scores)
+  // No emotion is placed straight below the face, where its score would touch the text under the stage.
+  const start = -90 - (shown.length % 2 ? 0 : 180 / shown.length)
   const color = prediction && !busy ? EMOTION_VIEW[prediction.emotion].color : 'var(--color-warm)'
   return (
     <div className="mx-auto w-full max-w-[30rem]">
@@ -51,17 +57,17 @@ export function EmotionStage({ prediction, busy, onPick }: Props) {
         <div className="absolute inset-[33%]">
           <Face mood={busy ? 'thinking' : prediction?.emotion ?? 'idle'} unsure={!busy && prediction !== null && trustOf(prediction) !== 'confident'} />
         </div>
-        {EMOTIONS.map((emotion, i) => {
+        {shown.map((emotion, i) => {
           const { label, color: own, icon: Icon } = EMOTION_VIEW[emotion]
-          const angle = ((i * 60 - 120) * Math.PI) / 180
+          const angle = ((start + i * (360 / shown.length)) * Math.PI) / 180
           const won = prediction?.emotion === emotion
-          const score = prediction && formatScore(prediction.scores[emotion])
+          const score = prediction && formatScore(prediction.scores[emotion]!)
           return (
             <button
               key={emotion} type="button" onClick={() => onPick(emotion)}
               aria-label={`${label}${score ? `, score ${score}` : ''}. Try an example`}
               className="stage-node group absolute flex w-20 -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-xl py-1"
-              style={{ left: `${50 + Math.cos(angle) * distance[emotion]}%`, top: `${50 + Math.sin(angle) * distance[emotion]}%` }}
+              style={{ left: `${50 + Math.cos(angle) * distance[emotion]!}%`, top: `${50 + Math.sin(angle) * distance[emotion]!}%` }}
             >
               <span
                 className="grid size-12 place-items-center rounded-full border-2 bg-panel transition duration-300 group-hover:scale-112 group-active:scale-95 sm:size-14"

@@ -8,6 +8,8 @@ export const MAX_FILES = 50
 export interface SavedMessage {
   id: string
   at: number
+  receivedAt: number | null
+  analyzedAt: number | null
   text: string
   emotion: Emotion
   trust: Trust

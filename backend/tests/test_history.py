@@ -18,7 +18,7 @@ from backend.app.history import MAX_FILES, MAX_MESSAGES, trust_of
 from backend.app.models import BatchRecord, SavedPrediction, User
 from helpers import ANA, BEN, COOKIE, HEADERS, browser, code, login, me, signup
 
-ZERO = {e: {"count": 0, "sure": 0} for e in ("sadness", "joy", "love", "anger", "fear", "surprise")}
+ZERO = {e: {"count": 0, "sure": 0} for e in ("sadness", "joy", "love", "anger", "fear", "surprise", "neutral")}
 WEEK = {"name": "week.csv", "skipped": 1, "emotions": ZERO | {"joy": {"count": 3, "sure": 2}, "fear": {"count": 2, "sure": 2}}}
 NOW = datetime.now(UTC)
 NO_LOGIN_NEEDED = {("get", "/api/health"), ("post", "/api/auth/signup"), ("post", "/api/auth/login"), ("post", "/api/auth/logout")}
@@ -178,11 +178,38 @@ def test_a_prediction_is_saved_with_the_answer_that_was_given(ana, db):
     start = datetime.now(UTC)
     answer = predict(ana, "I can't be happy").json()
     saved = history(ana)["messages"][0]
-    assert saved == {"id": saved["id"], "created_at": saved["created_at"], "text": "I can't be happy",
-                     "emotion": answer["emotion"], "trust": "negated", "margin": answer["confidence"]["margin"]}
+    assert saved == {
+        "id": saved["id"], "created_at": saved["created_at"],
+        "received_at": saved["received_at"], "analyzed_at": saved["analyzed_at"],
+        "text": "I can't be happy", "emotion": answer["emotion"], "trust": "negated",
+        "margin": answer["confidence"]["margin"],
+    }
+    received = datetime.fromisoformat(saved["received_at"])
+    analyzed = datetime.fromisoformat(saved["analyzed_at"])
+    assert received == datetime.fromisoformat(answer["received_at"])
+    assert analyzed == datetime.fromisoformat(answer["analyzed_at"])
+    assert received.utcoffset() is not None and analyzed.utcoffset() is not None
+    assert start - timedelta(seconds=5) <= received <= analyzed <= datetime.now(UTC) + timedelta(seconds=5)
     assert start - timedelta(seconds=5) < datetime.fromisoformat(saved["created_at"]) < datetime.now(UTC) + timedelta(seconds=5)
     row = db.scalars(select(SavedPrediction)).one()
     assert str(row.user_id) == me(ana).json()["id"]
+    assert row.received_at == received and row.analyzed_at == analyzed
+
+
+def test_batch_predict_shares_received_at_and_tracks_individual_analyzed_at(ana, db):
+    start = datetime.now(UTC)
+    reply = ana.post("/api/batch-predict", json={"texts": ["I am happy", "I am sad", "I am angry"]})
+    assert reply.status_code == 200
+    results = reply.json()["results"]
+    assert len(results) == 3
+    received_values = {r["received_at"] for r in results}
+    assert len(received_values) == 1
+    received = datetime.fromisoformat(results[0]["received_at"])
+    analyzed_times = [datetime.fromisoformat(r["analyzed_at"]) for r in results]
+    assert received.utcoffset() is not None
+    assert start - timedelta(seconds=5) <= received <= analyzed_times[0] <= analyzed_times[1] <= analyzed_times[2]
+    assert analyzed_times[2] <= datetime.now(UTC) + timedelta(seconds=5)
+    assert db.scalar(select(func.count()).select_from(SavedPrediction)) == 0
 
 
 @pytest.mark.parametrize(("reasons", "trust"), [
@@ -303,6 +330,8 @@ def test_import_keeps_dates_and_can_be_repeated(ana, ben):
     h = history(ana)
     assert [m["text"] for m in h["messages"]] == ["I am happy", "I'm furious", "I am sad"]
     assert datetime.fromisoformat(h["messages"][1]["created_at"]) == NOW - timedelta(days=3)
+    assert h["messages"][1]["received_at"] is None and h["messages"][1]["analyzed_at"] is None
+    assert h["messages"][2]["received_at"] is None and h["messages"][2]["analyzed_at"] is None
     assert [m["emotion"] for m in h["messages"]] == [answer["emotion"], "anger", "sadness"]
     assert [f["name"] for f in h["files"]] == ["b.csv", "week.csv"]
     assert bring_in(ana, messages, files).json() == {"messages": 0, "files": 0}

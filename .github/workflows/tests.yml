@@ -29,6 +29,7 @@ jobs:
           cache-dependency-path: "**/requirements*.txt"
       - run: python -m pip install -r backend/requirements-dev.txt
       - run: python -m pytest backend/tests
+      - run: python -m pytest experiments/v3
 
   frontend:
     runs-on: ubuntu-latest

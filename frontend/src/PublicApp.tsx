@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router'
-import type { Account } from './api/types'
+import { type Account, SIX_EMOTIONS } from './api/types'
 import { ErrorBoundary } from './components/layout/ErrorBoundary'
 import { PublicShell } from './components/layout/PublicShell'
 import type { HealthState } from './hooks/useHealth'
@@ -21,7 +21,7 @@ export function PublicApp({ health, why, onEnter }: {
     <PublicShell waking={health.state === 'waking'}>
       <ErrorBoundary key={pathname}>
         <Routes>
-          <Route path="/" element={<Welcome noBackend={health.state === 'no_backend'} />} />
+          <Route path="/" element={<Welcome noBackend={health.state === 'no_backend'} emotions={health.health?.emotions ?? SIX_EMOTIONS} />} />
           <Route path="/login" element={<Login why={why} onEnter={onEnter} />} />
           <Route path="/signup" element={<Signup onEnter={onEnter} />} />
           {NEEDS_LOGIN.map((path) => <Route key={path} path={path} element={<Navigate to="/login" replace />} />)}

@@ -26,8 +26,9 @@ def read(user: CurrentUser, history: UserHistory) -> Any:
     messages, files = history.read()
     return {
         "saving": user.save_history,
-        "messages": [{"id": m.id, "created_at": m.created_at, "text": m.message, "emotion": m.predicted_emotion,
-                      "trust": m.confidence_status, "margin": m.margin} for m in messages],
+        "messages": [{"id": m.id, "created_at": m.created_at, "received_at": m.received_at, "analyzed_at": m.analyzed_at,
+                      "text": m.message, "emotion": m.predicted_emotion, "trust": m.confidence_status,
+                      "margin": m.margin} for m in messages],
         "files": [{"id": f.id, "created_at": f.created_at, "name": f.filename, "skipped": f.skipped_count,
                    "emotions": f.emotion_summary} for f in files],
     }

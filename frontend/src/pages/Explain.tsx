@@ -17,7 +17,7 @@ import { UnusedWords } from '../components/results/UnusedWords'
 import { Card } from '../components/ui/Card'
 import { useMessageRequest } from '../hooks/useMessageRequest'
 import { breakdown, strongest } from '../lib/contributions'
-import { EMOTION_VIEW } from '../lib/emotions'
+import { EMOTION_VIEW, scoredEmotions } from '../lib/emotions'
 import { passedMessage } from '../lib/passedMessages'
 
 const CHART_LIMIT = 10
@@ -36,7 +36,7 @@ function ExplanationResult({ text, data }: { text: string; data: Explanation }) 
       <EmotionResult prediction={data} text={text} />
       <UncertaintyNotice prediction={data} />
       <Card title="How the score adds up" hint="Choose an emotion to see how the model reached its score.">
-        <EmotionPicker value={emotion} predicted={data.emotion} onChange={setEmotion} />
+        <EmotionPicker emotions={scoredEmotions(data.scores)} value={emotion} predicted={data.emotion} onChange={setEmotion} />
         <div className="mt-6"><HighlightedMessage messageParts={data.message_parts} parts={parts} emotion={name} /></div>
         <div className="mt-6 border-t border-line pt-4"><ScoreSum parts={parts} omittedTerms={data.omitted_terms} /></div>
       </Card>

@@ -14,6 +14,7 @@ import type { BatchState } from '../hooks/useBatch'
 import { buildCsv, download } from '../lib/csv'
 import { trustOf } from '../lib/emotions'
 import { buildReport } from '../lib/report'
+import { formatLocalTimestamp } from '../lib/text'
 
 export function Batch({ batch }: { batch: BatchState }) {
   const { source, names, rows, run, unsaved } = batch
@@ -25,8 +26,13 @@ export function Batch({ batch }: { batch: BatchState }) {
 
   const items = rows.flatMap((r) => {
     const p = run.results.get(r.row)
-    return p ? [{ id: String(r.row), label: String(r.row), text: r.text, emotion: p.emotion, trust: trustOf(p), margin: p.confidence.margin }] : []
+    return p ? [{
+      id: String(r.row), label: String(r.row), text: r.text, emotion: p.emotion, trust: trustOf(p),
+      margin: p.confidence.margin, analyzedAt: p.analyzed_at,
+    }] : []
   })
+  const firstReceived = [...run.results.values()].find((p) => p.received_at !== null)?.received_at ?? null
+  const batchReceived = formatLocalTimestamp(firstReceived)
 
   const baseName = source?.name.replace(/\.csv$/i, '')
   function save() {
@@ -69,7 +75,7 @@ export function Batch({ batch }: { batch: BatchState }) {
             {run.results.size > 0 && (
               <>
                 <BatchSummary predictions={[...run.results.values()]} skipped={skipped.length} />
-                <Card title="Results">
+                <Card title="Results" hint={batchReceived ? `Received: ${batchReceived}` : undefined}>
                   <ResultTable key={`${source.name}-${source.column}`} items={items} labelTitle="Row" labelWidth="w-14" />
                 </Card>
               </>

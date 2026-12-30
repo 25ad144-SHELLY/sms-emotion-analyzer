@@ -11,6 +11,7 @@ from backend.app import history, schemas
 from backend.app.config import MAX_BATCH, MAX_TEXT_CHARS, REPO_ROOT
 from ml.evaluation.metrics import EMOTION_ORDER
 
+EMOTIONS = list(schemas.EMOTIONS)
 FRONTEND = REPO_ROOT / "frontend"
 TYPES = (FRONTEND / "src" / "api" / "types.ts").read_text(encoding="utf-8")
 REPLIES = json.loads((FRONTEND / "tests" / "explain-replies.json").read_text(encoding="utf-8"))
@@ -30,15 +31,16 @@ def ts_type(schema: dict, defs: dict) -> str:
         return " | ".join(ts_type(s, defs) for s in schema["anyOf"])
     if "const" in schema or "enum" in schema:
         values = schema.get("enum", [schema.get("const")])
-        if values == EMOTION_ORDER:
+        if values == EMOTIONS:
             return "Emotion"
         return " | ".join(f"'{v}'" if isinstance(v, str) else str(v).lower() for v in values)
     if schema["type"] == "array":
         item = ts_type(schema["items"], defs)
         return f"({item})[]" if " | " in item else f"{item}[]"
     if schema["type"] == "object":
-        assert schema["propertyNames"]["enum"] == EMOTION_ORDER
-        return f"Record<Emotion, {ts_type(schema['additionalProperties'], defs)}>"
+        assert schema["propertyNames"]["enum"] == EMOTIONS
+        assert ts_type(schema["additionalProperties"], defs) == "number"
+        return "Scores"
     return {"integer": "number"}.get(schema["type"], schema["type"])
 
 
@@ -65,7 +67,11 @@ def test_batch_items_are_predictions_with_an_index():
 
 
 def test_website_uses_the_same_emotions_and_limits():
-    assert re.findall(r"'(\w+)'", re.search(r"EMOTIONS = \[(.*?)\]", TYPES).group(1)) == EMOTION_ORDER
+    def listed(name):
+        return re.findall(r"'(\w+)'", re.search(rf"\b{name} = \[(.*?)\]", TYPES).group(1))
+    assert listed("SIX_EMOTIONS") == EMOTION_ORDER
+    assert "EMOTIONS = [...SIX_EMOTIONS, 'neutral'] as const" in TYPES
+    assert [*listed("SIX_EMOTIONS"), "neutral"] == EMOTIONS
     assert f"MAX_TEXT_CHARS = {MAX_TEXT_CHARS}\n" in TYPES
     assert f"MAX_BATCH = {MAX_BATCH}\n" in TYPES
 
@@ -75,7 +81,9 @@ def test_stored_website_replies_are_still_what_the_api_returns(client, name):
     stored = REPLIES[name]
     text = "".join(part["text"] for part in stored["message_parts"])
     now = client.post("/api/explain", json={"text": text, "top_n": None}).json()
-    assert approximately(now) == approximately(stored)
+    assert now["received_at"] is None and now["analyzed_at"] is None
+    without_times = {k: v for k, v in now.items() if k not in ("received_at", "analyzed_at")}
+    assert approximately(without_times) == approximately(stored)
 
 
 @pytest.mark.parametrize("name", V1_REPLIES)
@@ -104,18 +112,25 @@ def test_every_endpoint_gives_the_same_answer_and_reasons(client, text, reasons)
     single = client.post("/api/predict", json={"text": text}).json()
     batch = client.post("/api/batch-predict", json={"texts": [text]}).json()["results"][0]
     explained = client.post("/api/explain", json={"text": text}).json()
+    core = lambda d: {k: v for k, v in d.items() if k not in ("received_at", "analyzed_at")}  # noqa: E731
     assert single["uncertainty_reasons"] == reasons
     assert single["status"] == ("uncertain" if reasons else "confident")
-    assert batch == {"index": 0, **single}
-    assert {k: explained[k] for k in single} == single
+    assert single["received_at"] is not None and single["analyzed_at"] is not None
+    assert single["received_at"] <= single["analyzed_at"]
+    assert batch["received_at"] is not None and batch["analyzed_at"] is not None
+    assert batch["received_at"] <= batch["analyzed_at"]
+    assert core(batch) == {"index": 0, **core(single)}
+    assert {k: explained[k] for k in core(single)} == core(single)
     assert "".join(part["text"] for part in explained["message_parts"]) == text
 
 
 def test_home_page_examples_show_the_emotion_they_promise(service):
     source = (FRONTEND / "src" / "lib" / "homeExamples.ts").read_text(encoding="utf-8")
     examples = {name: a or b for name, a, b in re.findall(r"""^  (\w+): (?:'(.*)'|"(.*)"),$""", source, re.MULTILINE)}
-    assert set(examples) == set(EMOTION_ORDER)
+    assert set(examples) == set(EMOTIONS)
     for emotion, text in examples.items():
+        if emotion not in service.emotions:  # the website does not offer it while this model is in use
+            continue
         result = service.predict(text)
         assert (result["emotion"], result["status"]) == (emotion, "confident"), text
     tricky = re.search(r'TRICKY_EXAMPLE = "(.*)"', source).group(1)

@@ -3,8 +3,10 @@ import { trustOf } from '../src/lib/emotions'
 import { countEmotions, type SavedFile, type SavedHistory, type SavedMessage } from '../src/lib/history'
 import { ana, json } from './fixtures'
 
-export const message = (i: number, extra: Partial<SavedMessage> = {}): SavedMessage =>
-  ({ id: `m${i}`, at: Date.now() - i * 1000, text: `message ${i}`, emotion: 'joy', trust: 'confident', margin: 1.5, ...extra })
+export const message = (i: number, extra: Partial<SavedMessage> = {}): SavedMessage => ({
+  id: `m${i}`, at: Date.now() - i * 1000, receivedAt: null, analyzedAt: null,
+  text: `message ${i}`, emotion: 'joy', trust: 'confident', margin: 1.5, ...extra,
+})
 export const savedFile = (extra: Partial<SavedFile> = {}): SavedFile =>
   ({ id: 'f1', at: Date.now(), name: 'week.csv', skipped: 1, emotions: { ...countEmotions([]), fear: { count: 10, sure: 9 } }, ...extra })
 
@@ -20,8 +22,12 @@ export function historyServer(start: Partial<SavedHistory> = {}) {
     /** What /api/predict does besides answering. */
     remember(text: string, p: Prediction) {
       if (!server.saving) return
-      server.messages = [{ id: `new${count++}`, at: Date.now(), text, emotion: p.emotion, trust: trustOf(p), margin: p.confidence.margin },
-        ...server.messages.filter((m) => m.text.trim() !== text.trim())].slice(0, 200)
+      server.messages = [{
+        id: `new${count++}`, at: Date.now(),
+        receivedAt: p.received_at ? Date.parse(p.received_at) : null,
+        analyzedAt: p.analyzed_at ? Date.parse(p.analyzed_at) : null,
+        text, emotion: p.emotion, trust: trustOf(p), margin: p.confidence.margin,
+      }, ...server.messages.filter((m) => m.text.trim() !== text.trim())].slice(0, 200)
     },
     /** Undefined for paths that have nothing to do with the history. */
     async answer(path: string, init: RequestInit = {}): Promise<Response | undefined> {
@@ -32,8 +38,14 @@ export function historyServer(start: Partial<SavedHistory> = {}) {
       server.sent.push({ method, path, body })
       const other = server.override[`${method} ${path}`]
       if (other) return other()
-      const iso = ({ at, ...rest }: SavedMessage | SavedFile) => ({ ...rest, created_at: new Date(at).toISOString() })
-      if (method === 'GET') return json({ saving: server.saving, messages: server.messages.map(iso), files: server.files.map(iso) })
+      const isoMessage = ({ at, receivedAt, analyzedAt, ...rest }: SavedMessage) => ({
+        ...rest,
+        created_at: new Date(at).toISOString(),
+        received_at: receivedAt === null ? null : new Date(receivedAt).toISOString(),
+        analyzed_at: analyzedAt === null ? null : new Date(analyzedAt).toISOString(),
+      })
+      const isoFile = ({ at, ...rest }: SavedFile) => ({ ...rest, created_at: new Date(at).toISOString() })
+      if (method === 'GET') return json({ saving: server.saving, messages: server.messages.map(isoMessage), files: server.files.map(isoFile) })
       if (method === 'PATCH') return json({ ...ana, save_history: server.saving = body.save_history })
       if (kind === 'files' && method === 'POST') {
         if (server.saving) {

@@ -1,5 +1,5 @@
-import { EMOTIONS, type Prediction } from '../api/types'
-import { EMOTION_VIEW, type Trust, TRUST_VIEW, TRUSTS, trustOf } from './emotions'
+import type { Prediction } from '../api/types'
+import { choiceNote, EMOTION_VIEW, listedEmotions, type Trust, TRUST_VIEW, TRUSTS, trustOf } from './emotions'
 import { formatShare } from './text'
 
 export interface ReportInput {
@@ -32,7 +32,8 @@ export function buildReport({ name, column, sample, rowCount, predictions, skipp
   const waiting = rowCount - total - skipped.length
   const rows = [['Rows with content', n(rowCount)], ['Analyzed', n(total)], ['Skipped', n(skipped.length)]]
   if (waiting > 0) rows.push(['Not analyzed', n(waiting)])
-  const emotions = EMOTIONS.map((e) => ({ e, all: found.filter((f) => f.emotion === e) })).sort((a, b) => b.all.length - a.all.length)
+  const known = listedEmotions(predictions.some((p) => p.scores.neutral !== undefined))
+  const emotions = known.map((e) => ({ e, all: found.filter((f) => f.emotion === e) })).sort((a, b) => b.all.length - a.all.length)
 
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
@@ -56,7 +57,7 @@ ${table('Confidence status', ['Status', 'Messages', 'Share'], TRUSTS.map((t) => 
 ${skipped.length ? table('Skipped rows', ['Row', 'Reason'], skipped.map((s) => [n(s.row), escape(s.reason)])).replaceAll('<td>', '<td class="reason">').replace('<th scope="col">Reason', '<th scope="col" class="reason">Reason') : '<h2>Skipped rows</h2><p>None.</p>'}
 <h2>How to read this</h2>
 <p>Shares are parts of the analyzed messages, rounded. They are not probabilities, and “Confident” does not mean correct.</p>
-<p>The model always picks one of six emotions, has no neutral option, and ignores emoji. Its accuracy on real SMS messages has not been measured.</p>
+<p>The model ${choiceNote(known)}, and it ignores emoji. Its accuracy on real SMS messages has not been measured.</p>
 </body></html>
 `
 }

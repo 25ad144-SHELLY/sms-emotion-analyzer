@@ -4,14 +4,16 @@ from __future__ import annotations
 
 import uuid
 from datetime import UTC, datetime
-from typing import Annotated, Literal
+from typing import Annotated, Literal, get_args
 
 from email_validator import EmailNotValidError, validate_email
 from pydantic import AfterValidator, AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from backend.app.config import MAX_BATCH, MAX_TEXT_CHARS
 
-Emotion = Literal["sadness", "joy", "love", "anger", "fear", "surprise"]
+# V1 and V2 never answer "neutral", and their scores leave it out.
+Emotion = Literal["sadness", "joy", "love", "anger", "fear", "surprise", "neutral"]
+EMOTIONS: tuple[Emotion, ...] = get_args(Emotion)
 
 
 def _check_text(value: str) -> str:
@@ -106,6 +108,8 @@ class EmotionTotals(_Request):
     anger: EmotionTotal
     fear: EmotionTotal
     surprise: EmotionTotal
+    # Not in totals from V1 and V2, or in those saved before there was a neutral emotion.
+    neutral: EmotionTotal = EmotionTotal(count=0, sure=0)
 
 
 class FileTotals(_Request):
@@ -114,7 +118,11 @@ class FileTotals(_Request):
     emotions: EmotionTotals
 
     def totals(self) -> dict[str, dict[str, int]]:
-        return self.emotions.model_dump()
+        """Without an empty neutral, so that the same file still equals an entry saved before neutral existed."""
+        totals = self.emotions.model_dump()
+        if totals["neutral"]["count"] == 0:
+            del totals["neutral"]
+        return totals
 
 
 Past = Annotated[AwareDatetime, Field(ge=datetime(2000, 1, 1, tzinfo=UTC))]
@@ -148,6 +156,8 @@ class Saved(BaseModel):
 class SavedMessage(BaseModel):
     id: uuid.UUID
     created_at: datetime
+    received_at: datetime | None = None
+    analyzed_at: datetime | None = None
     text: str
     emotion: Emotion
     trust: Literal["confident", "uncertain", "negated"]
@@ -186,7 +196,9 @@ class Prediction(BaseModel):
         "Also listed in uncertainty_reasons."
     )
     confidence: Confidence
-    scores: dict[Emotion, float] = Field(description="SVM decision scores. Not probabilities.")
+    scores: dict[Emotion, float] = Field(description="SVM decision scores, for the emotions the model knows. Not probabilities.")
+    received_at: datetime | None = Field(default=None, description="When the backend received the prediction request (UTC).")
+    analyzed_at: datetime | None = Field(default=None, description="When the prediction finished (UTC).")
 
 
 class BatchItem(Prediction):
@@ -232,6 +244,7 @@ class Health(BaseModel):
     model_loaded: bool
     model: str | None = None
     features: int | None = None
+    emotions: list[Emotion] | None = Field(default=None, description="The emotions this model chooses from.")
 
 
 class ErrorDetail(BaseModel):

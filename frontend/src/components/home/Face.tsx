@@ -24,6 +24,7 @@ const LOOKS: Record<Mood, Look> = {
   anger: { mouth: mouth(46, 74, 83, 74, 78), eye: [5, 5], brow: [20, -4] },
   fear: { mouth: mouth(46, 74, 81, 72, 86), eye: [7, 9], brow: [-16, 5] },
   surprise: { mouth: mouth(52, 68, 81, 65, 97), eye: [7, 9], brow: [0, 8] },
+  neutral: { mouth: mouth(49, 71, 78, 78, 80), eye: [6, 6], brow: [0, 0] },
 }
 
 /** Brighter than the joy colour in charts, which has to be dark enough for thin bars on white. */

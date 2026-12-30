@@ -25,10 +25,11 @@ from backend.app.service import EmotionService
 
 logger = logging.getLogger("emotis")
 
-DESCRIPTION = """Predicts one of six emotions for a short English message.
+DESCRIPTION = """Predicts the main emotion of a short English message. `/api/health` lists the emotions the model in use knows;
+V1 and V2 have no neutral class.
 
-Scores and margins come from a linear SVM and are **not probabilities**. The model has no neutral class, ignores
-emoji and does not understand negation."""
+Scores and margins come from a linear SVM and are **not probabilities**. The model ignores emoji and does not understand
+negation."""
 CODES = {404: "not_found", 405: "method_not_allowed", 503: "model_unavailable"}
 
 

@@ -99,7 +99,9 @@ export function History({ history }: { history: HistoryState }) {
             {messages.length > 0 && (
               <Card title="Messages">
                 <ResultTable
-                  items={byDate(messages, messageOrder).map((m) => ({ ...m, label: formatTime(m.at) }))}
+                  items={byDate(messages, messageOrder).map((m) => ({
+                    ...m, label: formatTime(m.at), receivedAt: m.receivedAt, analyzedAt: m.analyzedAt,
+                  }))}
                   labelTitle="Time" labelWidth="w-32" onRemove={(id) => void history.removeMessage(id)}
                   search controls={<SortSelect label="Sort messages" value={messageOrder} onChange={setMessageOrder} />}
                 />

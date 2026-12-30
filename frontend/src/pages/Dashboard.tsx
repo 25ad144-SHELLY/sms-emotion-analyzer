@@ -14,7 +14,7 @@ import { readOldHistory } from '../lib/oldHistory'
 import { allTime, customRange, lastDays, type Period, toField, within } from '../lib/period'
 import { sampleHistory } from '../lib/sampleHistory'
 import { activity, emotionMix, type Scope, totals } from '../lib/summary'
-import { formatShare, formatTime } from '../lib/text'
+import { formatLocalTimestamp, formatShare, formatTime } from '../lib/text'
 
 const n = (value: number) => value.toLocaleString('en')
 const SCOPES: { value: Scope; label: string }[] = [
@@ -150,6 +150,12 @@ export function Dashboard({ history: state }: { history: HistoryState }) {
                       <div className="min-w-0">
                         <p className="line-clamp-2 [overflow-wrap:anywhere]">{m.text}</p>
                         <p className="mt-0.5 text-xs text-muted">{formatTime(m.at)}</p>
+                        {(m.receivedAt !== null || m.analyzedAt !== null) && (
+                          <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-muted tabular-nums">
+                            {formatLocalTimestamp(m.receivedAt) && <span>Received: {formatLocalTimestamp(m.receivedAt)}</span>}
+                            {formatLocalTimestamp(m.analyzedAt) && <span>Analyzed: {formatLocalTimestamp(m.analyzedAt)}</span>}
+                          </p>
+                        )}
                       </div>
                       <div className="w-28 shrink-0"><EmotionTag emotion={m.emotion} trust={m.trust} /></div>
                     </li>

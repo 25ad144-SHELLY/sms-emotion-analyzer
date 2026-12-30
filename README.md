@@ -44,6 +44,7 @@ The website and the backend must share one address, or browsers may refuse the l
 
 ```powershell
 .venv\Scripts\python.exe -m pytest backend/tests
+.venv\Scripts\python.exe -m pytest experiments/v3
 npm --prefix frontend run lint
 npm --prefix frontend test
 npm --prefix frontend run build
@@ -73,7 +74,7 @@ V1 on its own, smaller dataset:
 These numbers describe Twitter messages like the training data, **not SMS**.
 
 ## Limits
-- The model has no neutral option, so it always names one of the six emotions. Unclear answers are marked "Uncertain".
+- V1 and V2 have no neutral option, so they always name one of the six emotions. Unclear answers are marked "Uncertain". The website, API and database are ready for a seventh, neutral, but [V3 has not been trained yet](experiments/v3/README.md).
 - It does not understand negation. "I'm not happy" still gives joy, but a rule marks it "May be reversed". The rule can miss cases.
 - It ignores emoji and does not know most slang.
 - Scores and margins are not probabilities.
@@ -96,7 +97,7 @@ The single planned test evaluation is spent. Do not open `ml/data/raw/test.csv`,
 | `ml` | Data, cleaning, training, evaluation and explanations |
 | `models` | The trained models: V2 in `v2`, V1 beside it |
 | `reports` | Results of the data checks, training and error analysis |
-| `experiments` | [Model experiments](experiments/phase4/reports/phase4_interim_report.md), [uncertainty and negation](experiments/step2_uncertainty/reports/report.md), [emoji and informal text](experiments/step5_informal_text/reports/report.md) |
+| `experiments` | [Model experiments](experiments/phase4/reports/phase4_interim_report.md), [uncertainty and negation](experiments/step2_uncertainty/reports/report.md), [emoji and informal text](experiments/step5_informal_text/reports/report.md), [V3 with neutral](experiments/v3/README.md) |
 | `docs` | The [deployment steps](docs/deployment.md), the [plan for accounts](docs/auth_plan.md), the [improvement audit](docs/improvement_audit.md) and the screenshots |
 
 ## Data sources and licence

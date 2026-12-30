@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router'
-import type { Account } from './api/types'
+import { type Account, SIX_EMOTIONS } from './api/types'
 import { AppShell } from './components/layout/AppShell'
 import { ErrorBoundary } from './components/layout/ErrorBoundary'
 import { useBatch } from './hooks/useBatch'
@@ -25,13 +25,15 @@ export function SignedInApp({ account, health, onLogOut }: Props) {
   const history = useHistory()
   const batch = useBatch(health.recheck, history.saveFile)
   const pathname = useNewPage()
+  // Until the backend has answered, and for one from before V3, assume the older models.
+  const emotions = health.health?.emotions ?? SIX_EMOTIONS
   return (
     <AppShell health={health} account={account} onLogOut={onLogOut}>
       <ErrorBoundary key={pathname}>
         <Routes>
-          <Route path="/" element={<Home onConnectionProblem={health.recheck} />} />
+          <Route path="/" element={<Home emotions={emotions} onConnectionProblem={health.recheck} />} />
           <Route path="/dashboard" element={<Dashboard history={history} />} />
-          <Route path="/analyze" element={<Analyzer history={history} onConnectionProblem={health.recheck} />} />
+          <Route path="/analyze" element={<Analyzer emotions={emotions} history={history} onConnectionProblem={health.recheck} />} />
           <Route path="/explain" element={<Explain onConnectionProblem={health.recheck} />} />
           <Route path="/batch" element={<Batch batch={batch} />} />
           <Route path="/history" element={<History history={history} />} />

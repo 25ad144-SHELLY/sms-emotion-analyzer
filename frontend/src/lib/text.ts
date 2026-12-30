@@ -37,6 +37,20 @@ export function formatTime(at: number): string {
   return (new Date(at).getFullYear() === new Date().getFullYear() ? dateTime : withYear).format(at)
 }
 
+const localTimestampParts = {
+  day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit',
+} as const
+const localDateTime = new Intl.DateTimeFormat(undefined, localTimestampParts)
+const localDateTimeWithYear = new Intl.DateTimeFormat(undefined, { ...localTimestampParts, year: 'numeric' })
+
+/** Formats an ISO string or epoch timestamp in the user's local timezone. Returns null when missing. */
+export function formatLocalTimestamp(value: string | number | null | undefined): string | null {
+  if (value === null || value === undefined) return null
+  const ms = typeof value === 'number' ? value : Date.parse(value)
+  if (Number.isNaN(ms)) return null
+  return (new Date(ms).getFullYear() === new Date().getFullYear() ? localDateTime : localDateTimeWithYear).format(ms)
+}
+
 const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 1 })
 
 /** A part of a number of messages. Never use it for scores or margins, which are not probabilities. */

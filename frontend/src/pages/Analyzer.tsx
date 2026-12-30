@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { useCallback } from 'react'
 import { Link } from 'react-router'
 import { predict } from '../api/client'
+import type { Emotion } from '../api/types'
 import { ScoreBars } from '../components/charts/ScoreBars'
 import { PageHeader } from '../components/layout/PageHeader'
 import { MessageForm } from '../components/MessageForm'
@@ -13,8 +14,9 @@ import { UncertaintyNotice } from '../components/results/UncertaintyNotice'
 import { Card } from '../components/ui/Card'
 import { useMessageRequest } from '../hooks/useMessageRequest'
 import type { HistoryState } from '../hooks/useHistory'
+import { listNames } from '../lib/emotions'
 
-export function Analyzer({ history, onConnectionProblem }: { history: HistoryState; onConnectionProblem: () => void }) {
+export function Analyzer({ emotions, history, onConnectionProblem }: { emotions: readonly Emotion[]; history: HistoryState; onConnectionProblem: () => void }) {
   const { saved, refresh } = history
   const send = useCallback(async (text: string, signal: AbortSignal) => {
     const prediction = await predict(text, signal)
@@ -43,7 +45,7 @@ export function Analyzer({ history, onConnectionProblem }: { history: HistorySta
             <>
               <p className="font-medium">Your result will appear here</p>
               <p className="mx-auto mt-2 max-w-sm text-sm text-muted">
-                The model chooses between sadness, joy, love, anger, fear and surprise. It has no neutral option and ignores emoji.
+                The model chooses between {listNames(emotions)}. It {emotions.includes('neutral') ? '' : 'has no neutral option and '}ignores emoji.
               </p>
             </>
           }

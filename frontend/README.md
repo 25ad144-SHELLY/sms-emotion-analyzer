@@ -9,7 +9,7 @@ Everything except the welcome, login and signup pages needs an account.
 | Welcome, Log in, Create an account | What visitors see. There is no way to reset a forgotten password yet. |
 | Home | A quick, playful start: type a message or tap an emotion, and a face reacts. Nothing tried here is saved. |
 | Dashboard | Totals, each emotion's share and activity from your saved history, for any period, from single messages, batch files or both. Shows labelled sample data until you have some. |
-| Analyzer | The main emotion in one message, how clear the result is, and all six scores |
+| Analyzer | The main emotion in one message, how clear the result is, and the score of every emotion |
 | Explain | How much each word raised or lowered a score |
 | Batch | Analyzes a CSV file of up to 5,000 rows, with progress, cancel, status filters, and downloads of the results and a summary |
 | History | Results saved in your account, with search, filters and sorting |
@@ -61,7 +61,7 @@ To host it elsewhere, use `build:hosted`. The server must forward `/api` to the 
 - Saving is on by default. It can be turned off, and the history cleared, on the History page.
 
 ## Limits of the model
-- It always picks one of six emotions, because it has no neutral option.
+- V2 always picks one of six emotions, because it has no neutral option. The website shows neutral as a seventh as soon as the backend's `/api/health` lists it, and wherever saved results contain it.
 - It ignores emoji and often misreads words like "not", so "not happy" can still give joy. The app marks such results "May be reversed".
 - Scores and margins are not probabilities.
 

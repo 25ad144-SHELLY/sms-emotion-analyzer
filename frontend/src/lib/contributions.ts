@@ -1,4 +1,4 @@
-import type { Emotion, Explanation } from '../api/types'
+import type { Emotion, Explanation, Scores } from '../api/types'
 
 export interface Contribution {
   term: string
@@ -18,19 +18,22 @@ export interface Breakdown {
 
 const sum = (list: Contribution[]) => list.reduce((total, c) => total + c.value, 0)
 
+/** Only asked for emotions the model scored, so 0 is never used for a missing one. */
+const of = (scores: Scores, emotion: Emotion) => scores[emotion] ?? 0
+
 /** Splits the backend's exact contributions to one emotion's score. Nothing is estimated here. */
 export function breakdown(e: Explanation, emotion: Emotion): Breakdown {
-  const all = e.terms.map((t) => ({ term: t.term, tfidf: t.tfidf, value: t.contributions[emotion] }))
+  const all = e.terms.map((t) => ({ term: t.term, tfidf: t.tfidf, value: of(t.contributions, emotion) }))
   const raises = all.filter((c) => c.value > 0).sort((a, b) => b.value - a.value)
   const lowers = all.filter((c) => c.value < 0).sort((a, b) => a.value - b.value)
   return {
-    start: e.intercepts[emotion],
+    start: of(e.intercepts, emotion),
     raises,
     lowers,
     raisedBy: sum(raises),
     loweredBy: sum(lowers),
-    omitted: e.omitted_contributions[emotion],
-    final: e.scores[emotion],
+    omitted: of(e.omitted_contributions, emotion),
+    final: of(e.scores, emotion),
   }
 }
 

@@ -38,12 +38,17 @@ Messages can have up to 2,000 characters. Errors look like `{"error": {"code": "
 |---|---|---|
 | `v2` (default) | `v2/feature_extractor.joblib`, `v2/linear_svm.joblib` | Words, word pairs and sequences of 3 to 5 characters |
 | `v1` | `baseline_best.joblib` | Words and word pairs |
+| `v3` | `v3/feature_extractor.joblib`, `v3/linear_svm.joblib` | Like V2, with a seventh emotion, neutral. **Not available yet** |
 
 **To go back to V1**, set `EMOTIS_MODEL=v1` and restart the server. `/api/health` names the model in use. Replies have the same
 fields for both, and the files are only loaded if their SHA-256 is the expected one.
 
 In V2, `/api/explain` lists whole words. The effect of a word pair or character sequence is shared among the words it covers
 (`app/model_v2.py`). That split is a choice, but the starting score plus all words is exactly the model's score.
+
+**V3** has not been trained, because its [dataset is not ready](../experiments/v3/README.md). The server refuses to start with
+`EMOTIS_MODEL=v3` until its SHA-256 values and threshold are in `app/config.py`. `/api/health` lists the emotions of the model in
+use, and the website follows that list. Scores from V1 and V2 leave neutral out.
 
 Saved history does not say which model gave an answer. Results saved before the change keep V1's answers.
 
@@ -56,7 +61,8 @@ Alembic reads `DATABASE_URL` from the environment, so load `.env` first:
 ```
 
 The tables are in `app/models.py` and their history in `migrations/versions`. The database tests make their own databases and
-remove them again. Without `EMOTIS_TEST_DATABASE_URL` they are skipped, except on GitHub, where they fail.
+remove them again. Migration `0003` allows neutral. It can be undone only while no neutral result is saved, so that none is lost.
+Without `EMOTIS_TEST_DATABASE_URL` they are skipped, except on GitHub, where they fail.
 
 ## Accounts
 - Passwords have 10 to 128 characters and are stored as Argon2id hashes.
@@ -82,8 +88,8 @@ remove them again. Without `EMOTIS_TEST_DATABASE_URL` they are skipped, except o
 | `EMOTIS_SIGNUP_RATE_LIMIT` | `10` | `/api/auth/signup` requests per client and minute. `0` turns it off |
 | `EMOTIS_LOGIN_RATE_LIMIT` | `30` | `/api/auth/login` requests per client and minute. `0` turns it off |
 | `EMOTIS_LOGIN_EMAIL_RATE_LIMIT` | `5` | Login attempts per email and minute, from all clients together. `0` turns it off |
-| `EMOTIS_MODEL` | `v2` | `v1` goes back to the earlier model |
-| `EMOTIS_MARGIN_THRESHOLD` | `0.648` | Margins below this are `uncertain`. Provisional: checked on Twitter messages for both models, not on SMS |
+| `EMOTIS_MODEL` | `v2` | `v1` goes back to the earlier model. `v3` is refused until it is released |
+| `EMOTIS_MARGIN_THRESHOLD` | the model's own, `0.648` for V1 and V2 | Margins below this are `uncertain`. Provisional: checked on Twitter messages for both models, not on SMS |
 | `EMOTIS_ALLOWED_ORIGINS` | none | Comma-separated browser origins, such as `http://localhost:5173` |
 | `EMOTIS_ALLOWED_HOSTS` | `127.0.0.1,localhost,[::1]` | Host names the server answers to. Others get error 400 |
 | `EMOTIS_RATE_LIMIT` | `60` | `/api/predict` and `/api/explain` requests per client and minute, counted together. `0` turns it off |
@@ -129,7 +135,7 @@ private details.
 - Scores and margins are not probabilities.
 - The model does not understand negation: "I'm not happy" is still predicted as joy. A rule spots that the deciding word is
   negated, sets the status to `uncertain` and adds `possible_negation`. It can miss cases or warn without need.
-- The model has no neutral class. Many neutral messages come out as `uncertain`, but some, such as "ok" and "The bus is at gate 4.", do not.
+- V1 and V2 have no neutral class. Many neutral messages come out as `uncertain`, but some, such as "ok" and "The bus is at gate 4.", do not.
 - The model ignores emoji.
 - Bodies over about 2.4 MB, more than the largest valid batch needs, get error 413.
 - Anyone can create an account. The rate limit does not stop many addresses at once.

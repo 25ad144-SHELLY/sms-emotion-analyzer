@@ -30,18 +30,25 @@ def test_predict(client):
     assert r.status_code == 200
     data = r.json()
     assert set(data) == {
-        "emotion", "runner_up", "status", "uncertainty_reasons", "warnings", "confidence", "scores"}
+        "emotion", "runner_up", "status", "uncertainty_reasons", "warnings", "confidence", "scores",
+        "received_at", "analyzed_at"}
     assert (data["emotion"], data["runner_up"], data["status"]) == ("joy", "anger", "confident")
     assert data["confidence"] == {"margin": pytest.approx(3.3133, abs=1e-4), "threshold": 0.648, "is_probability": False}
     assert set(data["scores"]) == set(EMOTION_ORDER)
+    assert data["received_at"] is not None and data["analyzed_at"] is not None
+    assert data["received_at"] <= data["analyzed_at"]
 
 
 def test_batch_matches_single_predictions_in_order(client):
     texts = ["I'm happy", "asdfgh qwerty", "I'm happy", "I am so angry!", "😭"]
     data = client.post("/api/batch-predict", json={"texts": texts}).json()
     assert data["count"] == len(texts)
+    assert len({r["received_at"] for r in data["results"]}) == 1
+    core = lambda d: {k: v for k, v in d.items() if k not in ("received_at", "analyzed_at")}  # noqa: E731
     for i, (text, result) in enumerate(zip(texts, data["results"], strict=True)):
-        assert result == {"index": i, **client.post("/api/predict", json={"text": text}).json()}
+        assert result["received_at"] is not None and result["analyzed_at"] is not None
+        assert result["received_at"] <= result["analyzed_at"]
+        assert core(result) == {"index": i, **core(client.post("/api/predict", json={"text": text}).json())}
 
 
 def test_explain(client):
@@ -51,19 +58,23 @@ def test_explain(client):
     for e in EMOTION_ORDER:
         total = data["intercepts"][e] + data["terms"][0]["contributions"][e] + data["omitted_contributions"][e]
         assert total == pytest.approx(data["scores"][e], abs=1e-12)
-    assert client.post("/api/predict", json={"text": text}).json().items() <= data.items()
+    single = {k: v for k, v in client.post("/api/predict", json={"text": text}).json().items()
+              if k not in ("received_at", "analyzed_at")}
+    assert single.items() <= data.items()
     assert client.post("/api/explain", json={"text": text, "top_n": None}).json()["omitted_terms"] == 0
 
 
 def test_health(client):
     r = client.get("/api/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "model_loaded": True, "model": "Linear SVM v2", "features": 256319}
+    assert r.json() == {"status": "ok", "model_loaded": True, "model": "Linear SVM v2", "features": 256319,
+                        "emotions": EMOTION_ORDER}
 
 
 def test_going_back_to_v1():
     with TestClient(without_accounts(create_app(Settings(model="v1"))), base_url=LOCAL) as c:
-        assert c.get("/api/health").json() == {"status": "ok", "model_loaded": True, "model": "Linear SVM", "features": 8218}
+        assert c.get("/api/health").json() == {"status": "ok", "model_loaded": True, "model": "Linear SVM", "features": 8218,
+                                              "emotions": EMOTION_ORDER}
         for path in POSTS:
             assert c.post(path, json=body_for(path, "I'm happy")).status_code == 200
         assert c.post("/api/predict", json={"text": "I'm happy"}).json()["confidence"]["margin"] == pytest.approx(1.5692, abs=1e-4)

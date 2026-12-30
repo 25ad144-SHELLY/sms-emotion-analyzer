@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
-import { type Emotion, EMOTIONS } from '../../api/types'
-import { countTrust, EMOTION_VIEW, type Trust, TRUST_VIEW } from '../../lib/emotions'
-import { formatScore, searchable } from '../../lib/text'
+import type { Emotion } from '../../api/types'
+import { countTrust, EMOTION_VIEW, listedEmotions, type Trust, TRUST_VIEW } from '../../lib/emotions'
+import { formatLocalTimestamp, formatScore, searchable } from '../../lib/text'
 import { Button } from '../ui/Button'
 import { ExplainLink } from './ExplainLink'
 import { StatusFilter } from './StatusFilter'
@@ -17,6 +17,8 @@ export interface ResultItem {
   emotion: Emotion
   trust: Trust
   margin: number
+  receivedAt?: string | number | null
+  analyzedAt?: string | number | null
 }
 
 interface Props {
@@ -84,7 +86,7 @@ export function ResultTable({ items, labelTitle, labelWidth, search = false, con
             className="rounded-lg border border-line bg-panel px-3 py-2 text-ink"
           >
             <option value="all">All</option>
-            {EMOTIONS.map((e) => <option key={e} value={e}>{EMOTION_VIEW[e].label}</option>)}
+            {listedEmotions(emotion === 'neutral' || items.some((i) => i.emotion === 'neutral')).map((e) => <option key={e} value={e}>{EMOTION_VIEW[e].label}</option>)}
           </select>
         </label>
         {controls}
@@ -127,6 +129,12 @@ export function ResultTable({ items, labelTitle, labelWidth, search = false, con
                     )}
                     <span className="text-muted tabular-nums sm:hidden">{labelTitle}: {i.label}</span>
                   </p>
+                  {(i.receivedAt != null || i.analyzedAt != null) && (
+                    <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-muted tabular-nums">
+                      {formatLocalTimestamp(i.receivedAt) && <span>Received: {formatLocalTimestamp(i.receivedAt)}</span>}
+                      {formatLocalTimestamp(i.analyzedAt) && <span>Analyzed: {formatLocalTimestamp(i.analyzedAt)}</span>}
+                    </p>
+                  )}
                 </td>
                 <td className="py-3 pl-4"><EmotionTag emotion={i.emotion} trust={i.trust} /></td>
                 <td className="hidden py-3 text-right tabular-nums md:table-cell">{formatScore(i.margin)}</td>

@@ -1,10 +1,10 @@
 import { ArrowRight, ChartColumn, FileSpreadsheet, Network } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { type Emotion, EMOTIONS } from '../api/types'
+import type { Emotion } from '../api/types'
 import { Face } from '../components/home/Face'
 import { PageHeader } from '../components/layout/PageHeader'
-import { EMOTION_VIEW } from '../lib/emotions'
+import { choiceNote, EMOTION_VIEW } from '../lib/emotions'
 
 const FEATURES = [
   { icon: Network, title: 'See why', text: 'Every answer shows which words led to it, and says when it is only a guess.' },
@@ -13,7 +13,7 @@ const FEATURES = [
 ]
 
 /** The first page for visitors. The face is only a toy here: analyzing messages needs an account. */
-export function Welcome({ noBackend }: { noBackend: boolean }) {
+export function Welcome({ noBackend, emotions }: { noBackend: boolean; emotions: readonly Emotion[] }) {
   const [mood, setMood] = useState<Emotion | null>(null)
   const color = mood ? EMOTION_VIEW[mood].color : 'var(--color-warm)'
   return (
@@ -43,7 +43,7 @@ export function Welcome({ noBackend }: { noBackend: boolean }) {
             <div className="relative p-[12%]"><Face mood={mood ?? 'idle'} /></div>
           </div>
           <div role="group" aria-label="Change the face" className="mx-auto mt-4 flex max-w-md flex-wrap justify-center gap-2">
-            {EMOTIONS.map((emotion) => {
+            {emotions.map((emotion) => {
               const { label, color: own, icon: Icon } = EMOTION_VIEW[emotion]
               return (
                 <button
@@ -71,7 +71,7 @@ export function Welcome({ noBackend }: { noBackend: boolean }) {
           ))}
         </ul>
         <p className="mt-6 max-w-3xl text-sm text-muted">
-          Treat every answer as a guess. The model learned from Twitter messages, always picks one of six emotions, ignores emoji and often misreads words like “not”.
+          Treat every answer as a guess. The model learned from Twitter messages, {choiceNote(emotions)}. It ignores emoji and often misreads words like “not”.
         </p>
       </section>
     </>

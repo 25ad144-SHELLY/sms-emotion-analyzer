@@ -1,4 +1,4 @@
-import type { EmotionCounts, SavedHistory } from '../lib/history'
+import { countEmotions, type EmotionCounts, type SavedHistory } from '../lib/history'
 import type { OldHistory } from '../lib/oldHistory'
 import { isAccount, isImported, isRecordOfSaving, isSavedHistory } from './check'
 import { checked, fail, request } from './client'
@@ -10,10 +10,16 @@ export async function readHistory(signal?: AbortSignal): Promise<SavedHistory> {
   const { status, body } = await request('GET', '/api/history', undefined, signal)
   if (status !== 200) return fail(status, body)
   const { saving, messages, files } = checked(body, isSavedHistory)
+  const toTime = (iso: string | null | undefined) => (iso ? Date.parse(iso) : null)
   return {
     saving,
-    messages: messages.map(({ created_at, ...m }) => ({ ...m, at: Date.parse(created_at) })),
-    files: files.map(({ created_at, ...f }) => ({ ...f, at: Date.parse(created_at) })),
+    messages: messages.map(({ created_at, received_at, analyzed_at, ...m }) => ({
+      ...m,
+      at: Date.parse(created_at),
+      receivedAt: toTime(received_at),
+      analyzedAt: toTime(analyzed_at),
+    })),
+    files: files.map(({ created_at, ...f }) => ({ ...f, emotions: { ...countEmotions([]), ...f.emotions }, at: Date.parse(created_at) })),
   }
 }
 

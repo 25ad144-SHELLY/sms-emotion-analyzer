@@ -3,9 +3,10 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, test, vi } from 'vitest'
 import { App } from './signedIn'
-import { EMOTIONS, type Explanation } from '../src/api/types'
+import type { Explanation } from '../src/api/types'
 import { ContributionTooltip } from '../src/components/charts/ContributionChart'
 import { breakdown, strongest } from '../src/lib/contributions'
+import { scoredEmotions } from '../src/lib/emotions'
 import { formatContribution } from '../src/lib/text'
 // Unedited replies from the real /api/explain endpoint, for made-up messages.
 import replies from './explain-replies.json'
@@ -43,9 +44,9 @@ const sumRow = (label: string) => screen.getByText(label, { exact: false, select
 
 describe('breakdown', () => {
   test.each(Object.entries(real))('%s: the parts add up to the backend score for every emotion', (_name, data) => {
-    for (const emotion of EMOTIONS) {
+    for (const emotion of scoredEmotions(data.scores)) {
       const p = breakdown(data, emotion)
-      expect(p.start + p.raisedBy + p.loweredBy + p.omitted).toBeCloseTo(data.scores[emotion], 10)
+      expect(p.start + p.raisedBy + p.loweredBy + p.omitted).toBeCloseTo(data.scores[emotion]!, 10)
       expect(p.raises.every((c) => c.value > 0) && p.lowers.every((c) => c.value < 0)).toBe(true)
     }
   })

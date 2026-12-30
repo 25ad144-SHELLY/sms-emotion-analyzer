@@ -83,7 +83,7 @@ def test_no_negation_warning(either):
     assert either.predict("I'm happy")["warnings"] == []
 
 
-@pytest.mark.parametrize(("model", "altered"), [(m, f) for m, files in MODELS.items() for f in files])
+@pytest.mark.parametrize(("model", "altered"), [(m, f) for m in ("v1", "v2") for f in MODELS[m]])
 def test_missing_or_altered_model_is_refused(tmp_path, model, altered):
     with pytest.raises(ModelLoadError, match="could not be read"):
         EmotionService(Settings(model=model, models_dir=tmp_path))
@@ -100,8 +100,8 @@ def test_choosing_the_model(monkeypatch):
     assert Settings.from_env().model == Settings().model == "v2"
     monkeypatch.setenv("EMOTIS_MODEL", " V1 ")
     assert Settings.from_env().model == "v1"
-    monkeypatch.setenv("EMOTIS_MODEL", "v3")
-    with pytest.raises(ValueError, match="EMOTIS_MODEL must be one of: v1, v2"):
+    monkeypatch.setenv("EMOTIS_MODEL", "v4")
+    with pytest.raises(ValueError, match="EMOTIS_MODEL must be one of: v1, v2, v3"):
         Settings.from_env()
 
 
@@ -111,4 +111,7 @@ def test_no_data_files_opened_and_models_unchanged(either):
     assert opened == []
     for files in MODELS.values():
         for name, sha256 in files.items():
+            if sha256 is None:  # not released, so there must be no file that looks as if it was
+                assert not (Settings().models_dir / name).exists()
+                continue
             assert hashlib.sha256((Settings().models_dir / name).read_bytes()).hexdigest() == sha256

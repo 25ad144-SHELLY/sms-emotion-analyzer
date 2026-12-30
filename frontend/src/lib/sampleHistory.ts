@@ -1,8 +1,8 @@
-import type { Emotion } from '../api/types'
+import { type Emotion, SIX_EMOTIONS } from '../api/types'
 import type { Trust } from './emotions'
 import { countEmotions, type SavedHistory } from './history'
 
-// Made-up messages with the model's real answers. The dates and file totals are invented.
+// Made-up messages with V2's real answers, so neutral does not appear. The dates and file totals are invented.
 const MESSAGES: [daysAgo: number, text: string, emotion: Emotion, trust: Trust, margin: number][] = [
   [0, "You forgot again and I'm furious", 'anger', 'confident', 1.87],
   [0, "I'm not happy about this", 'joy', 'negated', 1.57],
@@ -27,10 +27,12 @@ export function sampleHistory(now = new Date()): SavedHistory {
     Math.min(now.getTime(), new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo, hour).getTime())
   return {
     saving: true,
-    messages: MESSAGES.map(([ago, text, emotion, trust, margin], i) => ({ id: `sample-${i}`, at: day(ago, 9), text, emotion, trust, margin })),
+    messages: MESSAGES.map(([ago, text, emotion, trust, margin], i) => ({
+      id: `sample-${i}`, at: day(ago, 9), receivedAt: null, analyzedAt: null, text, emotion, trust, margin,
+    })),
     files: FILES.map(([ago, name, skipped, counts, sure], i) => {
       const emotions = countEmotions([])
-      Object.values(emotions).forEach((c, e) => { c.count = counts[e]!; c.sure = sure[e]! })
+      SIX_EMOTIONS.forEach((e, n) => { emotions[e] = { count: counts[n]!, sure: sure[n]! } })
       return { id: `sample-file-${i}`, at: day(ago, 9), name, skipped, emotions }
     }),
   }

@@ -1,10 +1,10 @@
-import { type Emotion, EMOTIONS } from '../../api/types'
+import type { Emotion } from '../../api/types'
 import { EMOTION_VIEW } from '../../lib/emotions'
 
-export function EmotionPicker({ value, predicted, onChange }: { value: Emotion; predicted: Emotion; onChange: (e: Emotion) => void }) {
+export function EmotionPicker({ emotions, value, predicted, onChange }: { emotions: Emotion[]; value: Emotion; predicted: Emotion; onChange: (e: Emotion) => void }) {
   return (
     <div role="group" aria-label="Show contributions for" className="flex flex-wrap gap-2">
-      {EMOTIONS.map((emotion) => (
+      {emotions.map((emotion) => (
         <button
           key={emotion} type="button" aria-pressed={emotion === value} onClick={() => onChange(emotion)}
           className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${

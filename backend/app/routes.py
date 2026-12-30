@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from datetime import UTC, datetime
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -41,15 +42,22 @@ LOGGED_IN = [Depends(refuse_forged), Depends(current_user)]
 @router.post("/predict", response_model=Prediction, responses=ERRORS, tags=["prediction"], dependencies=LOGGED_IN)
 def predict(body: PredictRequest, service: Service, history: UserHistory) -> Any:
     """Predict the main emotion of one message, and save it in the user's history unless saving is off."""
+    received_at = datetime.now(UTC)
     prediction = service.predict(body.text)
-    history.add_message(body.text, prediction)
-    return prediction
+    analyzed_at = datetime.now(UTC)
+    history.add_message(body.text, prediction, received_at=received_at, analyzed_at=analyzed_at)
+    return {**prediction, "received_at": received_at, "analyzed_at": analyzed_at}
 
 
 @router.post("/batch-predict", response_model=BatchResponse, responses=ERRORS, tags=["prediction"], dependencies=LOGGED_IN)
 def batch_predict(body: BatchRequest, service: Service) -> Any:
     """Predict several messages. Results keep the request order. Nothing is saved."""
-    results = [{"index": i, **service.predict(t)} for i, t in enumerate(body.texts)]
+    received_at = datetime.now(UTC)
+    results = []
+    for i, t in enumerate(body.texts):
+        prediction = service.predict(t)
+        analyzed_at = datetime.now(UTC)
+        results.append({"index": i, **prediction, "received_at": received_at, "analyzed_at": analyzed_at})
     return {"count": len(results), "results": results}
 
 
@@ -67,7 +75,8 @@ def health(request: Request, response: Response) -> Any:
     try:
         if service is not None:
             service.predict("health check")
-            return Health(status="ok", model_loaded=True, model=service.name, features=service.features)
+            return Health(status="ok", model_loaded=True, model=service.name, features=service.features,
+                          emotions=service.emotions)
     except Exception as exc:
         logger.error("Health check failed: %s", type(exc).__name__)
     response.status_code = 503

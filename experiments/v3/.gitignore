@@ -1,0 +1,4 @@
+# Message texts, labels and trained candidates stay out of Git. Reports without message text may be committed.
+*.csv
+!data/dataset_template.csv
+*.joblib

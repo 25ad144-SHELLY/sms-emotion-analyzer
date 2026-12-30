@@ -1,6 +1,10 @@
 // Mirrors backend/app/schemas.py.
-export const EMOTIONS = ['sadness', 'joy', 'love', 'anger', 'fear', 'surprise'] as const
+/** What models V1 and V2 choose from. */
+export const SIX_EMOTIONS = ['sadness', 'joy', 'love', 'anger', 'fear', 'surprise'] as const
+export const EMOTIONS = [...SIX_EMOTIONS, 'neutral'] as const
 export type Emotion = (typeof EMOTIONS)[number]
+/** One number for each emotion the model knows. */
+export type Scores = Record<(typeof SIX_EMOTIONS)[number], number> & { neutral?: number }
 
 export const MAX_TEXT_CHARS = 2000
 export const MAX_BATCH = 100
@@ -12,7 +16,9 @@ export interface Prediction {
   uncertainty_reasons: ('no_known_words' | 'low_margin' | 'possible_negation')[]
   warnings: 'possible_negation'[]
   confidence: { margin: number; threshold: number; is_probability: false }
-  scores: Record<Emotion, number>
+  scores: Scores
+  received_at: string | null
+  analyzed_at: string | null
 }
 
 export interface BatchResponse {
@@ -23,7 +29,7 @@ export interface BatchResponse {
 export interface Term {
   term: string
   tfidf: number
-  contributions: Record<Emotion, number>
+  contributions: Scores
 }
 
 export interface MessagePart {
@@ -34,10 +40,10 @@ export interface MessagePart {
 export interface Explanation extends Prediction {
   model_input: string
   message_parts: MessagePart[]
-  intercepts: Record<Emotion, number>
+  intercepts: Scores
   terms: Term[]
   omitted_terms: number
-  omitted_contributions: Record<Emotion, number>
+  omitted_contributions: Scores
   unknown_tokens: string[]
 }
 
@@ -51,6 +57,8 @@ export interface Account {
 export interface SavedMessage {
   id: string
   created_at: string
+  received_at: string | null
+  analyzed_at: string | null
   text: string
   emotion: Emotion
   trust: 'confident' | 'uncertain' | 'negated'
@@ -69,6 +77,7 @@ export interface EmotionTotals {
   anger: EmotionTotal
   fear: EmotionTotal
   surprise: EmotionTotal
+  neutral: EmotionTotal
 }
 
 export interface SavedFile {
@@ -95,4 +104,5 @@ export interface Health {
   model_loaded: boolean
   model: string | null
   features: number | null
+  emotions: Emotion[] | null
 }

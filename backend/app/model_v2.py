@@ -1,4 +1,4 @@
-"""The V2 model: a linear SVM over words, word pairs and sequences of 3 to 5 characters.
+"""The V2 and V3 models: a linear SVM over words, word pairs and sequences of 3 to 5 characters.
 
 One message has up to hundreds of matching character sequences, which nobody could read as an explanation. So the effect
 of every feature is shared among the words it covers:
@@ -15,6 +15,7 @@ from __future__ import annotations
 import html
 import re
 from collections import Counter
+from collections.abc import Sequence
 from typing import Any
 
 import numpy as np
@@ -23,7 +24,6 @@ from scipy.sparse import hstack
 from backend.app.highlight import message_parts
 from backend.app.text import plain_apostrophes
 from backend.app.uncertainty import has_negation, is_negated_everywhere
-from ml.evaluation.metrics import EMOTION_ORDER, LABEL_IDS
 from ml.preprocessing.preprocess import LITERAL_HTML_TAG_RE, LITERAL_URL_RE, clean_text
 
 WORD = re.compile(r"\w+(?:'\w+)*")
@@ -46,10 +46,9 @@ class _Words:
 
 
 class WordAndCharacterModel:
-    name = "Linear SVM v2"
-
-    def __init__(self, extractor: Any, classifier: Any) -> None:
-        self.classifier = classifier
+    def __init__(self, extractor: Any, classifier: Any, name: str, emotions: Sequence[str]) -> None:
+        """``emotions`` are the names of the classes 0, 1, 2 and so on."""
+        self.classifier, self.name, self.emotions = classifier, name, list(emotions)
         parts = dict(extractor.transformer_list)
         if list(parts) != ["word", "char"] or extractor.transformer_weights:
             raise ValueError("The feature extractor does not have the expected parts.")
@@ -59,7 +58,8 @@ class WordAndCharacterModel:
         self._tokens = re.compile(parts["word"].token_pattern)
         self._lengths = range(parts["char"].ngram_range[0], parts["char"].ngram_range[1] + 1)
         self.features = len(self._words) + len(self._chars)
-        if ([int(c) for c in classifier.classes_] != LABEL_IDS or classifier.coef_.shape != (6, self.features)
+        if ([int(c) for c in classifier.classes_] != list(range(len(self.emotions)))
+                or classifier.coef_.shape != (len(self.emotions), self.features)
                 or parts["word"].ngram_range != (1, 2)
                 or not all(re.search(r"\w", c) for c in self._chars)):  # each sequence must belong to some word
             raise ValueError("The model does not have the expected emotions and features.")
@@ -101,7 +101,7 @@ class WordAndCharacterModel:
         order = np.argsort(-scores)
         win, second = int(order[0]), int(order[1])
 
-        winner = EMOTION_ORDER[win]
+        winner = self.emotions[win]
         # The negation rule was written for V1's cleaned text, where "can't" is "cannot".
         cleaned = clean_text(plain_apostrophes(text))[0]
         terms = self._terms(lower, row, win, second) if every_word or has_negation(cleaned) else []
@@ -109,10 +109,10 @@ class WordAndCharacterModel:
         return {
             "model_input": model_input,
             "predicted": winner,
-            "runner_up": EMOTION_ORDER[second],
+            "runner_up": self.emotions[second],
             "margin": float(scores[win] - scores[second]),
-            "scores": {e: float(scores[k]) for k, e in enumerate(EMOTION_ORDER)},
-            "intercepts": {e: float(self.classifier.intercept_[k]) for k, e in enumerate(EMOTION_ORDER)},
+            "scores": {e: float(scores[k]) for k, e in enumerate(self.emotions)},
+            "intercepts": {e: float(self.classifier.intercept_[k]) for k, e in enumerate(self.emotions)},
             "terms": terms,
             "unknown_tokens": [t for t in self._tokens.findall(lower) if t not in self._words],
             # Character sequences match almost anything, even "asdfgh", so only whole words count as known.
@@ -127,10 +127,11 @@ class WordAndCharacterModel:
         column = np.searchsorted(row.indices, features)
         weights = shares / np.bincount(column, shares, minlength=row.nnz)[column] * row.data[column]
         weight = np.bincount(numbers, weights, minlength=len(words))
-        effect = np.array([np.bincount(numbers, weights * coef[k, features], minlength=len(words)) for k in range(6)])
+        effect = np.array([np.bincount(numbers, weights * coef[k, features], minlength=len(words))
+                           for k in range(len(self.emotions))])
         ranked = [int(j) for j in np.argsort(-np.abs(effect[win] - effect[second]), kind="stable") if weight[j] > 0]
         return [{"term": words[j], "tfidf": float(weight[j]),
-                 "contribution": {e: float(effect[k, j]) for k, e in enumerate(EMOTION_ORDER)}} for j in ranked]
+                 "contribution": {e: float(effect[k, j]) for k, e in enumerate(self.emotions)}} for j in ranked]
 
     def message_parts(self, text: str, e: dict[str, Any]) -> list[dict[str, Any]]:
         return message_parts(text, e["model_input"], {t["term"] for t in e["terms"]}, _Words, clean=tidy)
