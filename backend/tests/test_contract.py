@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime
 
 import pytest
 
@@ -81,7 +82,7 @@ def test_stored_website_replies_are_still_what_the_api_returns(client, name):
     stored = REPLIES[name]
     text = "".join(part["text"] for part in stored["message_parts"])
     now = client.post("/api/explain", json={"text": text, "top_n": None}).json()
-    assert now["received_at"] is None and now["analyzed_at"] is None
+    assert datetime.fromisoformat(now["received_at"]) <= datetime.fromisoformat(now["analyzed_at"])
     without_times = {k: v for k, v in now.items() if k not in ("received_at", "analyzed_at")}
     assert approximately(without_times) == approximately(stored)
 

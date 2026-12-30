@@ -48,3 +48,25 @@ export const TRUST_VIEW: Record<Trust, { lead: string; badge: string; style: str
   uncertain: { lead: 'Best guess', badge: 'Uncertain', style: 'border-caution/35 bg-caution/10 text-caution' },
   negated: { lead: 'Best guess', badge: 'May be reversed', style: 'border-caution/35 bg-caution/10 text-caution' },
 }
+
+/** Why an answer may be wrong, in plain words. */
+export function doubts(p: Prediction): { title: string; detail: string }[] {
+  const winner = EMOTION_VIEW[p.emotion].label.toLowerCase()
+  const second = EMOTION_VIEW[p.runner_up].label.toLowerCase()
+  const list = []
+  if (p.warnings.includes('possible_negation')) {
+    list.push({
+      title: 'A key word may be negated',
+      detail: `The model often misreads words like “not”, so it can take “not happy” for “happy”. The real emotion may be the opposite of ${winner}.`,
+    })
+  }
+  if (p.uncertainty_reasons.includes('no_known_words')) {
+    list.push({
+      title: 'No familiar words',
+      detail: 'The model knows none of these words, so this guess means very little.',
+    })
+  } else if (p.uncertainty_reasons.includes('low_margin')) {
+    list.push({ title: 'Too close to call', detail: `The scores for ${winner} and ${second} are close. Treat this as a guess.` })
+  }
+  return list
+}

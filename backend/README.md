@@ -29,7 +29,7 @@ Documentation: http://127.0.0.1:8000/docs (the page loads its styling from the i
 | `POST /api/history/files` | Save the name and totals of an analyzed file, never its messages |
 | `POST /api/history/import` | Add the history an older version kept in the browser |
 
-`/api/explain` also returns `message_parts`: the original message split up, showing which terms each part belongs to.
+`/api/explain` returns `received_at` and `analyzed_at` like `/api/predict`, and also `message_parts`: the original message split up, showing which terms each part belongs to.
 
 Messages can have up to 2,000 characters. Errors look like `{"error": {"code": "...", "message": "..."}}`.
 

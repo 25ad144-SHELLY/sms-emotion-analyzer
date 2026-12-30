@@ -64,7 +64,9 @@ def batch_predict(body: BatchRequest, service: Service) -> Any:
 @router.post("/explain", response_model=Explanation, responses=ERRORS, tags=["explanation"], dependencies=LOGGED_IN)
 def explain(body: ExplainRequest, service: Service) -> Any:
     """Predict one message and show each term's exact contribution to every emotion's score. Nothing is saved."""
-    return service.explain(body.text, body.top_n)
+    received_at = datetime.now(UTC)
+    explanation = service.explain(body.text, body.top_n)
+    return {**explanation, "received_at": received_at, "analyzed_at": datetime.now(UTC)}
 
 
 @router.get("/health", response_model=Health, tags=["health"],

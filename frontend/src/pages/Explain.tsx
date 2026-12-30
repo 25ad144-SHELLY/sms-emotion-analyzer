@@ -1,3 +1,4 @@
+import { FileText } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import { explain } from '../api/client'
@@ -14,11 +15,14 @@ import { ResultArea } from '../components/results/ResultArea'
 import { ScoreSum } from '../components/results/ScoreSum'
 import { UncertaintyNotice } from '../components/results/UncertaintyNotice'
 import { UnusedWords } from '../components/results/UnusedWords'
+import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { useMessageRequest } from '../hooks/useMessageRequest'
 import { breakdown, strongest } from '../lib/contributions'
+import { download } from '../lib/csv'
 import { EMOTION_VIEW, scoredEmotions } from '../lib/emotions'
 import { passedMessage } from '../lib/passedMessages'
+import { buildExplanationReport } from '../lib/report'
 
 const CHART_LIMIT = 10
 // The chart library is large, so it is only downloaded when there is something to draw.
@@ -31,9 +35,15 @@ function ExplanationResult({ text, data }: { text: string; data: Explanation }) 
   const bars = strongest(parts, CHART_LIMIT)
   const total = parts.raises.length + parts.lowers.length
   const name = EMOTION_VIEW[emotion].label.toLowerCase()
+  const saveReport = () => download(`emotis-${data.emotion}-explanation.html`, buildExplanationReport(data, new Date()), 'text/html')
   return (
     <>
-      <EmotionResult prediction={data} text={text} />
+      <EmotionResult prediction={data} text={text}>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <Button onClick={saveReport}><FileText className="size-4" aria-hidden /> Download report</Button>
+          <p className="text-sm text-muted">Why this emotion was chosen, with times. It contains your message. To get a PDF, open it and print.</p>
+        </div>
+      </EmotionResult>
       <UncertaintyNotice prediction={data} />
       <Card title="How the score adds up" hint="Choose an emotion to see how the model reached its score.">
         <EmotionPicker emotions={scoredEmotions(data.scores)} value={emotion} predicted={data.emotion} onChange={setEmotion} />
